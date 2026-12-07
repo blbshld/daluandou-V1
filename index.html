@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta id="game-viewport" name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="双轴移动的横版街机格斗小游戏">
 <title>大乱斗｜游玩版</title>
 <style>
@@ -71,7 +71,7 @@
 <main>
 <header><div><small>游玩版</small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="loadout"><label>角色<select id="character-choice"><option value="athenian">雅典卫兵</option><option value="samurai">日本武士</option><option value="cowboy">西部牛仔</option><option value="pirate">海盗</option><option value="ninja">忍者</option><option value="wuxia">江湖大侠</option><option value="mobster">黑帮大佬</option><option value="doctor">鸟嘴医生</option></select></label><label>地图<select id="map-choice"><option value="temple">古希腊海滨神庙</option><option value="bamboo">竹林神社</option><option value="frontier">西部小镇</option><option value="voyage">大航海</option><option value="secret">日本密室</option><option value="tavern">江湖酒馆</option><option value="alley">夜晚小巷</option><option value="plague">黑死病</option></select></label></div>
-<div class="arena">
+<div class="arena" id="game-arena">
 <canvas width="960" height="460" aria-label="大乱斗横版战斗地图"></canvas>
 <div class="arena-hud">
 <div class="hud"><span><strong id="hero-name">雅典卫兵</strong> · 生命 <meter id="health" min="0" max="100" value="100" aria-label="生命"></meter> <b id="hp">100</b> <strong id="hurt-status" hidden>· 受击僵直</strong></span><span>能量 <meter id="energy" min="0" max="100" value="100" aria-label="能量"></meter> <b id="energy-value">100 / 100</b> <strong id="energy-status" hidden>· 能量不足</strong></span><span id="wave">波次 1 / 3 · 剩余 3</span><span id="coords">X 160　Y 110</span></div>
@@ -447,7 +447,7 @@ form.onsubmit = event => {
 };
 }
 const held = new Set();
-const stick = {pointer:null,x:0,y:0};
+const stick = {pointer:null,source:null,x:0,y:0};
 let landscapeMode = false;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 let player, foes, shots, effects, barrels, allies, wave, state, nextWave, previous;
@@ -1883,18 +1883,22 @@ function pause() {
   else if(state==="paused") screen("playing");
 }
 const portraitViewport = window.matchMedia?.("(orientation: portrait)");
+const nativeTouch = "ontouchstart" in window;
+const gameViewport = byId("game-viewport");
+const normalViewport = gameViewport.content || "width=device-width, initial-scale=1";
+const gameArena = byId("game-arena");
 const joystick = byId("joystick");
 const joystickThumb = byId("joystick-thumb");
 function resetStick() {
   stick.pointer = null;
+  stick.source = null;
   stick.x = stick.y = 0;
   joystickThumb.style.transform = "";
 }
-function trackStick(event) {
-  if (event.pointerId !== stick.pointer) return;
+function trackStick(clientX,clientY) {
   const bounds = joystick.getBoundingClientRect();
-  const dx = event.clientX - bounds.left - bounds.width/2;
-  const dy = event.clientY - bounds.top - bounds.height/2;
+  const dx = clientX - bounds.left - bounds.width/2;
+  const dy = clientY - bounds.top - bounds.height/2;
   const turned = landscapeMode && portraitViewport?.matches;
   const x = turned ? dy : dx;
   const y = turned ? -dx : dy;
@@ -1908,18 +1912,55 @@ function trackStick(event) {
   stick.y = distance < 5 ? 0 : -thumbY/radius;
 }
 joystick.onpointerdown = event => {
-  if (!landscapeMode || state !== "playing" || stick.pointer !== null || event.button !== 0) return;
+  if ((nativeTouch && event.pointerType === "touch") || !landscapeMode ||
+      state !== "playing" || stick.pointer !== null || event.button !== 0) return;
   stick.pointer = event.pointerId;
-  joystick.setPointerCapture(event.pointerId);
-  trackStick(event);
+  stick.source = "pointer";
+  joystick.setPointerCapture?.(event.pointerId);
+  trackStick(event.clientX,event.clientY);
 };
-joystick.onpointermove = trackStick;
+joystick.onpointermove = event => {
+  if (stick.source === "pointer" && event.pointerId === stick.pointer) trackStick(event.clientX,event.clientY);
+};
 joystick.onpointerup = joystick.onpointercancel = joystick.onlostpointercapture = event => {
-  if (event.pointerId === stick.pointer) resetStick();
+  if (stick.source === "pointer" && event.pointerId === stick.pointer) resetStick();
 };
+if (nativeTouch) {
+  const touchOptions = {passive:false};
+  joystick.addEventListener("touchstart",event => {
+    if (!landscapeMode || state !== "playing") return;
+    event.preventDefault();
+    const finger = event.changedTouches[0];
+    if (!finger || stick.pointer !== null) return;
+    stick.source = "touch";
+    stick.pointer = finger.identifier;
+    trackStick(finger.clientX,finger.clientY);
+  },touchOptions);
+  joystick.addEventListener("touchmove",event => {
+    if (stick.source !== "touch") return;
+    event.preventDefault();
+    const finger = Array.from(event.touches).find(touch => touch.identifier === stick.pointer);
+    if (finger) trackStick(finger.clientX,finger.clientY);
+  },touchOptions);
+  const releaseTouch = event => {
+    if (stick.source !== "touch") return;
+    if (Array.from(event.changedTouches).some(touch => touch.identifier === stick.pointer)) resetStick();
+  };
+  joystick.addEventListener("touchend",releaseTouch,touchOptions);
+  joystick.addEventListener("touchcancel",releaseTouch,touchOptions);
+}
 portraitViewport?.addEventListener?.("change",resetStick);
+const blockArenaZoom = event => {
+  if (landscapeMode && event.cancelable) event.preventDefault();
+};
+gameArena.addEventListener("dblclick",blockArenaZoom,{passive:false});
+gameArena.addEventListener("gesturestart",blockArenaZoom,{passive:false});
+gameArena.addEventListener("gesturechange",blockArenaZoom,{passive:false});
 function setLandscapeMode(enabled) {
   landscapeMode = enabled;
+  gameViewport.content = enabled
+    ? "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no"
+    : normalViewport;
   document.documentElement.classList.toggle("mobile-landscape",enabled);
   held.clear();
   resetStick();
@@ -1966,11 +2007,14 @@ for(const button of buttons){
     const touchButton = button.closest?.(".skill-wheel");
     if (touchButton) {
       button.onpointerdown = event => {
-        if (event.button !== 0) return;
-        // Additional touch pointers may never generate a click while the stick is held.
+        if (event.button !== 0 || (nativeTouch && event.pointerType === "touch")) return;
         event.preventDefault();
         if (state === "playing") attack(key);
       };
+      if (nativeTouch) button.addEventListener("touchstart",event => {
+        event.preventDefault();
+        if (landscapeMode && state === "playing") attack(key);
+      },{passive:false});
     }
     button.onclick = event => {
       if (state === "playing" && (!touchButton || event.detail === 0)) attack(key);
