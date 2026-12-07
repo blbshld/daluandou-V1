@@ -1963,7 +1963,18 @@ window.addEventListener("blur",()=>{
 for(const button of buttons){
   const key=button.dataset.key;
   if(!moves.has(key)) {
-    button.onclick=()=>{if(state==="playing") attack(key);};
+    const touchButton = button.closest?.(".skill-wheel");
+    if (touchButton) {
+      button.onpointerdown = event => {
+        if (event.button !== 0) return;
+        // Additional touch pointers may never generate a click while the stick is held.
+        event.preventDefault();
+        if (state === "playing") attack(key);
+      };
+    }
+    button.onclick = event => {
+      if (state === "playing" && (!touchButton || event.detail === 0)) attack(key);
+    };
     continue;
   }
   button.onpointerdown=event=>{
