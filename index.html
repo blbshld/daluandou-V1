@@ -19,15 +19,76 @@
 .creator-credit summary{display:inline-block;cursor:pointer;color:var(--muted);padding:4px 0}
 .creator-credit summary:hover,.creator-credit summary:focus-visible,.creator-credit[open] summary{color:var(--mint)}
 .creator-credit p{margin:4px 0 0}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.arena .overlay{z-index:3}
+.arena-hud{position:absolute;inset:0 0 auto;z-index:2;pointer-events:none;
+  padding:8px 12px 14px;background:linear-gradient(#081413ed,#08141388 70%,transparent);
+  color:#f2fff9;text-shadow:0 1px 3px #081413}
+.arena-hud .hud{padding:2px 0;gap:4px 16px;justify-content:flex-start;font-size:clamp(10px,1.5vw,14px)}
+.arena-hud meter{width:clamp(26px,10vw,110px)}
+.arena-hud #coords{margin-left:auto;font-size:inherit}
+.arena-hud .ultimate-gauge i{width:clamp(7px,1.5vw,15px)}
+.landscape-toggle{font-weight:700}
+.touch-controls,.arena-actions{display:none}
+.mobile-landscape{overflow:hidden;overscroll-behavior:none}
+.mobile-landscape .arena{position:fixed;inset:0;z-index:10;width:100vw;height:100vh;width:100dvw;height:100dvh;border:0;background:#091511;touch-action:none;user-select:none}
+.mobile-landscape .arena canvas{width:100%;height:100%;object-fit:contain}
+.mobile-landscape .arena-hud{padding:9px 115px 12px 12px}
+.mobile-landscape .arena-hud .hud{font-size:clamp(10px,3.3vmin,14px)}
+.mobile-landscape .arena-actions{position:absolute;top:8px;right:8px;z-index:4;display:flex;gap:5px}
+.arena-actions button{padding:5px 8px;font-size:12px;background:#162521e8}
+.mobile-landscape .touch-controls:not([hidden]){display:block;position:absolute;inset:0;z-index:2;pointer-events:none}
+.joystick{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:14px;width:clamp(74px,23vmin,116px);
+  aspect-ratio:1;border:2px solid #d8fff58c;border-radius:50%;background:#142924b8;pointer-events:auto;touch-action:none}
+.joystick::before{content:"";position:absolute;inset:21%;border:1px dashed #b6ddd185;border-radius:50%}
+.joystick-thumb{position:absolute;inset:30%;border-radius:50%;background:#99d9cbd9;border:2px solid #e0fff4;pointer-events:none}
+.skill-wheel{position:absolute;right:max(13px,env(safe-area-inset-right));bottom:12px;--radius:clamp(78px,29vmin,116px);--satellite:clamp(37px,12vmin,51px);--main-skill:clamp(57px,18vmin,76px);
+  width:calc(var(--radius) + var(--main-skill));height:calc(var(--radius) + var(--main-skill))}
+.skill-wheel button{position:absolute;right:calc(var(--main-skill)/2 - var(--satellite)/2 + var(--offset-x,0px));
+  bottom:calc(var(--main-skill)/2 - var(--satellite)/2 + var(--offset-y,0px));
+  width:var(--satellite);height:var(--satellite);padding:2px;border-radius:50%;border:1px solid #a5d8ca;
+  background:#132720eb;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:auto;line-height:1}
+.skill-wheel button[data-key="j"]{right:0;bottom:0;width:var(--main-skill);height:var(--main-skill);border:2px solid #8ef3c1;background:#234a3dea}
+.skill-wheel button[data-key="i"]{--offset-x:var(--radius)}
+.skill-wheel button[data-key="k"]{--offset-x:calc(var(--radius)*.866);--offset-y:calc(var(--radius)*.5)}
+.skill-wheel button[data-key="l"]{--offset-x:calc(var(--radius)*.5);--offset-y:calc(var(--radius)*.866)}
+.skill-wheel button[data-key="space"]{--offset-y:var(--radius);border-color:#ffd18a}
+.skill-wheel b{font-size:clamp(11px,4.4vmin,19px)}
+.skill-wheel [data-key="j"] b{font-size:clamp(23px,8vmin,34px)}
+.skill-wheel small{font-size:clamp(9px,3.4vmin,12px);color:#d2e5e0;margin-top:3px;white-space:nowrap}
+.skill-wheel button[data-cooling],.skill-wheel button[data-low-energy]{background:#182523d9;border-color:#9caaa6}
+.skill-wheel button[data-cooling] small,.skill-wheel button[data-low-energy] small{color:#ffd797}
+.skill-wheel .ultimate-ready{border-color:#fff0b8;box-shadow:0 0 12px #ffc76a80}
+.group button[data-readiness]::after{content:" · " attr(data-readiness);color:#ffd797;font-size:.85em}
+@media (orientation:portrait){
+  .mobile-landscape .arena{inset:auto;top:50%;left:50%;width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg)}
+}
+@media (max-width:550px){
+  .arena-hud{padding-left:5px;padding-right:5px}
+  .arena-hud #coords,.arena-hud #hurt-status,.arena-hud #energy-status{display:none}
+}
 </style>
 <main>
-<header><div><small>游玩版</small><h1>大乱斗</h1></div><button id="pause">暂停 [Esc]</button></header>
+<header><div><small>游玩版</small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="loadout"><label>角色<select id="character-choice"><option value="athenian">雅典卫兵</option><option value="samurai">日本武士</option><option value="cowboy">西部牛仔</option><option value="pirate">海盗</option><option value="ninja">忍者</option><option value="wuxia">江湖大侠</option><option value="mobster">黑帮大佬</option><option value="doctor">鸟嘴医生</option></select></label><label>地图<select id="map-choice"><option value="temple">古希腊海滨神庙</option><option value="bamboo">竹林神社</option><option value="frontier">西部小镇</option><option value="voyage">大航海</option><option value="secret">日本密室</option><option value="tavern">江湖酒馆</option><option value="alley">夜晚小巷</option><option value="plague">黑死病</option></select></label></div>
+<div class="arena">
+<canvas width="960" height="460" aria-label="大乱斗横版战斗地图"></canvas>
+<div class="arena-hud">
 <div class="hud"><span><strong id="hero-name">雅典卫兵</strong> · 生命 <meter id="health" min="0" max="100" value="100" aria-label="生命"></meter> <b id="hp">100</b> <strong id="hurt-status" hidden>· 受击僵直</strong></span><span>能量 <meter id="energy" min="0" max="100" value="100" aria-label="能量"></meter> <b id="energy-value">100 / 100</b> <strong id="energy-status" hidden>· 能量不足</strong></span><span id="wave">波次 1 / 3 · 剩余 3</span><span id="coords">X 160　Y 110</span></div>
 <div class="hud"><span>奥义能量 <span id="ultimate-gauge" class="ultimate-gauge" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <strong id="ultimate-status">0 / 4</strong></span></div>
 <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
-<div class="arena">
-<canvas width="960" height="460" aria-label="大乱斗横版战斗地图"></canvas>
+</div>
+<div class="arena-actions"><button id="touch-pause">暂停</button><button id="exit-landscape">退出横屏</button></div>
+<div class="touch-controls" id="touch-controls" hidden>
+  <div class="joystick" id="joystick" role="group" aria-label="移动轮盘"><div class="joystick-thumb" id="joystick-thumb"></div></div>
+  <div class="skill-wheel" aria-label="技能">
+    <button type="button" data-key="j" aria-label="普攻 J"><b>J</b><small></small></button>
+    <button type="button" data-key="i" aria-label="技能 I"><b>I</b><small></small></button>
+    <button type="button" data-key="k" aria-label="技能 K"><b>K</b><small></small></button>
+    <button type="button" data-key="l" aria-label="技能 L"><b>L</b><small></small></button>
+    <button type="button" data-key="space" aria-label="奥义"><b>奥义</b><small></small></button>
+  </div>
+</div>
 <div class="overlay" id="overlay"><h2 id="headline">清空废弃站台</h2><p id="hint">击退三波巡逻机器人。</p><button id="start">开始战斗</button></div>
 </div>
 <footer>
@@ -386,6 +447,8 @@ form.onsubmit = event => {
 };
 }
 const held = new Set();
+const stick = {pointer:null,x:0,y:0};
+let landscapeMode = false;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 let player, foes, shots, effects, barrels, allies, wave, state, nextWave, previous;
 let ultimateScene = null;
@@ -408,6 +471,7 @@ function spawnBoss() {
 }
 function reset() {
   held.clear();
+  resetStick();
   ultimateScene = null;
   player = {x: 160, y: 110, hp: 100, face: 1, cooldown: {}, flash: 0, stun: 0,
     energy:energyRules.max, energyWarning:0, ultimate:0, action:null, moving:false, stance:null, dash:null,
@@ -423,9 +487,13 @@ function reset() {
 function screen(mode) {
   state = mode;
   held.clear();
+  resetStick();
   byId("overlay").hidden = mode === "playing";
+  byId("touch-controls").hidden = mode !== "playing";
   byId("pause").disabled = !["playing", "paused"].includes(mode);
   byId("pause").textContent = mode === "paused" ? "继续 [Esc]" : "暂停 [Esc]";
+  byId("touch-pause").disabled = byId("pause").disabled;
+  byId("touch-pause").textContent = mode === "paused" ? "继续" : "暂停";
   const theme = mapThemes[selectedMap];
   const copy = {
     ready: [theme.name, "击退三波" + theme.foes + "，挑战" + presets[theme.character].name + "。", "开始战斗"],
@@ -824,10 +892,10 @@ function update(dt) {
   player.stun = Math.max(0, player.stun - dt);
   if (player.stance && (player.stance.left -= dt) <= 0) player.stance = null;
   const locked = player.stun > 0 || player.stance?.key === "k" || player.dash;
-  const dx = locked ? 0 : Number(held.has("d")) - Number(held.has("a"));
-  const dy = locked ? 0 : Number(held.has("w")) - Number(held.has("s"));
+  const dx = locked ? 0 : clamp(Number(held.has("d")) - Number(held.has("a")) + stick.x,-1,1);
+  const dy = locked ? 0 : clamp(Number(held.has("w")) - Number(held.has("s")) + stick.y,-1,1);
   player.moving = Boolean(dx || dy);
-  const length = Math.hypot(dx, dy) || 1;
+  const length = Math.max(1,Math.hypot(dx,dy));
   const speedFactor = player.stance?.frontal ? .45 : 1;
   player.x = clamp(player.x + dx * dt * 250 * speedFactor / length, 24, 936);
   player.y = clamp(player.y + dy * dt * 145 * speedFactor / length, 16, 218);
@@ -1772,14 +1840,28 @@ function draw() {
   for(const button of buttons) {
     const key=button.dataset.key;
     button.classList.toggle("active",held.has(key));
-    button.toggleAttribute("data-cooling",player.cooldown[key]>0);
+    const cooldown = player.cooldown[key] || 0;
+    const compact = button.querySelector?.("small");
+    const lockedLabel = ultimateScene ? "演出中" : player.stun > 0 ? "僵直" :
+      player.stance ? "架势中" : player.dash ? "位移中" : "";
+    let readiness = "";
     if (key === "space") {
       button.classList.toggle("ultimate-ready",ready);
       button.toggleAttribute("data-cooling",!ready);
+      readiness = ready ? lockedLabel : player.ultimate + " / " + ultimateMax;
+      if (compact) compact.textContent = ready && !lockedLabel ? "4 / 4" : readiness;
     } else if (Object.hasOwn(attacks,key)) {
-      button.dataset.energyCost = attacks[key].cost;
-      button.toggleAttribute("data-low-energy",player.energy < attacks[key].cost);
+      const cost = attacks[key].cost;
+      const lowEnergy = player.energy < cost;
+      button.dataset.energyCost = cost;
+      button.toggleAttribute("data-cooling",cooldown > 0);
+      button.toggleAttribute("data-low-energy",lowEnergy);
+      readiness = cooldown > 0 ? (Math.ceil(cooldown*10)/10).toFixed(1) + "秒" :
+        lowEnergy ? Math.floor(player.energy) + " / " + cost : lockedLabel;
+      if (compact) compact.textContent = readiness || (cost ? cost + "能量" : "免费");
     }
+    if (!compact && readiness) button.dataset.readiness = readiness;
+    else delete button.dataset.readiness;
   }
 }
 let animationTime = 0;
@@ -1800,6 +1882,52 @@ function pause() {
   if(state==="playing") screen("paused");
   else if(state==="paused") screen("playing");
 }
+const portraitViewport = window.matchMedia?.("(orientation: portrait)");
+const joystick = byId("joystick");
+const joystickThumb = byId("joystick-thumb");
+function resetStick() {
+  stick.pointer = null;
+  stick.x = stick.y = 0;
+  joystickThumb.style.transform = "";
+}
+function trackStick(event) {
+  if (event.pointerId !== stick.pointer) return;
+  const bounds = joystick.getBoundingClientRect();
+  const dx = event.clientX - bounds.left - bounds.width/2;
+  const dy = event.clientY - bounds.top - bounds.height/2;
+  const turned = landscapeMode && portraitViewport?.matches;
+  const x = turned ? dy : dx;
+  const y = turned ? -dx : dy;
+  const radius = bounds.width*.30;
+  if (!radius) return;
+  const distance = Math.hypot(x,y);
+  const factor = distance > radius ? radius/distance : 1;
+  const thumbX = x*factor, thumbY = y*factor;
+  joystickThumb.style.transform = "translate(" + thumbX + "px," + thumbY + "px)";
+  stick.x = distance < 5 ? 0 : thumbX/radius;
+  stick.y = distance < 5 ? 0 : -thumbY/radius;
+}
+joystick.onpointerdown = event => {
+  if (!landscapeMode || state !== "playing" || stick.pointer !== null || event.button !== 0) return;
+  stick.pointer = event.pointerId;
+  joystick.setPointerCapture(event.pointerId);
+  trackStick(event);
+};
+joystick.onpointermove = trackStick;
+joystick.onpointerup = joystick.onpointercancel = joystick.onlostpointercapture = event => {
+  if (event.pointerId === stick.pointer) resetStick();
+};
+portraitViewport?.addEventListener?.("change",resetStick);
+function setLandscapeMode(enabled) {
+  landscapeMode = enabled;
+  document.documentElement.classList.toggle("mobile-landscape",enabled);
+  held.clear();
+  resetStick();
+  byId(enabled ? "exit-landscape" : "enter-landscape").focus();
+}
+byId("enter-landscape").onclick = () => setLandscapeMode(true);
+byId("exit-landscape").onclick = () => setLandscapeMode(false);
+byId("touch-pause").onclick = pause;
 byId("start").onclick=()=>{
   if(state!=="paused") reset();
   screen("playing");
@@ -1828,7 +1956,10 @@ window.addEventListener("keydown",event=>{
   else if(!event.repeat) attack(key);
 });
 window.addEventListener("keyup",event=>held.delete(event.code.slice(3).toLowerCase()));
-window.addEventListener("blur",()=>held.clear());
+window.addEventListener("blur",()=>{
+  held.clear();
+  resetStick();
+});
 for(const button of buttons){
   const key=button.dataset.key;
   if(!moves.has(key)) {
