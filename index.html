@@ -15,6 +15,10 @@
 .loadout{display:flex;flex-wrap:wrap;gap:10px 20px;margin:12px 0;color:var(--muted)}.loadout select{font:inherit;color:#f0fff9;background:#182923;border:1px solid #425950;border-radius:5px;padding:6px;margin-left:5px}
 .ultimate-gauge{display:inline-flex;align-items:center;gap:4px}.ultimate-gauge i{width:15px;height:10px;border:1px solid #a88755;border-radius:2px;background:#382e24}.ultimate-gauge i.charged{background:#ffcc73;border-color:#ffe3a0}.ultimate-ready{color:#ffdc94}
 #boss-hud[hidden]{display:none}#boss-hud{color:#ffd09d;justify-content:flex-start}#boss-health{width:min(320px,55vw)}#boss-health::-webkit-meter-optimum-value{background:#e18f63}
+.creator-credit{margin-top:14px;text-align:right;color:var(--muted);font-size:.875rem}
+.creator-credit summary{display:inline-block;cursor:pointer;color:var(--muted);padding:4px 0}
+.creator-credit summary:hover,.creator-credit summary:focus-visible,.creator-credit[open] summary{color:var(--mint)}
+.creator-credit p{margin:4px 0 0}
 </style>
 <main>
 <header><div><small>游玩版</small><h1>大乱斗</h1></div><button id="pause">暂停 [Esc]</button></header>
@@ -37,6 +41,10 @@
 <ul id="skill-guide"></ul>
 </details>
 
+<details class="creator-credit">
+<summary>创作者 · blbshld</summary>
+<p>你找到了我的签名。感谢来玩《大乱斗》！—— blbshld</p>
+</details>
 </main>
 <script>
 "use strict";
