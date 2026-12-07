@@ -97,7 +97,9 @@
 .skill-wheel button[data-key="k"]{--offset-x:calc(var(--radius)*.866);--offset-y:calc(var(--radius)*.5)}
 .skill-wheel button[data-key="l"]{--offset-x:calc(var(--radius)*.5);--offset-y:calc(var(--radius)*.866)}
 .skill-wheel button[data-key="space"]{--offset-y:var(--radius);border-color:#ffd18a}
-.second-skill-wheel{--slot-step:calc(var(--satellite) + 8px)}
+.second-skill-wheel{--satellite:clamp(52px,17vmin,72px);--main-skill:clamp(76px,24vmin,102px);
+  --radius:max(calc((var(--main-skill) + var(--satellite))/2 + 8px),calc(var(--satellite)*1.4));
+  --slot-step:calc(var(--satellite) + 8px)}
 .second-skill-wheel button[data-key="k"]{--offset-x:calc(var(--radius)*.7071);--offset-y:calc(var(--radius)*.7071)}
 .second-skill-wheel button[data-key="l"]{--offset-x:calc(var(--radius) + 2 * var(--slot-step));--offset-y:0px;border-color:#a7caf2}
 .skill-wheel b{font-size:clamp(13px,4.2vmin,18px);white-space:nowrap}
@@ -125,7 +127,7 @@
 }
 </style>
 <main>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.0.35</span></small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.0.37</span></small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="arena" id="game-arena">
 <canvas width="960" height="460" aria-label="大乱斗横版战斗地图"></canvas>
 <div class="arena-hud">
@@ -141,7 +143,7 @@
     <span id="wave">波次 1 / 3 · 剩余 3</span>
     <span id="terrain-status" hidden></span>
     <span id="coords">X 160　Y 110</span>
-    <span class="build-version arena-version" data-build-version>v1.0.35</span>
+    <span class="build-version arena-version" data-build-version>v1.0.37</span>
     <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
   </div>
 </div>
@@ -157,7 +159,7 @@
   </div>
 </div>
 <div class="overlay" id="overlay">
-  <h2 id="headline">古希腊海滨神庙</h2>
+  <h2 id="headline">大乱斗</h2>
   <p id="hint"></p>
   <div class="battle-picker" id="icon-picker" hidden>
     <div id="map-picker-row"><span class="picker-heading" id="map-picker-label">训练地图</span><div class="picker-strip" id="map-cards" role="group" aria-labelledby="map-picker-label"></div></div>
@@ -168,10 +170,12 @@
     <label>角色<select id="character-choice"><optgroup label="群英荟萃"><option value="athenian">雅典卫兵</option><option value="samurai">日本武士</option><option value="cowboy">西部牛仔</option><option value="pirate">海盗船长</option><option value="ninja">伊贺忍者</option><option value="wuxia">江湖大侠</option><option value="mobster">黑帮教父</option><option value="doctor">鸟嘴医生</option><option value="staff">少林僧人</option></optgroup></select></label>
   </div>
   <div class="overlay-actions">
-    <label id="battle-mode-label">模式<select id="battle-mode"><option value="battle">关卡战斗</option><option value="training">训练场</option></select></label>
+    <button id="heroes-mode" type="button" hidden>群英荟萃大乱斗</button>
+    <button id="mode-back" class="return-to-setup" type="button" hidden>返回</button>
+    <label id="battle-mode-label">玩法<select id="battle-mode"><option value="battle">关卡战斗</option><option value="training">训练场</option></select></label>
     <label id="training-options" hidden><input id="training-unlimited" type="checkbox"> 无冷却、无能量限制</label>
     <label id="training-partner-label" hidden>陪练<select id="training-partner"><option value="still">静止木桩</option><option value="push">近身平推</option><option value="grab">近身抓摔</option><option value="shot">远程射击</option></select></label>
-    <button id="start">开始战斗</button><button class="return-to-setup" id="return-to-setup" hidden>重新选人和关卡</button>
+    <button id="start">进入游戏</button><button class="return-to-setup" id="return-to-setup" hidden>重新选人和关卡</button>
   </div>
 </div>
 </div>
@@ -758,7 +762,7 @@ function selectCharacter(character) {
   }
   if (testEdition) status.textContent = "";
   reset();
-  screen("ready");
+  if (state !== "home" && state !== "modes") screen("ready");
 }
 if (testEdition) {
 byId("portrait-field").onchange = async event => {
@@ -1032,7 +1036,10 @@ function screen(mode) {
   const returnButton = byId("return-to-setup");
   returnButton.hidden = !["paused","won","lost"].includes(mode);
   returnButton.textContent = mode === "won" ? "回到主页面" : "重新选人和关卡";
-  byId("start").hidden = mode === "won" && allMapsCleared;
+  byId("start").hidden = mode === "modes" || (mode === "won" && allMapsCleared);
+  byId("heroes-mode").hidden = mode !== "modes";
+  byId("mode-back").hidden = !["modes","ready"].includes(mode);
+  byId("mode-back").textContent = mode === "ready" ? "返回模式选择" : "返回首页";
   byId("touch-controls").hidden = mode !== "playing";
   byId("pause").disabled = !["playing", "paused"].includes(mode);
   byId("pause").textContent = mode === "paused" ? "继续 [Esc]" : "暂停 [Esc]";
@@ -1040,10 +1047,12 @@ function screen(mode) {
   byId("touch-pause").textContent = mode === "paused" ? "继续" : "暂停";
   const theme = mapThemes[selectedMap];
   const copy = {
+    home: ["大乱斗","","进入游戏"],
+    modes: ["选择模式","群英荟萃大乱斗包含关卡战斗和训练场。",""],
     ready: battleMode === "training"
       ? ["训练场",trainingPartner === "still" ? "木桩无限生命，留在原地且不会攻击。" :
         "木桩会原地反复使用「" + trainingDrills[trainingPartner].name + "」。","开始训练"]
-      : ["选择角色","其余地图随机安排。最终关卡「"+mapThemes[challengeFinalMap(selectedCharacter)].name+"」。","开始挑战"],
+      : ["群英荟萃大乱斗","选择角色。其余地图随机安排，最终关卡「"+mapThemes[challengeFinalMap(selectedCharacter)].name+"」。","开始挑战"],
     paused: ["战斗暂停", "按 Esc 或点击按钮继续。", "继续战斗"],
     revive: ["角色倒地","", "复活起身"],
     lost: ["挑战失败",player.fallen && (player.deathCharge ?? player.ultimate) < 1 ? "奥义点不足，无法复活。" : "可以重新挑战当前地图。","再来一次"],
@@ -1573,14 +1582,31 @@ function startStaffSwipe(key,source,x,y) {
 function trackStaffSwipe(source,x,y) {
   const swipe = player.staffSwipe;
   if (swipe?.source !== source || swipe.committed || !Number.isFinite(x) || !Number.isFinite(y)) return;
-  if (Math.hypot(x-swipe.x,y-swipe.y)<12) {
+  if (Math.hypot(x-swipe.x,y-swipe.y)<9) {
     swipe.target = null;
     return;
   }
   swipe.moved = true;
   const slot = document.elementFromPoint?.(x,y)?.closest(".skill-wheel button");
   const key = secondWheel[slot?.dataset.key];
-  swipe.target = key !== swipe.origin && ["j","i","l"].includes(key) ? key : null;
+  if (slot) {
+    swipe.target = key !== swipe.origin && ["j","i","l"].includes(key) ? key : null;
+    return;
+  }
+  const previousTarget = swipe.target;
+  swipe.target = null;
+  let nearest = Infinity;
+  for (const slotKey of ["j","i","k"]) {
+    const target = secondWheel[slotKey];
+    if (target === swipe.origin) continue;
+    const rect = byId("skill-wheel").querySelector('[data-key="' + slotKey + '"]')?.getBoundingClientRect?.();
+    if (!rect?.width || !rect.height) continue;
+    const edge = Math.hypot(x-(rect.left+rect.width/2),y-(rect.top+rect.height/2))-Math.min(rect.width,rect.height)/2;
+    if (edge < nearest && edge <= (target === previousTarget ? 22 : 14)) {
+      swipe.target = target;
+      nearest = edge;
+    }
+  }
 }
 function endStaffSwipe(source,x,y,cancelled=false) {
   const swipe = player.staffSwipe;
@@ -3462,6 +3488,12 @@ byId("enter-landscape").onclick = () => setLandscapeMode(true);
 byId("exit-landscape").onclick = () => setLandscapeMode(false);
 byId("touch-pause").onclick = pause;
 byId("start").onclick=()=>{
+  if (state === "home") {
+    screen("modes");
+    byId("heroes-mode").focus();
+    return;
+  }
+  if (state === "modes") return;
   if (state === "revive") {
     revivePlayer();
     return;
@@ -3480,6 +3512,20 @@ byId("start").onclick=()=>{
     reset();
   }
   screen("playing");
+};
+byId("heroes-mode").onclick = () => {
+  if (state !== "modes") return;
+  screen("ready");
+  byId("battle-mode").focus();
+};
+byId("mode-back").onclick = () => {
+  if (state === "ready") {
+    screen("modes");
+    byId("heroes-mode").focus();
+  } else if (state === "modes") {
+    screen("home");
+    byId("start").focus();
+  }
 };
 byId("battle-mode").onchange = event => {
   if (state !== "ready") return;
@@ -3500,6 +3546,7 @@ byId("training-partner").onchange = event => {
 };
 byId("pause").onclick=pause;
 byId("return-to-setup").onclick = () => {
+  const returnHome = state === "won";
   clearedMaps.clear();
   routeFinalMap = null;
   if (battleMode === "battle") {
@@ -3507,6 +3554,11 @@ byId("return-to-setup").onclick = () => {
     byId("map-choice").value = selectedMap;
   }
   reset();
+  if (returnHome) {
+    screen("home");
+    byId("start").focus();
+    return;
+  }
   screen("ready");
   const field = battleMode === "battle" ? "character" : "map";
   const value = field === "character" ? selectedCharacter : selectedMap;
@@ -3709,6 +3761,7 @@ for(const button of buttons){
 }
 initializeBattlePicker();
 selectCharacter(mapThemes[selectedMap].character);
+screen("home");
 requestAnimationFrame(frame);
 </script>
 </html>
