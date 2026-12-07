@@ -86,7 +86,7 @@
   aspect-ratio:1;border:2px solid #d8fff58c;border-radius:50%;background:#142924b8;pointer-events:auto;touch-action:none}
 .joystick::before{content:"";position:absolute;inset:21%;border:1px dashed #b6ddd185;border-radius:50%}
 .joystick-thumb{position:absolute;inset:30%;border-radius:50%;background:#99d9cbd9;border:2px solid #e0fff4;pointer-events:none}
-.skill-wheel{position:absolute;right:max(13px,env(safe-area-inset-right));bottom:12px;--radius:clamp(78px,29vmin,116px);--satellite:clamp(37px,12vmin,51px);--main-skill:clamp(57px,18vmin,76px);
+.skill-wheel{position:absolute;right:max(13px,env(safe-area-inset-right));bottom:12px;--radius:clamp(94px,34vmin,140px);--satellite:clamp(45px,14.5vmin,63px);--main-skill:clamp(68px,21vmin,92px);
   width:calc(var(--radius) + var(--main-skill));height:calc(var(--radius) + var(--main-skill))}
 .skill-wheel button{position:absolute;right:calc(var(--main-skill)/2 - var(--satellite)/2 + var(--offset-x,0px));
   bottom:calc(var(--main-skill)/2 - var(--satellite)/2 + var(--offset-y,0px));
@@ -100,12 +100,12 @@
 .second-skill-wheel{--slot-step:calc(var(--satellite) + 8px)}
 .second-skill-wheel button[data-key="k"]{--offset-x:calc(var(--radius)*.7071);--offset-y:calc(var(--radius)*.7071)}
 .second-skill-wheel button[data-key="l"]{--offset-x:calc(var(--radius) + 2 * var(--slot-step));--offset-y:0px;border-color:#a7caf2}
-.skill-wheel b{font-size:clamp(11px,3.7vmin,15px);white-space:nowrap}
-.skill-wheel [data-key="j"] b{font-size:clamp(16px,5.2vmin,23px)}
-.skill-wheel small{font-size:clamp(8px,3vmin,12px);color:#d2e5e0;margin-top:2px;white-space:nowrap}
-.skill-wheel .tap-kind{font:600 clamp(8px,2.6vmin,11px)/1 system-ui;font-style:normal;color:#a8ead3;margin-top:2px;white-space:nowrap}
+.skill-wheel b{font-size:clamp(13px,4.2vmin,18px);white-space:nowrap}
+.skill-wheel [data-key="j"] b{font-size:clamp(19px,5.8vmin,26px)}
+.skill-wheel small{font-size:clamp(10px,3.2vmin,14px);color:#d2e5e0;margin-top:2px;white-space:nowrap}
+.skill-wheel .tap-kind{font:600 clamp(10px,3vmin,13px)/1 system-ui;font-style:normal;color:#a8ead3;margin-top:2px;white-space:nowrap}
 .skill-wheel .tap-kind:empty{display:none}
-.skill-wheel :is([data-key="i"],[data-key="k"],[data-key="space"]) .tap-kind{font-size:clamp(12px,4.3vmin,17px);margin-top:0}
+.skill-wheel :is([data-key="i"],[data-key="k"],[data-key="space"]) .tap-kind{font-size:clamp(15px,5vmin,21px);margin-top:0}
 .skill-wheel button[data-cooling],.skill-wheel button[data-low-energy]{background:#182523d9;border-color:#9caaa6}
 .skill-wheel button[data-cooling] small,.skill-wheel button[data-low-energy] small{color:#ffd797}
 .skill-wheel .ultimate-ready{border-color:#fff0b8;box-shadow:0 0 12px #ffc76a80}
@@ -125,7 +125,7 @@
 }
 </style>
 <main>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.0.33</span></small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.0.35</span></small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="arena" id="game-arena">
 <canvas width="960" height="460" aria-label="大乱斗横版战斗地图"></canvas>
 <div class="arena-hud">
@@ -141,7 +141,7 @@
     <span id="wave">波次 1 / 3 · 剩余 3</span>
     <span id="terrain-status" hidden></span>
     <span id="coords">X 160　Y 110</span>
-    <span class="build-version arena-version" data-build-version>v1.0.33</span>
+    <span class="build-version arena-version" data-build-version>v1.0.35</span>
     <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
   </div>
 </div>
@@ -181,11 +181,18 @@
 </footer>
 <details style="margin-top:14px">
 <summary>技能与连招</summary>
+<ul id="skill-guide"></ul>
+</details>
+<details style="margin-top:14px">
+<summary>玩法与底层规则</summary>
 <p class="editor-note" id="public-charge"></p>
 <p class="editor-note" id="public-combo"></p>
-<p class="editor-note">按住普攻可连续攻击，松手停止。</p>
 <p class="editor-note">防反技能发动后的前 0.2 秒内成功接招，反击必定暴击。防反落空会在剩余冷却上追加 0.75 秒。</p>
-<ul id="skill-guide"></ul>
+<p class="editor-note">WASD 在地图的 X、Y 轴移动，手机用左侧摇杆。普攻共三段，按住会循环出招，松手后当前一段打完即停止。</p>
+<p class="editor-note">普体可被带硬直的攻击打断。技能体能扛普攻硬直，霸体还能扛技能硬直。有效抓取可打断上述体态。伤害独立结算。脱手攻击生成后会继续生效，即使施放者被打断。</p>
+<p class="editor-note">攻击可概率暴击，暴击和奥义会触发震屏。技能命中可积攒奥义点，集满四格可释放奥义。</p>
+<ul id="rules-guide"></ul>
+<p class="editor-note">关卡挑战只选角色，其他地图随机且不重复，所选角色对应地图是最终关。训练场可选地图和无限制模式。</p>
 </details>
 
 <details class="creator-credit">
@@ -292,14 +299,12 @@ const staffSkills = {
   j:{name:"踏潮棍",description:"短按进身平推，长按以技能体突进并加强击退。",damage:32,cd:.84,cost:0,color:"#9ce4ce"},
   i:{name:"回流棍风",description:"短按释放脱手棍风，长按发出更宽的棍风。",damage:29,cd:1,cost:0,color:"#bde0ff"},
   k:{name:"预留",description:"",damage:1,cd:0,cost:0,color:"#9ce4ce"},
-  l:{name:"少林棍五式",description:"横打、平推、上挑硬直、低位回扫、锁肩抓取。",damage:17,cd:.21,cost:0,color:"#cef6b8"}
+  l:{name:"少林棍三式",description:"横打、进步推棍、上挑造成硬直。",damage:17,cd:.21,cost:0,color:"#cef6b8"}
 };
 const staffNormals = [
   {name:"横打",range:79,power:.9},
   {name:"进步推棍",range:88,power:1,step:19},
-  {name:"挑棍",range:95,stagger:.23,power:1.15},
-  {name:"贴地回扫",range:105,stagger:.26,power:1},
-  {name:"锁肩摔",range:118,result:"grab",power:1.5}
+  {name:"挑棍",range:95,stagger:.23,power:1.15}
 ];
 const staffChords = {
   ij:{name:"截浪挑棍",range:117,push:16,step:64,damage:41,color:"#9ce4ce",
@@ -439,7 +444,7 @@ const skillCategories = {
   doctor:{i:"射击",k:"范围",l:"防御",space:"范围"}
 };
 const comboRoutes = {
-  staff:{from:[],to:[],tip:"长按 J 最多打三段。电脑同时按两个键，手机从任一按钮滑向另一个并松手。组合仅有 J＋I、J＋L、I＋L。K 道具独立使用。"},
+  staff:{from:[],to:[],tip:"电脑同时按两个键，手机从任一按钮滑向另一个并松手。组合仅有 J＋I、J＋L、I＋L。K 道具独立使用。"},
   runner:{from:["k"],to:["l"],label:"聚敌印记",tip:"K 环斩先标记敌人，L 光刃追击伤害增加 30%。I 破甲还能放大后续伤害。"},
   samurai:{from:["j"],to:["i"],label:"招架破绽",tip:"J 袈裟二连打出破绽后，接 I 踏步突刺增加 30% 伤害。"},
   cowboy:{from:["k"],to:["i","l"],label:"套索标记",tip:"K 套索拉近敌人后，接 I 扇面三连或 L 后撤还击增加 30% 伤害。"},
@@ -568,6 +573,21 @@ function applyCharacter(name, skills, url, energy = energyRules) {
     if (portrait) portrait.src = url;
   }
 }
+function renderDuelRules() {
+  const guide = byId("rules-guide");
+  guide.textContent = "";
+  const add = text => {
+    const row = document.createElement("li");
+    row.textContent = text;
+    guide.append(row);
+  };
+  add("K 道具。击败敌人后可能掉落道具。靠近拾取，一次持有一个，使用后清空。");
+  add("每次击败敌人回复 "+combatRecovery.killHp+" 点生命。倒地后可在 "+combatRecovery.reviveSeconds+
+    " 秒内按空格，消耗一格奥义点复活，并回复至 "+combatRecovery.reviveHp+" 点生命。");
+  for (const utility of Object.values(staffUtilities)) {
+    add("道具「"+utility.label+"」 "+utility.description);
+  }
+}
 function renderDuelGuide() {
   const guide = byId("skill-guide");
   guide.textContent = "";
@@ -578,7 +598,7 @@ function renderDuelGuide() {
   };
   const loadout = duelLoadouts[selectedCharacter];
   const label = key => duelButtonLabels[key]+"（"+keyLabel(key)+"）";
-  add(label("l")+" "+attacks.l.name+"。长按最多三段；第三、第四段命中后松手再按，接第四段和抓取。");
+  add(label("l")+" "+attacks.l.name+"。"+attacks.l.description);
   for (const key of ["j","i"]) {
     const skill = attacks[key];
     const base = loadout && (key==="j" ? loadout.first : loadout.second);
@@ -592,12 +612,6 @@ function renderDuelGuide() {
     add(label(key)+" "+skill.name+"。短按 "+short+"，冷却 "+skill.cd+" 秒。长按 "+long+"，冷却 "+chargedCooldown(skill.cd)+" 秒。");
   }
   add(label("o")+" "+ultimateSkills[selectedCharacter].name+"，消耗四格奥义点。");
-  add(label("space")+" 击败敌人后可能掉落道具。靠近拾取，一次持有一个，使用后清空。");
-  add("每次击败敌人回复 "+combatRecovery.killHp+" 点生命。倒地后可在 "+combatRecovery.reviveSeconds+
-    " 秒内按空格，消耗一格奥义点复活，并回复至 "+combatRecovery.reviveHp+" 点生命。");
-  for (const utility of Object.values(staffUtilities)) {
-    add("道具「"+utility.label+"」 "+utility.description);
-  }
   for (const [keys,move] of Object.entries(currentDuelChords())) {
     const actions = ["j","i","l"].filter(key=>keys.includes(key)).map(key=>secondKeyboard[key]);
     const labels = actions.map(action=>duelButtonLabels[action]);
@@ -630,8 +644,9 @@ if (testEdition) try {
       doctor:{j:"巡诊手杖",i:"提灯引路",k:"冷雾封路",l:"护符反震"}
     };
     for (const [key,oldName] of Object.entries(previousNames[character] || {})) {
-      if (profile.skills[key]?.name !== oldName) continue;
+      if (profile.skills[key]?.name !== oldName && !(character === "staff" && profile.skills[key]?.name === "少林棍五式")) continue;
       profile.skills[key].name = presets[character].skills[key].name;
+      if (character === "staff") profile.skills[key].description = staffSkills.l.description;
       if (character === "mobster" && key === "l") Object.assign(profile.skills[key],mobsterSkills.l);
     }
     profiles[character] = profile;
@@ -660,8 +675,9 @@ function selectCharacter(character) {
     : "I、K、L 每命中一个敌人充一格。集满四格后按空格释放奥义。";
   byId("public-charge").textContent = chargeRule;
   const loadout = secondCharacter() ? duelLoadouts[character] : null;
-  const comboTip = loadout ? comboRoutes.staff.tip : comboRoutes[character].tip;
+  const comboTip = secondCharacter() ? comboRoutes.staff.tip : comboRoutes[character].tip;
   byId("public-combo").textContent = comboTip;
+  if (secondCharacter()) renderDuelRules();
   if (testEdition) {
     byId("charge-rule").textContent = chargeRule;
     byId("combo-rule").textContent = comboTip;
@@ -673,7 +689,7 @@ function selectCharacter(character) {
     j:{...loadout.first,color:preset.skills.i.color,description:loadout.first.tip+"。长按强化出招。",cost:0},
     i:{...loadout.second,color:preset.skills.l.color,description:loadout.second.tip+"。长按强化出招。",cost:0},
     k:staffSkills.k,
-    l:{...preset.skills.j,cd:.24,description:"前三段连续攻击，第三段命中后可手动接第四段，再接第五段抓取。",cost:0}
+    l:{...preset.skills.j,cd:.24,description:"三段连续攻击。",cost:0}
   } : preset.skills;
   if (loadout) {
     let saved = duelProfiles[character];
@@ -968,7 +984,7 @@ function reset() {
     energy:energyRules.max, energyWarning:0, ultimate:0, action:null, moving:false, stance:null, dash:null,
     comboWindow:0,dodge:0,freeDash:0,thrustPrep:null,basicRepeat:0};
   if (secondCharacter()) Object.assign(player,{staffTime:0,staffInput:null,staffSwipe:null,staffMove:null,
-    staffCombo:0,staffComboUntil:0,staffConfirmedStage:0,staffAutoStopped:false,staffManualUntil:0,
+    staffCombo:0,staffComboUntil:0,
     reaction:null,utilityItem:null,utilityArmor:0});
   impactShake.left = 0;
   wave = 1;
@@ -990,7 +1006,6 @@ function screen(mode) {
   if (player && secondCharacter()) {
     player.staffInput = null;
     player.staffSwipe = null;
-    player.staffManualUntil = 0;
   }
   byId("overlay").hidden = mode === "playing";
   byId("battle-mode-label").hidden = mode !== "ready";
@@ -1222,13 +1237,6 @@ function holdBasic(source) {
   if (heldBasics.has(source)) return;
   heldBasics.add(source);
   if (heldBasics.size === 1) {
-    if (secondCharacter()) {
-      player.staffAutoStopped = false;
-      if (canContinueStaffCombo() && (player.staffRecovery > 0 || player.cooldown.l > 0)) {
-        player.staffManualUntil = player.staffTime+.18;
-        return;
-      }
-    }
     attack(basicKey());
     player.basicRepeat = .08;
   }
@@ -1236,35 +1244,19 @@ function holdBasic(source) {
 function repeatBasic(dt) {
   player.basicRepeat = Math.max(0,player.basicRepeat-dt);
   if (!heldBasics.size || player.basicRepeat > 0 || (!trainingUnlimited() && player.cooldown[basicKey()] > 0)) return;
-  if (secondCharacter() && (player.staffAutoStopped || player.staffCombo >= 3)) return;
   attack(basicKey());
   player.basicRepeat = .08;
 }
 const staffChordWindow = .12;
 const staffHoldTime = .35;
 const staffMoveTiming = {
-  "横打":[.05,.07],"进步推棍":[.06,.08],"挑棍":[.075,.09],"贴地回扫":[.08,.10],"锁肩摔":[.10,.17],
+  "横打":[.05,.07],"进步推棍":[.06,.08],"挑棍":[.075,.09],
   "踏潮棍":[.09,.10],"踏潮·蓄势":[.16,.15],"回流棍风":[.10,.12],"贴地棍风":[.14,.15],
   "截浪挑棍":[.10,.12],"伏潮横扫":[.115,.15],"双潮棍风":[.14,.15]
 };
 function canStartStaffMove() {
   return state === "playing" && !bossScene && !ultimateScene && !player.stun && !player.reaction && !player.staffMove && !player.dash && !player.stance &&
     !(player.staffRecovery > 0);
-}
-function canContinueStaffCombo() {
-  return player.staffTime <= player.staffComboUntil && player.staffCombo >= 3 &&
-    player.staffConfirmedStage === player.staffCombo;
-}
-function advanceStaffManualInput() {
-  if (!player.staffManualUntil) return;
-  if (player.staffTime > player.staffManualUntil || !canContinueStaffCombo()) {
-    player.staffManualUntil = 0;
-    return;
-  }
-  if (canStartStaffMove() && (trainingUnlimited() || !(player.cooldown.l > 0))) {
-    player.staffManualUntil = 0;
-    startStaffMove("l");
-  }
 }
 function staffReaction(actor,type) {
   if (type === "grab") actor.reaction = {type,left:.32};
@@ -1381,20 +1373,16 @@ function startStaffMove(key, chord=null, charged=false) {
   let stage = 0;
   let move;
   if (basic) {
-    if (player.staffTime > player.staffComboUntil ||
-        (player.staffCombo >= 3 && player.staffConfirmedStage !== player.staffCombo)) player.staffCombo = 0;
+    if (player.staffTime > player.staffComboUntil) player.staffCombo = 0;
     stage = player.staffCombo+1;
     move = staffNormals[player.staffCombo];
     if (loadout) {
       move = {...move,...loadout.normal,
-        range:stage===5 ? 101 : loadout.normal.range+(stage-1)*8,
-        trace:stage < 5 && loadout.normal.trace,
+        range:loadout.normal.range+(stage-1)*8,
         visual:selectedCharacter==="samurai" && stage%2===0 ? "return-cut" : loadout.normal.visual};
     }
     player.staffCombo = (player.staffCombo+1) % staffNormals.length;
     player.staffComboUntil = player.staffTime+.66;
-    player.staffConfirmedStage = 0;
-    if (heldBasics.size && stage >= 3) player.staffAutoStopped = true;
   } else if (chord) {
     move = chord;
   } else if (loadout) {
@@ -1432,7 +1420,7 @@ function startStaffMove(key, chord=null, charged=false) {
   const duration = windup+recovery;
   player.action = {key:move.visual || "staff-strike",left:duration,duration,motion:move.name,contact:windup/duration};
   player.staffMove = {left:windup,body:move.body || (!basic && charged && key === "j" ? "skill":"normal"),
-    recovery,impacts:[{move,skill,key:chord?"chord":key,charge:!basic,stage}]};
+    recovery,impacts:[{move,skill,key:chord?"chord":key,charge:!basic}]};
   if (!basic) effects.push({type:"staff-notice",x:player.x,y:player.y,life:.55,max:.55,color:skill.color,text:move.name});
 }
 function advanceStaffMove(dt) {
@@ -1440,16 +1428,12 @@ function advanceStaffMove(dt) {
   if (!action) return;
   action.left -= dt;
   while (action.left <= 0 && action.impacts.length) {
-    const {move,skill,key,charge,stage} = action.impacts.shift();
+    const {move,skill,key,charge} = action.impacts.shift();
     if (move.motion) {
       const duration = action.impacts.length ? .13 : action.recovery;
       player.action = {key:"staff-strike",left:duration,duration,motion:move.motion,contact:.28};
     }
-    const connected = playStaffImpact(move,skill,key,charge);
-    if (stage) {
-      player.staffConfirmedStage = connected ? stage : 0;
-      if (stage >= 3 && !connected) player.staffCombo = 0;
-    }
+    playStaffImpact(move,skill,key,charge);
     action.left += .13;
   }
   if (!action.impacts.length) {
@@ -1541,7 +1525,7 @@ function beginStaffInput(key,source="keyboard") {
     input.inputs.set(key,source);
     return;
   }
-  if (canStartStaffMove() || (key === "l" && canContinueStaffCombo())) {
+  if (canStartStaffMove()) {
     player.staffInput = {origin:key,started:player.staffTime,inputs:new Map([[key,source]])};
   }
 }
@@ -1583,7 +1567,7 @@ function startStaffSwipe(key,source,x,y) {
     attack(key);
     return;
   }
-  if (player.staffSwipe || (!canStartStaffMove() && !(key==="l" && canContinueStaffCombo()))) return;
+  if (player.staffSwipe || !canStartStaffMove()) return;
   player.staffSwipe = {origin:key,source,x,y,started:player.staffTime,target:null,moved:false,committed:false};
 }
 function trackStaffSwipe(source,x,y) {
@@ -1901,8 +1885,6 @@ function hurtPlayer(attacker, damage, reaction = null, power = "skill") {
     player.staffSwipe = null;
     player.staffRecovery = 0;
     player.staffCombo = 0;
-    player.staffConfirmedStage = 0;
-    player.staffManualUntil = 0;
     staffReaction(player,reaction);
   }
   player.stun = .26;
@@ -2062,7 +2044,6 @@ function update(dt) {
   impactShake.left = Math.max(0, impactShake.left - dt);
   player.stun = Math.max(0, player.stun - dt);
   for (const key of Object.keys(attacks)) player.cooldown[key] = Math.max(0,(player.cooldown[key] || 0)-dt);
-  if (secondCharacter()) advanceStaffManualInput();
   repeatBasic(dt);
   if (player.stance && (player.stance.left -= dt) <= 0) endCounterStance();
   let dashTime = dt;
@@ -2617,8 +2598,6 @@ const staffPoses = {
   "横打":[[5,-54,-1.7,-.19,-3],[32,-51,.38,.18,7]],
   "进步推棍":[[6,-44,.11,-.17,-3],[38,-50,-.07,.25,10]],
   "挑棍":[[9,-29,.9,.25,-3],[27,-70,-1.60,-.10,8]],
-  "贴地回扫":[[5,-40,-2.5,.27,-5],[33,-23,.19,.38,10]],
-  "锁肩摔":[[7,-62,-1.2,-.24,-4],[19,-40,2.64,.40,9]],
   "踏潮棍":[[6,-42,.5,.14,-4],[37,-50,-.16,.32,13]],
   "踏潮·蓄势":[[4,-34,1.2,-.31,-10],[40,-60,-.55,.34,17]],
   "回流棍风":[[3,-56,-2.25,-.19,-4],[36,-56,-.3,.20,6]],
@@ -3302,7 +3281,6 @@ function draw() {
     if (player.staffSwipe && !player.staffSwipe.committed) staffHint = player.staffSwipe.target ? "松手发动组合" : "滑向另一技能";
     else if (player.staffInput) staffHint = player.staffInput.inputs.size > 1 ? "组合已接入" : "按住可组合";
     else if (player.utilityArmor > 0) staffHint = "霸体 " + (Math.ceil(player.utilityArmor*10)/10).toFixed(1)+"秒";
-    else if (canContinueStaffCombo()) staffHint = "再按普攻 · 第 " + (player.staffCombo+1) + " 段";
   }
   comboHint.textContent = staffHint;
   comboHint.hidden = !staffHint;
@@ -3642,7 +3620,6 @@ window.addEventListener("blur",()=>{
   if (player && secondCharacter()) {
     player.staffInput = null;
     player.staffSwipe = null;
-    player.staffManualUntil = 0;
   }
 });
 for(const button of buttons){
