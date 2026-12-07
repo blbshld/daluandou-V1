@@ -56,8 +56,8 @@
 .skill-wheel button[data-key="k"]{--offset-x:calc(var(--radius)*.866);--offset-y:calc(var(--radius)*.5)}
 .skill-wheel button[data-key="l"]{--offset-x:calc(var(--radius)*.5);--offset-y:calc(var(--radius)*.866)}
 .skill-wheel button[data-key="space"]{--offset-y:var(--radius);border-color:#ffd18a}
-.skill-wheel b{font-size:clamp(11px,4.4vmin,19px)}
-.skill-wheel [data-key="j"] b{font-size:clamp(23px,8vmin,34px)}
+.skill-wheel b{font-size:clamp(11px,3.7vmin,15px);white-space:nowrap}
+.skill-wheel [data-key="j"] b{font-size:clamp(16px,5.2vmin,23px)}
 .skill-wheel small{font-size:clamp(9px,3.4vmin,12px);color:#d2e5e0;margin-top:3px;white-space:nowrap}
 .skill-wheel button[data-cooling],.skill-wheel button[data-low-energy]{background:#182523d9;border-color:#9caaa6}
 .skill-wheel button[data-cooling] small,.skill-wheel button[data-low-energy] small{color:#ffd797}
@@ -72,24 +72,24 @@
 }
 </style>
 <main>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.0.0</span></small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.0.1</span></small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="loadout"><label>角色<select id="character-choice"><option value="athenian">雅典卫兵</option><option value="samurai">日本武士</option><option value="cowboy">西部牛仔</option><option value="pirate">海盗</option><option value="ninja">忍者</option><option value="wuxia">江湖大侠</option><option value="mobster">黑帮大佬</option><option value="doctor">鸟嘴医生</option></select></label><label>地图<select id="map-choice"><option value="temple">古希腊海滨神庙</option><option value="bamboo">竹林神社</option><option value="frontier">西部小镇</option><option value="voyage">大航海</option><option value="secret">日本密室</option><option value="tavern">江湖酒馆</option><option value="alley">夜晚小巷</option><option value="plague">黑死病</option></select></label></div>
 <div class="arena" id="game-arena">
 <canvas width="960" height="460" aria-label="大乱斗横版战斗地图"></canvas>
 <div class="arena-hud">
 <div class="hud"><span><strong id="hero-name">雅典卫兵</strong> · 生命 <meter id="health" min="0" max="100" value="100" aria-label="生命"></meter> <b id="hp">100</b> <strong id="hurt-status" hidden>· 受击僵直</strong></span><span>能量 <meter id="energy" min="0" max="100" value="100" aria-label="能量"></meter> <b id="energy-value">100 / 100</b> <strong id="energy-status" hidden>· 能量不足</strong></span><span id="wave">波次 1 / 3 · 剩余 3</span><span id="coords">X 160　Y 110</span></div>
-<div class="hud"><span>奥义能量 <span id="ultimate-gauge" class="ultimate-gauge" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <strong id="ultimate-status">0 / 4</strong></span><span class="build-version arena-version" data-build-version>v1.0.0</span></div>
+<div class="hud"><span>奥义能量 <span id="ultimate-gauge" class="ultimate-gauge" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <strong id="ultimate-status">0 / 4</strong></span><span class="build-version arena-version" data-build-version>v1.0.1</span></div>
 <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
 </div>
 <div class="arena-actions"><button id="touch-pause">暂停</button><button id="exit-landscape">退出横屏</button></div>
 <div class="touch-controls" id="touch-controls" hidden>
   <div class="joystick" id="joystick" role="group" aria-label="移动轮盘"><div class="joystick-thumb" id="joystick-thumb"></div></div>
   <div class="skill-wheel" aria-label="技能">
-    <button type="button" data-key="j" aria-label="普攻 J"><b>J</b><small></small></button>
-    <button type="button" data-key="i" aria-label="技能 I"><b>I</b><small></small></button>
-    <button type="button" data-key="k" aria-label="技能 K"><b>K</b><small></small></button>
-    <button type="button" data-key="l" aria-label="技能 L"><b>L</b><small></small></button>
-    <button type="button" data-key="space" aria-label="奥义"><b>奥义</b><small></small></button>
+    <button type="button" data-key="j" aria-label="普攻"><b>普攻</b><small></small></button>
+    <button type="button" data-key="i" aria-label="位移"><b>位移</b><small></small></button>
+    <button type="button" data-key="k" aria-label="范围"><b>范围</b><small></small></button>
+    <button type="button" data-key="l" aria-label="防御"><b>防御</b><small></small></button>
+    <button type="button" data-key="space" aria-label="范围奥义"><b>范围</b><small></small></button>
   </div>
 </div>
 <div class="overlay" id="overlay"><h2 id="headline">清空废弃站台</h2><p id="hint">击退三波巡逻机器人。</p><button id="start">开始战斗</button></div>
@@ -180,6 +180,17 @@ const doctorSkills = {
   i:{name:"照疫提灯",description:"提灯光束命中时添加两层疫痕，并回复 8 点生命。",damage:29,cd:.88,cost:19,motion:.30,color:"#f9ce86"},
   k:{name:"封疫冷雾",description:"命中附近敌人并引爆其疫痕。每层增加 10 点伤害。",damage:25,range:117,cd:1.10,cost:22,motion:.38,color:"#aee1d8"},
   l:{name:"隔离护符",description:"维持 0.65 秒的防护屏障。首次挡下攻击时反震并给攻击者附加一层疫痕。",damage:27,cd:1.12,cost:18,motion:.65,color:"#c1e5d1"}
+};
+const skillCategories = {
+  runner:{i:"伤害",k:"范围",l:"射击",space:"范围"},
+  samurai:{i:"位移",k:"防御",l:"防御",space:"伤害"},
+  cowboy:{i:"射击",k:"伤害",l:"位移",space:"射击"},
+  athenian:{i:"位移",k:"范围",l:"防御",space:"范围"},
+  pirate:{i:"射击",k:"范围",l:"射击",space:"射击"},
+  ninja:{i:"射击",k:"位移",l:"范围",space:"范围"},
+  wuxia:{i:"位移",k:"范围",l:"范围",space:"范围"},
+  mobster:{i:"射击",k:"范围",l:"伤害",space:"射击"},
+  doctor:{i:"射击",k:"范围",l:"防御",space:"范围"}
 };
 const comboRoutes = {
   runner:{from:["k"],to:["l"],label:"聚敌印记",tip:"K 环斩先标记敌人，L 光刃追击伤害增加 30%。I 破甲还能放大后续伤害。"},
@@ -364,11 +375,24 @@ function selectCharacter(character) {
     profile.skills, profile.image, profile.energy || preset.energy);
   const guide = byId("skill-guide");
   guide.textContent = "";
+  const categories = {j:"普攻",...skillCategories[character]};
   for (const [key,skill] of Object.entries(profile.skills)) {
     const row = document.createElement("li");
     const description = character === "runner" ? skillEffects[key] : preset.skills[key].description;
-    row.textContent = key.toUpperCase() + " " + skill.name + "　" + description;
+    row.textContent = key.toUpperCase() + " " + skill.name + "（" + categories[key] + "） " + description;
     guide.append(row);
+  }
+  const ultimate = ultimateSkills[character];
+  const ultimateGuide = document.createElement("li");
+  ultimateGuide.textContent = "空格 " + ultimate.name + "（" + categories.space + "奥义）";
+  guide.append(ultimateGuide);
+  for (const button of buttons) {
+    if (!button.closest?.(".skill-wheel")) continue;
+    const key = button.dataset.key;
+    const category = categories[key];
+    const name = key === "space" ? ultimate.name : profile.skills[key].name;
+    button.querySelector("b").textContent = category;
+    button.setAttribute("aria-label",key === "space" ? category + "奥义，" + name : category + "，" + name);
   }
   if (testEdition) status.textContent = "";
   reset();
