@@ -72,13 +72,13 @@
 }
 </style>
 <main>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.0.1</span></small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.0.3</span></small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="loadout"><label>角色<select id="character-choice"><option value="athenian">雅典卫兵</option><option value="samurai">日本武士</option><option value="cowboy">西部牛仔</option><option value="pirate">海盗</option><option value="ninja">忍者</option><option value="wuxia">江湖大侠</option><option value="mobster">黑帮大佬</option><option value="doctor">鸟嘴医生</option></select></label><label>地图<select id="map-choice"><option value="temple">古希腊海滨神庙</option><option value="bamboo">竹林神社</option><option value="frontier">西部小镇</option><option value="voyage">大航海</option><option value="secret">日本密室</option><option value="tavern">江湖酒馆</option><option value="alley">夜晚小巷</option><option value="plague">黑死病</option></select></label></div>
 <div class="arena" id="game-arena">
 <canvas width="960" height="460" aria-label="大乱斗横版战斗地图"></canvas>
 <div class="arena-hud">
 <div class="hud"><span><strong id="hero-name">雅典卫兵</strong> · 生命 <meter id="health" min="0" max="100" value="100" aria-label="生命"></meter> <b id="hp">100</b> <strong id="hurt-status" hidden>· 受击僵直</strong></span><span>能量 <meter id="energy" min="0" max="100" value="100" aria-label="能量"></meter> <b id="energy-value">100 / 100</b> <strong id="energy-status" hidden>· 能量不足</strong></span><span id="wave">波次 1 / 3 · 剩余 3</span><span id="coords">X 160　Y 110</span></div>
-<div class="hud"><span>奥义能量 <span id="ultimate-gauge" class="ultimate-gauge" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <strong id="ultimate-status">0 / 4</strong></span><span class="build-version arena-version" data-build-version>v1.0.1</span></div>
+<div class="hud"><span>奥义能量 <span id="ultimate-gauge" class="ultimate-gauge" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <strong id="ultimate-status">0 / 4</strong></span><span class="build-version arena-version" data-build-version>v1.0.3</span></div>
 <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
 </div>
 <div class="arena-actions"><button id="touch-pause">暂停</button><button id="exit-landscape">退出横屏</button></div>
@@ -102,6 +102,7 @@
 <summary>技能与连招</summary>
 <p class="editor-note" id="public-charge"></p>
 <p class="editor-note" id="public-combo"></p>
+<p class="editor-note">防反技能发动后的前 0.2 秒内成功接招，反击必定暴击。防反落空会在剩余冷却上追加 0.75 秒。</p>
 <ul id="skill-guide"></ul>
 </details>
 
@@ -135,9 +136,9 @@ const skillEffects = {
 };
 const samuraiSkills = {
   j:{name:"袈裟二连",description:"斜向下劈，短时间内再按 J 接反手横斩。横斩范围更宽，每次命中充能。",damage:25,range:87,width:30,cd:.27,cost:0,motion:.24,color:"#ffd4aa"},
-  i:{name:"踏步突刺",description:"压低身形向前踏步，以刀尖贯穿沿途敌人，每个目标只命中一次。",damage:38,cd:.85,cost:20,motion:.22,color:"#ffd17c"},
+  i:{name:"踏步突刺",description:"原地招架 0.16 秒，期间可被打断。随后向前突刺 208 距离单位，突刺期间不可打断。",damage:38,cd:.85,cost:20,motion:.18,windup:.16,distance:208,color:"#ffd17c"},
   k:{name:"居合返",description:"原地纳刀架势 0.55 秒。期间受击会化解伤害，锁定攻击者并拔刀突刺。",damage:54,cd:1.5,cost:25,motion:.55,color:"#f2bcff"},
-  l:{name:"拨刀回斩",description:"架刀格挡 0.65 秒，期间可移动。首次成功格挡会立即回斩攻击者并充能。",damage:30,cd:1,cost:14,motion:.65,color:"#a5d9ff"}
+  l:{name:"拨刀回斩",description:"架刀格挡 0.65 秒，期间移速降为平时的 55%。首次成功格挡会立即回斩攻击者并充能。",damage:30,cd:1,cost:14,motion:.65,moveFactor:.55,color:"#a5d9ff"}
 };
 const cowboySkills = {
   j:{name:"拔枪快射",description:"拔出左轮向前快射，免费，击中第一名敌人即停止。",damage:19,cd:.32,cost:0,motion:.24,color:"#ffe1a0"},
@@ -147,7 +148,7 @@ const cowboySkills = {
 };
 const athenianSkills = {
   j:{name:"长矛点刺",description:"向前直刺，距离较远，攻击范围较窄。",damage:23,range:116,width:22,cd:.31,cost:0,motion:.28,color:"#ffe0a0"},
-  i:{name:"举盾冲锋",description:"举盾向前冲撞，击中并推开沿途敌人。",damage:32,cd:.9,cost:20,motion:.25,color:"#f0c67e"},
+  i:{name:"举盾冲锋",description:"举盾冲撞并推开沿途敌人。冲锋期间会承受伤害，但不会被打断。",damage:32,cd:.9,cost:20,motion:.25,color:"#f0c67e",armored:true},
   k:{name:"横矛扫阵",description:"横扫前方扇区，推开成群敌人。",damage:39,range:124,width:68,cd:1.1,cost:25,motion:.38,color:"#ffe3ae"},
   l:{name:"盾墙反震",description:"架盾 0.7 秒，可缓慢移动。挡住正面攻击后，以盾反击并推开首名攻击者。",damage:28,cd:1.15,cost:16,motion:.7,color:"#9ee2d7"}
 };
@@ -165,7 +166,7 @@ const ninjaSkills = {
 };
 const wuxiaSkills = {
   j:{name:"探路拳",description:"贴身出拳，命中后让敌人露出破绽。",damage:22,range:76,width:29,cd:.26,cost:0,motion:.24,color:"#e8f0cb"},
-  i:{name:"踏燕拳",description:"掠步向前出拳，击中沿途敌人并打出破绽。",damage:33,cd:.80,cost:18,motion:.23,color:"#ade6ce"},
+  i:{name:"踏燕拳",description:"掠步出拳并闪避来袭。闪避成功后，2 秒内可无视冷却免费再放一次。",damage:33,cd:.80,cost:18,motion:.23,color:"#ade6ce"},
   k:{name:"推山掌",description:"掌击前方敌人，利用拳招打出的破绽，击退后令目标失衡。",damage:36,range:128,width:64,cd:1.04,cost:22,motion:.34,color:"#ffcf96"},
   l:{name:"回风剑",description:"拔剑横扫四周，对失衡目标造成额外伤害。",damage:31,range:176,cd:1.05,cost:24,motion:.36,color:"#aee4ff"}
 };
@@ -479,14 +480,26 @@ let landscapeMode = false;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 let player, foes, shots, effects, barrels, allies, wave, state, nextWave, previous;
 let ultimateScene = null;
+let bossScene = null;
 const ultimateSceneDuration = 1;
+const bossSceneDuration = 1.2;
+const perfectWindow = .20;
+const missedCounterCooldown = .75;
+const freeDashWindow = 2;
 const impactShake = {left:0, duration:.2, strength:0};
 const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
 
+const soldierStyles = {
+  quick:{reach:45,width:24,damage:7,recovery:.63,speed:122},
+  heavy:{reach:92,width:50,damage:14,recovery:1.25,speed:76,name:"重击",shape:"ring",windup:.49},
+  ranged:{reach:255,width:25,damage:8,recovery:1.1,speed:94,name:"远程攻击",shape:"lane",windup:.42}
+};
 function spawn() {
+  const styles = ["quick","heavy","ranged"];
   foes = Array.from({length: wave + 2}, (_, i) => ({
     x: 600 + (i % 3) * 125, y: 40 + i * 38, hp: 44 + wave * 4,
-    face: -1, strike: .5 + i * .11, flash: 0, stun: 0, exposed: 0
+    face: -1, strike: .5 + i * .11, flash: 0, stun: 0, exposed: 0,
+    soldier:styles[(i+wave-1) % styles.length]
   }));
   nextWave = .8;
 }
@@ -495,14 +508,17 @@ function spawnBoss() {
   const maxHp = 280;
   foes = [{x:737,y:110,face:-1,hp:maxHp,maxHp,character,boss:true,patterns:bossPatterns[selectedMap],
     pattern:0,windup:null,strike:.65,flash:0,stun:0,exposed:0}];
+  bossScene = {x:foes[0].x,y:foes[0].y,elapsed:0,duration:bossSceneDuration,
+    title:presets[character].name,kicker:"首领登场",color:"#ffc08c"};
 }
 function reset() {
   held.clear();
   resetStick();
   ultimateScene = null;
+  bossScene = null;
   player = {x: 160, y: 110, hp: 100, face: 1, cooldown: {}, flash: 0, stun: 0,
     energy:energyRules.max, energyWarning:0, ultimate:0, action:null, moving:false, stance:null, dash:null,
-    comboWindow:0};
+    comboWindow:0,dodge:0,freeDash:0,thrustPrep:null};
   impactShake.left = 0;
   wave = 1;
   shots = [];
@@ -556,34 +572,44 @@ function comboDamage(foe, key, damage) {
   if (selectedCharacter === "wuxia" && key === "k") foe.link = {label:"掌击失衡",left:3};
   return damage;
 }
-function hit(foe, damage, direction, color, strength = 3, charge = false, key = "") {
+function hit(foe, damage, direction, color, strength = 3, charge = false, key = "", perfect = false) {
   damage = comboDamage(foe,key,damage);
-  const critical = Math.random() < criticalChance;
+  const critical = perfect || Math.random() < criticalChance;
   const vulnerability = foe.exposed > 0 ? 1.5 : 1;
   damage = Math.round(damage * vulnerability * (critical ? criticalMultiplier : 1));
   foe.hp -= damage;
   foe.flash = .15;
   foe.stun = Math.max(foe.stun || 0, .16);
   if (critical) shakeOnImpact(strength + 4);
-  if (!foe.boss) foe.strike = Math.max(foe.strike,.34);
+  if (!foe.boss) {
+    foe.strike = Math.max(foe.strike,.34);
+    foe.windup = null;
+  }
   foe.x = clamp(foe.x + direction * 15, 20, 940);
   if (charge) player.ultimate = Math.min(ultimateMax, player.ultimate + 1);
   const lifetime = critical ? .62 : .42;
   effects.push({type:"number", x:foe.x, y:foe.y, life:lifetime, max:lifetime, color, damage, critical});
 }
 function attack(key) {
-  if (ultimateScene || player.stun > 0 || player.stance || player.dash) return;
+  if (ultimateScene || bossScene || player.stun > 0 || player.stance || player.dash || player.thrustPrep) return;
   if (key === "space") {
     useUltimate();
     return;
   }
   const a = attacks[key];
-  if (player.cooldown[key] > 0) return;
-  if (player.energy < a.cost) {
+  const dodgeDash = selectedCharacter === "wuxia" && key === "i";
+  const freeDash = dodgeDash && player.freeDash > 0;
+  const cost = freeDash ? 0 : a.cost;
+  if (!freeDash && player.cooldown[key] > 0) return;
+  if (player.energy < cost) {
     player.energyWarning = .75;
     return;
   }
-  player.energy = Math.max(0, player.energy - a.cost);
+  if (dodgeDash) {
+    player.freeDash = 0;
+    player.dodge = freeDash ? 0 : a.motion;
+  }
+  player.energy = Math.max(0, player.energy - cost);
   player.energyWarning = 0;
   player.action = {key, left:a.motion, duration:a.motion};
   player.cooldown[key] = a.cd;
@@ -598,9 +624,9 @@ function attack(key) {
   }
   if (selectedCharacter === "samurai") {
     if (key === "k" || key === "l") {
-      player.stance = {key, left:a.motion};
+      player.stance = {key,left:a.motion,moveFactor:a.moveFactor};
     } else if (key === "i") {
-      beginDash(x + face * 146, y, a.motion);
+      player.thrustPrep = {left:a.windup,x:x+face*a.distance,y,duration:a.motion};
     } else {
       const followUp = player.comboWindow > 0;
       player.comboWindow = followUp ? 0 : .65;
@@ -674,6 +700,7 @@ function themedAttack(key, skill) {
   const doctor = selectedCharacter === "doctor";
   if ((athenian || wuxia) && key === "i") {
     beginDash(x+face*119,y,skill.motion);
+    player.dash.armored = Boolean(skill.armored);
     return;
   }
   if ((athenian || doctor) && key === "l") {
@@ -747,13 +774,15 @@ function useUltimate() {
   const skill = ultimateSkills[selectedCharacter];
   const radial = ["runner","athenian","wuxia","doctor"].includes(selectedCharacter);
   const {x,y,face} = player;
-  ultimateScene = {skill,radial,x,y,face,elapsed:0};
+  ultimateScene = {skill,radial,x,y,face,elapsed:0,duration:ultimateSceneDuration,
+    title:skill.name,kicker:"奥义",color:skill.color};
   player.action = null;
   player.moving = false;
   impactShake.left = 0;
 }
 function resolveUltimate({skill,radial,x,y,face}) {
   player.action = {key:"ultimate",left:.48,duration:.48};
+  shakeOnImpact(11);
   if (["cowboy","ninja","mobster"].includes(selectedCharacter)) {
     const distance = foe => Math.hypot(foe.x-x,(foe.y-y)*1.45);
     const targets = foes.filter(foe => foe.hp > 0 && distance(foe) <= skill.range)
@@ -782,7 +811,7 @@ function resolveUltimate({skill,radial,x,y,face}) {
 }
 function advanceUltimateScene(dt) {
   ultimateScene.elapsed += dt;
-  if (ultimateScene.elapsed < ultimateSceneDuration) return;
+  if (ultimateScene.elapsed < ultimateScene.duration) return;
   const scene = ultimateScene;
   ultimateScene = null;
   resolveUltimate(scene);
@@ -816,7 +845,7 @@ function advanceDash(dt) {
   }
   dash.left -= dt;
   if (dash.left <= 0) {
-    if (dash.target?.hp > 0) hit(dash.target,skill.damage,player.face,skill.color,9,true,key);
+    if (dash.target?.hp > 0) hit(dash.target,skill.damage,player.face,skill.color,9,true,key,dash.perfect);
     player.dash = null;
   }
 }
@@ -827,30 +856,61 @@ function defendAgainst(foe) {
   const {key} = player.stance;
   const skill = attacks[key];
   const counter = key === "k";
+  const perfect = skill.motion - player.stance.left <= perfectWindow + 1e-9;
   effects.push({type:"guard", x:player.x, y:player.y, life:.24, max:.24, color:skill.color});
+  if (perfect && (counter || !player.stance.replied)) {
+    effects.push({type:"perfect-guard",x:player.x,y:player.y,life:.8,max:.8,color:"#ffe190"});
+  }
   if (counter) {
     player.stance = null;
     player.action = {key:"counter", left:.25, duration:.25};
     beginDash(foe.x, foe.y, .12, foe);
+    player.dash.perfect = perfect;
   } else if (!player.stance.replied) {
     player.stance.replied = true;
     player.face = Math.sign(foe.x-player.x) || player.face;
     player.action = {key:"guard-cut", left:.28, duration:.28};
     effects.push({type:"blade-cut",followUp:true,x:player.x,y:player.y,face:player.face,life:.24,max:.24,color:skill.color});
-    hit(foe,skill.damage,player.face,skill.color,5,true,key);
+    hit(foe,skill.damage,player.face,skill.color,5,true,key,perfect);
     if (player.stance.knockback) foe.x = clamp(foe.x+player.face*32,20,940);
   }
   return true;
 }
+function endCounterStance() {
+  const stance = player.stance;
+  if (!stance) return;
+  if (!stance.replied) {
+    player.cooldown[stance.key] = (player.cooldown[stance.key] || 0) + missedCounterCooldown;
+  }
+  player.stance = null;
+}
 function hurtPlayer(attacker, damage) {
-  if (defendAgainst(attacker) || player.flash) return;
+  if (defendAgainst(attacker)) return;
+  if (player.dodge > 0) {
+    player.dodge = 0;
+    player.freeDash = freeDashWindow;
+    player.flash = Math.max(player.flash,.24);
+    effects.push({type:"dodge-success",x:player.x,y:player.y,life:.8,max:.8,color:"#b7edff"});
+    return;
+  }
+  if (player.flash) return;
   player.hp = Math.max(0,player.hp-damage);
   player.flash = .46;
+  if (player.dash?.armored) return;
   player.stun = .26;
   player.action = null;
   player.dash = null;
-  player.stance = null;
+  player.thrustPrep = null;
+  endCounterStance();
   player.moving = false;
+}
+function resolveEnemyStrike(foe,telegraph) {
+  const {shape,x,y,face,range,damage,width=25} = telegraph;
+  const inRange = shape === "lane"
+    ? (player.x-x)*face >= -14 && (player.x-x)*face <= range && Math.abs(player.y-y) <= width
+    : Math.hypot(player.x-x,(player.y-y)*1.45) <= range;
+  effects.push({...telegraph,type:"boss-strike",life:.30,max:.30,color:"#ffc08c"});
+  if (inRange) hurtPlayer(foe,damage);
 }
 function updateBoss(boss, dt) {
   const moveX = player.x-boss.x, moveY = player.y-boss.y;
@@ -861,12 +921,7 @@ function updateBoss(boss, dt) {
     boss.windup = null;
     boss.swing = .25;
     boss.strike = boss.hp < boss.maxHp/2 ? .55 : .85;
-    const {shape,x,y,face,range,damage} = telegraph;
-    const inRange = shape === "lane"
-      ? (player.x-x)*face >= -14 && (player.x-x)*face <= range && Math.abs(player.y-y) <= 25
-      : Math.hypot(player.x-x,(player.y-y)*1.45) <= range;
-    effects.push({...telegraph,type:"boss-strike",life:.30,max:.30,color:"#ffc08c"});
-    if (inRange) hurtPlayer(boss,damage);
+    resolveEnemyStrike(boss,telegraph);
     return;
   }
   boss.face = Math.sign(moveX) || boss.face;
@@ -882,6 +937,34 @@ function updateBoss(boss, dt) {
     const speed = boss.hp < boss.maxHp/2 ? 134 : 112;
     boss.x += Math.sign(moveX)*Math.min(Math.abs(moveX),speed*dt);
     boss.y += Math.sign(moveY)*Math.min(Math.abs(moveY),86*dt);
+  }
+}
+function updateSoldier(foe,x,y,dt) {
+  const style = soldierStyles[foe.soldier];
+  const reach = style?.reach ?? 39;
+  const width = style?.width ?? 23;
+  if (foe.windup) {
+    const telegraph = foe.windup;
+    telegraph.left -= dt;
+    if (telegraph.left > 0) return;
+    foe.windup = null;
+    foe.swing = .25;
+    foe.strike = style.recovery;
+    resolveEnemyStrike(foe,telegraph);
+  } else if (Math.abs(x) > reach || Math.abs(y) > width ||
+    (style?.shape === "ring" && Math.hypot(x,y*1.45) > reach)) {
+    foe.moving = true;
+    foe.x += Math.sign(x)*Math.min(Math.max(0,Math.abs(x)-Math.min(32,reach)),dt*(style?.speed ?? 82+wave*12));
+    foe.y += Math.sign(y)*Math.min(Math.abs(y),dt*72);
+  } else if (foe.strike <= 0) {
+    if (style?.windup) {
+      foe.windup = {name:style.name,shape:style.shape,range:reach,width,damage:style.damage,
+        face:foe.face,x:foe.x,y:foe.y,left:style.windup};
+    } else {
+      foe.strike = style?.recovery ?? .88;
+      foe.swing = .25;
+      hurtPlayer(foe,style?.damage ?? 10);
+    }
   }
 }
 function updateAllies(dt) {
@@ -911,25 +994,36 @@ function updateAllies(dt) {
   allies = allies.filter(ally => ally.left > 0);
 }
 function update(dt) {
+  player.dodge = Math.max(0,player.dodge-dt);
+  player.freeDash = Math.max(0,player.freeDash-dt);
   player.comboWindow = Math.max(0,player.comboWindow-dt);
   player.energy = Math.min(energyRules.max, player.energy + energyRules.regen * dt);
   player.energyWarning = Math.max(0, player.energyWarning - dt);
   if (player.action && (player.action.left -= dt) <= 0) player.action = null;
   impactShake.left = Math.max(0, impactShake.left - dt);
   player.stun = Math.max(0, player.stun - dt);
-  if (player.stance && (player.stance.left -= dt) <= 0) player.stance = null;
-  const locked = player.stun > 0 || player.stance?.key === "k" || player.dash;
+  for (const key of Object.keys(attacks)) player.cooldown[key] = Math.max(0,(player.cooldown[key] || 0)-dt);
+  if (player.stance && (player.stance.left -= dt) <= 0) endCounterStance();
+  let dashTime = dt;
+  if (player.thrustPrep && (player.thrustPrep.left -= dt) <= 0) {
+    const prep = player.thrustPrep;
+    player.thrustPrep = null;
+    dashTime = Math.min(dt,-prep.left);
+    beginDash(prep.x,prep.y,prep.duration);
+    player.dash.armored = true;
+    player.action = {key:"i",left:prep.duration,duration:prep.duration};
+  }
+  const locked = player.stun > 0 || player.stance?.key === "k" || player.dash || player.thrustPrep;
   const dx = locked ? 0 : clamp(Number(held.has("d")) - Number(held.has("a")) + stick.x,-1,1);
   const dy = locked ? 0 : clamp(Number(held.has("w")) - Number(held.has("s")) + stick.y,-1,1);
   player.moving = Boolean(dx || dy);
   const length = Math.max(1,Math.hypot(dx,dy));
-  const speedFactor = player.stance?.frontal ? .45 : 1;
+  const speedFactor = player.stance?.moveFactor ?? (player.stance?.frontal ? .45 : 1);
   player.x = clamp(player.x + dx * dt * 250 * speedFactor / length, 24, 936);
   player.y = clamp(player.y + dy * dt * 145 * speedFactor / length, 16, 218);
   if (dx && !player.stance?.frontal) player.face = Math.sign(dx);
-  if (player.dash) advanceDash(dt);
+  if (player.dash && dashTime > 0) advanceDash(dashTime);
   player.flash = Math.max(0, player.flash - dt);
-  for (const key of Object.keys(attacks)) player.cooldown[key] = Math.max(0, (player.cooldown[key] || 0) - dt);
   for (const shot of shots) {
     const oldX = shot.x;
     const oldY = shot.y;
@@ -986,15 +1080,7 @@ function update(dt) {
       updateBoss(foe,dt);
       continue;
     }
-    if (Math.abs(x) > 39 || Math.abs(y) > 23) {
-      foe.moving = true;
-      foe.x += Math.sign(x) * Math.min(Math.max(0, Math.abs(x) - 32), dt * (82 + wave * 12));
-      foe.y += Math.sign(y) * Math.min(Math.abs(y), dt * 72);
-    } else if (foe.strike <= 0) {
-      foe.strike = .88;
-      foe.swing = .25;
-      hurtPlayer(foe,10);
-    }
+    updateSoldier(foe,x,y,dt);
   }
   for (const effect of effects) effect.life -= dt;
   effects = effects.filter(e => e.life > 0);
@@ -1389,6 +1475,11 @@ function actor(a, hero, time) {
     handY = sheathed ? -47 : -58;
     bladeAngle = sheathed ? Math.PI : -1.25;
     lean = sheathed ? .09 : -.12;
+  } else if (hero && a.thrustPrep) {
+    handX = 8;
+    handY = -61;
+    bladeAngle = -.95;
+    lean = -.19;
   } else if (hero && selectedCharacter === "samurai" && (action?.key === "i" || action?.key === "counter")) {
     attackPose([11,-45,-.25,-.14,-2],[40,-52,-.04,.29,11],[.14,.48]);
   } else if (hero && ultimateScene) {
@@ -1641,19 +1732,20 @@ function actor(a, hero, time) {
   } else if(!hero){
     rect(x-18,y-96,36,3,"#1d231f");
     rect(x-18,y-96,36*a.hp/(a.maxHp || 44+wave*4),3,"#ffa786");
-    if (a.windup || a.link || a.sigil || (!a.boss && a.stun > 0) || a.exposed > 0) {
+    if (a.windup || a.link || a.sigil || a.soldier || (!a.boss && a.stun > 0) || a.exposed > 0) {
       ctx.font = "bold 13px system-ui";
       ctx.fillStyle = "#fff0a0";
       const reaction = a.stun > .16 ? "打断" : "僵直";
       const label = a.windup?.name || [a.link?.label,a.sigil && "疫痕 ×"+a.sigil.stacks,
         !a.boss && a.stun > 0 && reaction,a.exposed > 0 && "破甲"].filter(Boolean).join(" · ");
-      ctx.fillText(label,x-18,y-103);
+      const role = {quick:"轻兵",heavy:"重兵",ranged:"远程兵"}[a.soldier];
+      ctx.fillText(label || role,x-18,y-103);
     }
   }
 }
 function ultimateSceneAmount(scene) {
   const enter = clamp(scene.elapsed / .24,0,1);
-  const exit = clamp((ultimateSceneDuration - scene.elapsed) / .20,0,1);
+  const exit = clamp((scene.duration - scene.elapsed) / .20,0,1);
   return (1-Math.pow(1-enter,3)) * exit * exit * (3-2*exit);
 }
 function drawUltimateTitle(scene) {
@@ -1671,27 +1763,28 @@ function drawUltimateTitle(scene) {
   rect(0,0,width,24,"#0a1018");
   rect(0,height-24,width,24,"#0a1018");
   const ruleWidth = width * .23 * amount;
-  line(width/2-ruleWidth,titleY+23,width/2+ruleWidth,titleY+23,scene.skill.color,2);
+  line(width/2-ruleWidth,titleY+23,width/2+ruleWidth,titleY+23,scene.color,2);
   ctx.textAlign = "center";
-  ctx.fillStyle = scene.skill.color;
+  ctx.fillStyle = scene.color;
   ctx.font = "700 18px system-ui";
-  ctx.fillText("奥 义",width/2,titleY-66);
+  ctx.fillText(scene.kicker,width/2,titleY-66);
   ctx.font = "900 76px system-ui";
-  ctx.shadowColor = scene.skill.color;
+  ctx.shadowColor = scene.color;
   ctx.shadowBlur = 20;
   ctx.fillStyle = "#fff9ed";
-  ctx.fillText(scene.skill.name,width/2,titleY);
+  ctx.fillText(scene.title,width/2,titleY);
   ctx.restore();
 }
-function drawBossArea({shape,x,y,face,range},active) {
+function drawBossArea({shape,x,y,face,range,width=25},active) {
   const border = active ? "#ffe6aa" : "#ffaf85";
   const fill = active ? "#ffbd5599" : "#f274554d";
   if (shape === "lane") {
     const end = clamp(x+face*range,0,960);
     const center = floor(y);
-    rect(Math.min(x,end),center-21,Math.abs(end-x),42,fill);
-    line(x,center-21,end,center-21,border,2);
-    line(x,center+21,end,center+21,border,2);
+    const halfHeight = width*.82;
+    rect(Math.min(x,end),center-halfHeight,Math.abs(end-x),2*halfHeight,fill);
+    line(x,center-halfHeight,end,center-halfHeight,border,2);
+    line(x,center+halfHeight,end,center+halfHeight,border,2);
   } else {
     const verticalRadius = range*.82/1.45;
     ellipse(x,floor(y),range,verticalRadius,fill);
@@ -1704,11 +1797,12 @@ function drawBossArea({shape,x,y,face,range},active) {
 }
 function draw() {
   ctx.save();
-  if (ultimateScene && !reducedMotion?.matches) {
-    const amount = ultimateSceneAmount(ultimateScene);
+  const scene = ultimateScene || bossScene;
+  if (scene && !reducedMotion?.matches) {
+    const amount = ultimateSceneAmount(scene);
     const zoom = 1 + amount * .64;
-    const focusX = clamp(ultimateScene.x,canvas.width/(2*zoom),canvas.width-canvas.width/(2*zoom));
-    const focusY = clamp(floor(ultimateScene.y)-47,canvas.height/(2*zoom),canvas.height-canvas.height/(2*zoom));
+    const focusX = clamp(scene.x,canvas.width/(2*zoom),canvas.width-canvas.width/(2*zoom));
+    const focusY = clamp(floor(scene.y)-47,canvas.height/(2*zoom),canvas.height-canvas.height/(2*zoom));
     ctx.translate(canvas.width/2,canvas.height/2);
     ctx.scale(zoom,zoom);
     ctx.translate(-focusX,-focusY);
@@ -1723,7 +1817,7 @@ function draw() {
   }
   backdrop();
   const boss = foes.find(foe => foe.boss && foe.hp > 0);
-  if (boss?.windup) drawBossArea(boss.windup,false);
+  for (const foe of foes) if (foe.windup) drawBossArea(foe.windup,false);
   for (const barrel of barrels) {
     const y = floor(barrel.y);
     ellipse(barrel.x,y,14,4,"#38291f88");
@@ -1754,7 +1848,12 @@ function draw() {
       continue;
     }
     ctx.translate(e.x,floor(e.y));
-    if(e.type==="number"){
+    if (e.type === "perfect-guard" || e.type === "dodge-success") {
+      ctx.textAlign = "center";
+      ctx.font = "900 24px system-ui";
+      ctx.fillStyle = e.color;
+      ctx.fillText(e.type === "perfect-guard" ? "完美防反" : "闪避成功 · 免费续招",-8,-110);
+    } else if(e.type==="number"){
       const rise = 1-e.life/e.max;
       ctx.font = e.critical ? "900 24px system-ui" : "bold 18px monospace";
       ctx.fillStyle = e.critical ? "#ffdb78" : e.color;
@@ -1842,7 +1941,7 @@ function draw() {
     ctx.restore();
   }
   ctx.restore();
-  if (ultimateScene) drawUltimateTitle(ultimateScene);
+  if (scene) drawUltimateTitle(scene);
   byId("hurt-status").hidden = player.stun <= 0;
   byId("energy").max = energyRules.max;
   byId("energy").value = player.energy;
@@ -1869,8 +1968,8 @@ function draw() {
     button.classList.toggle("active",held.has(key));
     const cooldown = player.cooldown[key] || 0;
     const compact = button.querySelector?.("small");
-    const lockedLabel = ultimateScene ? "演出中" : player.stun > 0 ? "僵直" :
-      player.stance ? "架势中" : player.dash ? "位移中" : "";
+    const lockedLabel = scene ? "演出中" : player.stun > 0 ? "僵直" :
+      player.stance || player.thrustPrep ? "架势中" : player.dash ? "位移中" : "";
     let readiness = "";
     if (key === "space") {
       button.classList.toggle("ultimate-ready",ready);
@@ -1878,12 +1977,13 @@ function draw() {
       readiness = ready ? lockedLabel : player.ultimate + " / " + ultimateMax;
       if (compact) compact.textContent = ready && !lockedLabel ? "4 / 4" : readiness;
     } else if (Object.hasOwn(attacks,key)) {
-      const cost = attacks[key].cost;
+      const freeDash = selectedCharacter === "wuxia" && key === "i" && player.freeDash > 0;
+      const cost = freeDash ? 0 : attacks[key].cost;
       const lowEnergy = player.energy < cost;
       button.dataset.energyCost = cost;
-      button.toggleAttribute("data-cooling",cooldown > 0);
+      button.toggleAttribute("data-cooling",!freeDash && cooldown > 0);
       button.toggleAttribute("data-low-energy",lowEnergy);
-      readiness = cooldown > 0 ? (Math.ceil(cooldown*10)/10).toFixed(1) + "秒" :
+      readiness = freeDash ? "免费续招" : cooldown > 0 ? (Math.ceil(cooldown*10)/10).toFixed(1) + "秒" :
         lowEnergy ? Math.floor(player.energy) + " / " + cost : lockedLabel;
       if (compact) compact.textContent = readiness || (cost ? cost + "能量" : "免费");
     }
@@ -1897,6 +1997,10 @@ function frame(now) {
   previous=now;
   if(state==="playing") {
     if (ultimateScene) advanceUltimateScene(dt);
+    else if (bossScene) {
+      bossScene.elapsed += dt;
+      if (bossScene.elapsed >= bossScene.duration) bossScene = null;
+    }
     else {
       animationTime += dt;
       update(dt);
