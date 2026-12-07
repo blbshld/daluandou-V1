@@ -23,8 +23,9 @@
 .arena .overlay .loadout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 auto 12px;text-align:left;width:min(100%,420px)}
 .arena .overlay .loadout[hidden]{display:none}
 .arena .overlay .loadout label{display:grid;gap:4px;font-size:.86rem;color:#d7ebe4;min-width:0}
+.arena .overlay .loadout label[hidden]{display:none}
 .arena .overlay .loadout select{margin:0;width:100%;min-width:0}
-.arena .overlay{justify-items:center;justify-content:stretch;overflow:auto}
+.arena .overlay{align-content:safe center;justify-items:center;justify-content:stretch;overflow:auto}
 .arena .overlay .loadout[hidden],.battle-picker[hidden]{display:none}
 .battle-picker{width:min(100%,830px);display:grid;gap:9px;margin:0 0 12px;text-align:left}
 .picker-heading{display:block;color:#e2f1e9;font-size:.84rem;font-weight:750;margin-bottom:4px}
@@ -38,6 +39,7 @@
 .picker-card span{overflow-wrap:anywhere;min-height:2.25em;display:grid;place-items:center}
 .overlay .picker-card[aria-pressed="true"]{border-color:#91ffd3;background:#234438;box-shadow:inset 0 0 0 1px #91ffd3}
 .overlay .picker-card:focus-visible{outline:2px solid #ffe2ae;outline-offset:-2px}
+.picker-strip[hidden],.picker-heading[hidden],.skill-fields[hidden]{display:none}
 .mobile-landscape .arena.is-choosing{touch-action:auto}
 .mobile-landscape .battle-picker{width:min(100%,680px);gap:5px;margin-bottom:7px}
 .mobile-landscape .picker-strip{grid-auto-columns:minmax(57px,1fr)}
@@ -46,26 +48,37 @@
 .mobile-landscape .is-choosing #headline{font-size:clamp(20px,6vmin,32px)}
 .mobile-landscape .is-choosing #hint{font-size:.8rem;margin:4px 0 8px}
 .overlay-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.overlay-actions label{display:flex;align-items:center;gap:5px;background:#162b24;border:1px solid #597a6d;border-radius:6px;padding:4px 6px;font-size:.85rem}
+.overlay-actions label[hidden],#regular-energy[hidden],#energy-editor[hidden]{display:none}
+.overlay-actions select{font:inherit;color:#ebfff6;background:#1b3229;border:1px solid #527568;border-radius:4px;padding:4px}
 .overlay-actions .return-to-setup{background:#20352e;color:#e5fff2}
-.overlay-actions .return-to-setup[hidden]{display:none}
+.overlay-actions button[hidden]{display:none}
 .build-version{color:var(--muted);font-variant-numeric:tabular-nums}
 .arena-version{display:none}
 .mobile-landscape .arena-version{display:inline}
 .arena .overlay{z-index:3}
 .arena-hud{position:absolute;inset:0 0 auto;z-index:2;pointer-events:none;
   padding:8px 12px 14px;background:linear-gradient(#081413ed,#08141388 70%,transparent);
-  color:#f2fff9;text-shadow:0 1px 3px #081413}
-.arena-hud .hud{padding:2px 0;gap:4px 16px;justify-content:flex-start;font-size:clamp(10px,1.5vw,14px)}
-.arena-hud meter{width:clamp(26px,10vw,110px)}
-.arena-hud #coords{margin-left:auto;font-size:inherit}
-.arena-hud .ultimate-gauge i{width:clamp(7px,1.5vw,15px)}
+  color:#f2fff9;text-shadow:0 1px 3px #081413;display:flex;justify-content:space-between;
+  align-items:flex-start;gap:10px;font-size:clamp(10px,1.5vw,14px);--hud-meter-width:clamp(34px,10vw,110px)}
+.player-hud,.match-hud{display:grid;gap:4px}
+.player-hud{text-align:left}
+.player-hud #hero-name{line-height:1.15;font-size:1.15em}
+.player-hud .resource-row{display:grid;grid-template-columns:2.15em var(--hud-meter-width) auto;
+  align-items:center;column-gap:6px;min-height:1.1em}
+.player-hud meter,.player-hud .ultimate-gauge{width:var(--hud-meter-width)}
+.player-hud .ultimate-gauge i{flex:1;min-width:0}
+.match-hud{justify-items:end;text-align:right}
+.match-hud #coords{font-size:inherit}
+.match-hud #boss-hud{padding:0;gap:4px;justify-content:flex-end;font-size:inherit}
+.match-hud #boss-health{width:var(--hud-meter-width)}
 .landscape-toggle{font-weight:700}
 .touch-controls,.arena-actions{display:none}
 .mobile-landscape{overflow:hidden;overscroll-behavior:none}
 .mobile-landscape .arena{position:fixed;inset:0;z-index:10;width:100vw;height:100vh;width:100dvw;height:100dvh;border:0;background:#091511;touch-action:none;user-select:none}
 .mobile-landscape .arena > canvas{width:100%;height:100%;object-fit:contain}
 .mobile-landscape .arena-hud{padding:9px 115px 12px 12px}
-.mobile-landscape .arena-hud .hud{font-size:clamp(10px,3.3vmin,14px)}
+.mobile-landscape .arena-hud{font-size:clamp(10px,3.3vmin,14px)}
 .mobile-landscape .arena-actions{position:absolute;top:8px;right:8px;z-index:4;display:flex;gap:5px}
 .arena-actions button{padding:5px 8px;font-size:12px;background:#162521e8}
 .mobile-landscape .touch-controls:not([hidden]){display:block;position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -84,9 +97,15 @@
 .skill-wheel button[data-key="k"]{--offset-x:calc(var(--radius)*.866);--offset-y:calc(var(--radius)*.5)}
 .skill-wheel button[data-key="l"]{--offset-x:calc(var(--radius)*.5);--offset-y:calc(var(--radius)*.866)}
 .skill-wheel button[data-key="space"]{--offset-y:var(--radius);border-color:#ffd18a}
+.second-skill-wheel{--slot-step:calc(var(--satellite) + 8px)}
+.second-skill-wheel button[data-key="k"]{--offset-x:calc(var(--radius)*.7071);--offset-y:calc(var(--radius)*.7071)}
+.second-skill-wheel button[data-key="l"]{--offset-x:calc(var(--radius) + 2 * var(--slot-step));--offset-y:0px;border-color:#a7caf2}
 .skill-wheel b{font-size:clamp(11px,3.7vmin,15px);white-space:nowrap}
 .skill-wheel [data-key="j"] b{font-size:clamp(16px,5.2vmin,23px)}
-.skill-wheel small{font-size:clamp(9px,3.4vmin,12px);color:#d2e5e0;margin-top:3px;white-space:nowrap}
+.skill-wheel small{font-size:clamp(8px,3vmin,12px);color:#d2e5e0;margin-top:2px;white-space:nowrap}
+.skill-wheel .tap-kind{font:600 clamp(8px,2.6vmin,11px)/1 system-ui;font-style:normal;color:#a8ead3;margin-top:2px;white-space:nowrap}
+.skill-wheel .tap-kind:empty{display:none}
+.skill-wheel :is([data-key="i"],[data-key="k"],[data-key="space"]) .tap-kind{font-size:clamp(12px,4.3vmin,17px);margin-top:0}
 .skill-wheel button[data-cooling],.skill-wheel button[data-low-energy]{background:#182523d9;border-color:#9caaa6}
 .skill-wheel button[data-cooling] small,.skill-wheel button[data-low-energy] small{color:#ffd797}
 .skill-wheel .ultimate-ready{border-color:#fff0b8;box-shadow:0 0 12px #ffc76a80}
@@ -106,37 +125,54 @@
 }
 </style>
 <main>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.0.5</span></small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.0.33</span></small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="arena" id="game-arena">
 <canvas width="960" height="460" aria-label="大乱斗横版战斗地图"></canvas>
 <div class="arena-hud">
-<div class="hud"><span><strong id="hero-name">雅典卫兵</strong> · 生命 <meter id="health" min="0" max="100" value="100" aria-label="生命"></meter> <b id="hp">100</b> <strong id="hurt-status" hidden>· 受击僵直</strong></span><span>能量 <meter id="energy" min="0" max="100" value="100" aria-label="能量"></meter> <b id="energy-value">100 / 100</b> <strong id="energy-status" hidden>· 能量不足</strong></span><span id="wave">波次 1 / 3 · 剩余 3</span><span id="coords">X 160　Y 110</span></div>
-<div class="hud"><span>奥义能量 <span id="ultimate-gauge" class="ultimate-gauge" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <strong id="ultimate-status">0 / 4</strong></span><span class="build-version arena-version" data-build-version>v1.0.5</span></div>
-<div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
+  <div class="player-hud">
+    <div><strong id="hero-name">雅典卫兵</strong></div>
+    <div class="resource-row"><span>生命</span><meter id="health" min="0" max="100" value="100" aria-label="生命"></meter><span><b id="hp">100</b> <strong id="hurt-status" hidden>· 受击僵直</strong></span></div>
+    <div class="resource-row" id="regular-energy"><span>能量</span><meter id="energy" min="0" max="100" value="100" aria-label="能量"></meter><span><b id="energy-value">100 / 100</b> <strong id="energy-status" hidden>· 能量不足</strong></span></div>
+    <div class="resource-row"><span>奥义</span><span id="ultimate-gauge" class="ultimate-gauge" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong id="ultimate-status">0 / 4</strong></div>
+    <div id="staff-combat-hint" hidden></div>
+    <div id="staff-item" hidden></div>
+  </div>
+  <div class="match-hud">
+    <span id="wave">波次 1 / 3 · 剩余 3</span>
+    <span id="terrain-status" hidden></span>
+    <span id="coords">X 160　Y 110</span>
+    <span class="build-version arena-version" data-build-version>v1.0.33</span>
+    <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
+  </div>
 </div>
 <div class="arena-actions"><button id="touch-pause">暂停</button><button id="exit-landscape">退出横屏</button></div>
 <div class="touch-controls" id="touch-controls" hidden>
   <div class="joystick" id="joystick" role="group" aria-label="移动轮盘"><div class="joystick-thumb" id="joystick-thumb"></div></div>
-  <div class="skill-wheel" aria-label="技能">
-    <button type="button" data-key="j" aria-label="普攻"><b>普攻</b><small></small></button>
-    <button type="button" data-key="i" aria-label="位移"><b>位移</b><small></small></button>
-    <button type="button" data-key="k" aria-label="范围"><b>范围</b><small></small></button>
-    <button type="button" data-key="l" aria-label="防御"><b>防御</b><small></small></button>
-    <button type="button" data-key="space" aria-label="范围奥义"><b>范围</b><small></small></button>
+  <div class="skill-wheel" id="skill-wheel" aria-label="技能">
+    <button type="button" data-key="j" aria-label="普攻"><b>普攻</b><em class="tap-kind"></em><small></small></button>
+    <button type="button" data-key="i" aria-label="一技能"><em class="tap-kind"></em><small></small></button>
+    <button type="button" data-key="k" aria-label="二技能"><em class="tap-kind"></em><small></small></button>
+    <button type="button" data-key="l" aria-label="道具"><b>道具</b><em class="tap-kind"></em><small></small></button>
+    <button type="button" data-key="space" aria-label="奥义"><em class="tap-kind"></em><small></small></button>
   </div>
 </div>
 <div class="overlay" id="overlay">
   <h2 id="headline">古希腊海滨神庙</h2>
   <p id="hint"></p>
   <div class="battle-picker" id="icon-picker" hidden>
-    <div><span class="picker-heading" id="map-picker-label">关卡地图</span><div class="picker-strip" id="map-cards" role="group" aria-labelledby="map-picker-label"></div></div>
-    <div><span class="picker-heading" id="character-picker-label">一代角色</span><div class="picker-strip" id="character-cards" role="group" aria-labelledby="character-picker-label"></div></div>
+    <div id="map-picker-row"><span class="picker-heading" id="map-picker-label">训练地图</span><div class="picker-strip" id="map-cards" role="group" aria-labelledby="map-picker-label"></div></div>
+    <div><span class="picker-heading" id="character-picker-label">群英荟萃</span><div class="picker-strip" id="character-cards" role="group" aria-labelledby="character-picker-label"></div></div>
   </div>
   <div class="loadout" id="battle-setup">
-    <label>关卡地图<select id="map-choice"><option value="temple">古希腊海滨神庙</option><option value="bamboo">竹林神社</option><option value="frontier">西部小镇</option><option value="voyage">大航海</option><option value="secret">日本密室</option><option value="tavern">江湖酒馆</option><option value="alley">夜晚小巷</option><option value="plague">黑死病</option></select></label>
-    <label>一代角色<select id="character-choice"><optgroup label="一代角色"><option value="athenian">雅典卫兵</option><option value="samurai">日本武士</option><option value="cowboy">西部牛仔</option><option value="pirate">海盗</option><option value="ninja">忍者</option><option value="wuxia">江湖大侠</option><option value="mobster">黑帮大佬</option><option value="doctor">鸟嘴医生</option></optgroup></select></label>
+    <label id="map-choice-label">训练地图<select id="map-choice"><option value="temple">古希腊海滨神庙</option><option value="bamboo">竹林神社</option><option value="frontier">西部小镇</option><option value="voyage">大航海</option><option value="secret">日本密室</option><option value="tavern">江湖酒馆</option><option value="alley">夜晚小巷</option><option value="plague">黑死病</option><option value="shaolin">少林寺演武场</option></select></label>
+    <label>角色<select id="character-choice"><optgroup label="群英荟萃"><option value="athenian">雅典卫兵</option><option value="samurai">日本武士</option><option value="cowboy">西部牛仔</option><option value="pirate">海盗船长</option><option value="ninja">伊贺忍者</option><option value="wuxia">江湖大侠</option><option value="mobster">黑帮教父</option><option value="doctor">鸟嘴医生</option><option value="staff">少林僧人</option></optgroup></select></label>
   </div>
-  <div class="overlay-actions"><button id="start">开始战斗</button><button class="return-to-setup" id="return-to-setup" hidden>重新选人和关卡</button></div>
+  <div class="overlay-actions">
+    <label id="battle-mode-label">模式<select id="battle-mode"><option value="battle">关卡战斗</option><option value="training">训练场</option></select></label>
+    <label id="training-options" hidden><input id="training-unlimited" type="checkbox"> 无冷却、无能量限制</label>
+    <label id="training-partner-label" hidden>陪练<select id="training-partner"><option value="still">静止木桩</option><option value="push">近身平推</option><option value="grab">近身抓摔</option><option value="shot">远程射击</option></select></label>
+    <button id="start">开始战斗</button><button class="return-to-setup" id="return-to-setup" hidden>重新选人和关卡</button>
+  </div>
 </div>
 </div>
 <footer>
@@ -147,6 +183,7 @@
 <summary>技能与连招</summary>
 <p class="editor-note" id="public-charge"></p>
 <p class="editor-note" id="public-combo"></p>
+<p class="editor-note">按住普攻可连续攻击，松手停止。</p>
 <p class="editor-note">防反技能发动后的前 0.2 秒内成功接招，反击必定暴击。防反落空会在剩余冷却上追加 0.75 秒。</p>
 <ul id="skill-guide"></ul>
 </details>
@@ -159,6 +196,29 @@
 <script>
 "use strict";
 const testEdition = false;
+const unifiedDuel = true;
+const secondCharacter = () => selectedCharacter === "staff" || unifiedDuel;
+const secondWheel = {j:"l",i:"j",k:"i",l:"space",space:"o"};
+const duelButtonLabels = {l:"普攻",j:"一技能",i:"二技能",space:"道具",o:"奥义"};
+const duelTapKinds = {
+  runner:{l:"伤害",j:"破甲",i:"射击",o:"群伤"},
+  samurai:{l:"伤害",j:"位移",i:"防御",o:"群伤"},
+  cowboy:{l:"射击",j:"射击",i:"牵引",o:"射击"},
+  athenian:{l:"伤害",j:"位移",i:"防御",o:"群伤"},
+  pirate:{l:"伤害",j:"射击",i:"群伤",o:"射击"},
+  ninja:{l:"伤害",j:"射击",i:"位移",o:"群伤"},
+  wuxia:{l:"伤害",j:"位移",i:"群伤",o:"群伤"},
+  mobster:{l:"伤害",j:"射击",i:"召唤",o:"射击"},
+  doctor:{l:"伤害",j:"射击",i:"防御",o:"群伤"},
+  staff:{l:"伤害",j:"位移",i:"射击",o:"群伤"}
+};
+const secondKeybinds = {l:"j",j:"i",i:"l",o:"space",space:"k"};
+const secondKeyboard = Object.fromEntries(Object.entries(secondKeybinds).map(([action,key])=>[key,action]));
+function keyLabel(action) {
+  const key = secondCharacter() ? secondKeybinds[action] || action : action;
+  return key === "space" ? "空格" : key.toUpperCase();
+}
+const chargedCooldown = base => Math.round(base*125)/100;
 const byId = id => document.getElementById(id);
 const canvas = document.querySelector("canvas");
 let ctx = canvas.getContext("2d");
@@ -228,7 +288,146 @@ const doctorSkills = {
   k:{name:"封疫冷雾",description:"命中附近敌人并引爆其疫痕。每层增加 10 点伤害。",damage:25,range:117,cd:1.10,cost:22,motion:.38,color:"#aee1d8"},
   l:{name:"隔离护符",description:"维持 0.65 秒的防护屏障。首次挡下攻击时反震并给攻击者附加一层疫痕。",damage:27,cd:1.12,cost:18,motion:.65,color:"#c1e5d1"}
 };
+const staffSkills = {
+  j:{name:"踏潮棍",description:"短按进身平推，长按以技能体突进并加强击退。",damage:32,cd:.84,cost:0,color:"#9ce4ce"},
+  i:{name:"回流棍风",description:"短按释放脱手棍风，长按发出更宽的棍风。",damage:29,cd:1,cost:0,color:"#bde0ff"},
+  k:{name:"预留",description:"",damage:1,cd:0,cost:0,color:"#9ce4ce"},
+  l:{name:"少林棍五式",description:"横打、平推、上挑硬直、低位回扫、锁肩抓取。",damage:17,cd:.21,cost:0,color:"#cef6b8"}
+};
+const staffNormals = [
+  {name:"横打",range:79,power:.9},
+  {name:"进步推棍",range:88,power:1,step:19},
+  {name:"挑棍",range:95,stagger:.23,power:1.15},
+  {name:"贴地回扫",range:105,stagger:.26,power:1},
+  {name:"锁肩摔",range:118,result:"grab",power:1.5}
+];
+const staffChords = {
+  ij:{name:"截浪挑棍",range:117,push:16,step:64,damage:41,color:"#9ce4ce",
+    cooldown:{l:.62,j:1.32},tip:"进身挑击并推开敌人"},
+  jl:{name:"伏潮横扫",range:123,stagger:.28,radial:true,damage:37,color:"#cbeab1",
+    cooldown:{l:.72,i:1.45},tip:"横扫周围敌人并造成僵直"},
+  il:{name:"双潮棍风",projectile:true,wide:true,push:15,damage:49,color:"#bde0ff",
+    cooldown:{j:1.55,i:1.72},tip:"发出宽幅脱手棍风"}
+};
+const duelLoadouts = {
+  runner:{
+    normal:{range:76,visual:"j"},
+    first:{name:"破甲重斩",range:103,damage:39,cd:.95,visual:"i",expose:2.2,tip:"重斩使敌人短暂易伤"},
+    second:{name:"穿透光刃",projectile:true,damage:30,cd:1.10,visual:"l",tip:"发射脱手穿透光刃"},
+    chords:[
+      {name:"闪斩",range:89,step:52,damage:38,visual:"j"},
+      {name:"环形光刃",range:122,radial:true,damage:38,visual:"k"},
+      {name:"破甲光束",projectile:true,wide:true,damage:49,visual:"l",expose:2}
+    ]
+  },
+  samurai:{
+    normal:{range:79,visual:"diagonal-cut"},
+    first:{name:"踏步突刺",range:95,step:146,damage:38,cd:.94,windup:.16,visual:"i",tip:"先招架准备，再向前突刺"},
+    second:{name:"拨刀回斩",guard:true,damage:30,cd:1.18,visual:"l",tip:"减速架刀，接招后反击，前 0.2 秒完美防反"},
+    chords:[
+      {name:"疾步袈裟",range:91,step:87,damage:43,visual:"diagonal-cut"},
+      {name:"回身横斩",range:116,radial:true,damage:37,visual:"return-cut"},
+      {name:"纳刀居合",guard:true,lunge:true,damage:55,visual:"counter"}
+    ]
+  },
+  cowboy:{
+    normal:{range:208,trace:true,visual:"j"},
+    first:{name:"扇面三连",projectile:true,fan:true,single:true,damage:33,cd:1.04,visual:"i",tip:"向前打出三路弹道"},
+    second:{name:"套索擒拿",range:247,pull:true,damage:25,cd:1.18,visual:"k",tip:"拉近前方最近的敌人"},
+    chords:[
+      {name:"滑步快枪",projectile:true,single:true,backstep:72,damage:39,visual:"l"},
+      {name:"套绳速射",range:260,pull:true,trace:true,damage:41,visual:"k"},
+      {name:"扇面封路",projectile:true,fan:true,wide:true,damage:48,visual:"i"}
+    ]
+  },
+  athenian:{
+    normal:{range:106,visual:"j"},
+    first:{name:"举盾冲锋",range:93,step:125,damage:34,cd:.98,visual:"i",body:"super",push:24,tip:"举盾前冲并击退，冲锋受击可以继续"},
+    second:{name:"盾墙反震",guard:true,frontal:true,damage:28,cd:1.18,visual:"l",tip:"正面挡招后用盾反震"},
+    chords:[
+      {name:"盾尖连刺",range:110,step:65,damage:41,visual:"j"},
+      {name:"回盾扫矛",range:120,radial:true,push:16,damage:36,visual:"k"},
+      {name:"挺盾反击",guard:true,frontal:true,body:"skill",damage:49,visual:"guard-cut"}
+    ]
+  },
+  pirate:{
+    normal:{range:83,visual:"j"},
+    first:{name:"甲板炮击",projectile:true,wide:true,damage:42,cd:1.06,visual:"i",tip:"发射穿透炮弹"},
+    second:{name:"滚桶引爆",barrel:true,range:109,damage:38,cd:1.20,visual:"k",tip:"前方放置延时爆炸的火药桶"},
+    chords:[
+      {name:"贴身齐射",projectile:true,fan:true,short:true,damage:43,visual:"l"},
+      {name:"回身劈桶",radial:true,range:106,damage:39,visual:"j"},
+      {name:"双桶封路",barrel:true,split:true,range:104,damage:48,visual:"k"}
+    ]
+  },
+  ninja:{
+    normal:{range:70,visual:"j"},
+    first:{name:"手里剑",projectile:true,fan:true,single:true,damage:28,cd:.82,visual:"i",tip:"投出多方向的手里剑"},
+    second:{name:"影步背刺",blink:true,range:205,damage:41,cd:1.12,visual:"k",tip:"绕到附近最近的敌人身后突刺"},
+    chords:[
+      {name:"步下投镖",projectile:true,backstep:47,single:true,damage:37,visual:"i"},
+      {name:"烟幕突袭",radial:true,range:113,stagger:.30,damage:36,visual:"l"},
+      {name:"影镖索敌",blink:true,range:255,damage:48,visual:"k"}
+    ]
+  },
+  wuxia:{
+    normal:{range:76,visual:"j"},
+    first:{name:"踏燕拳",range:91,step:102,damage:33,cd:.93,visual:"i",tip:"掠步向前出拳"},
+    second:{name:"推山掌",range:130,depth:58,push:32,damage:36,cd:1.04,visual:"k",tip:"掌击前方扇区并击退"},
+    chords:[
+      {name:"燕回连拳",range:100,step:73,damage:40,visual:"i"},
+      {name:"回风剑",radial:true,range:145,damage:39,visual:"l"},
+      {name:"破阵掌剑",range:156,depth:54,push:34,damage:51,visual:"l"}
+    ]
+  },
+  mobster:{
+    normal:{range:83,visual:"j"},
+    first:{name:"袖口冷枪",projectile:true,single:true,damage:36,cd:.92,visual:"i",tip:"快枪击中第一名敌人"},
+    second:{name:"叫人撑场",summon:true,damage:16,cd:5.2,visual:"l",tip:"召唤两名小弟助战四秒"},
+    chords:[
+      {name:"撤步双射",projectile:true,fan:true,single:true,backstep:60,damage:42,visual:"i"},
+      {name:"清场喝令",radial:true,range:133,damage:29,stagger:.40,visual:"k"},
+      {name:"夹击指令",summon:true,boost:true,damage:23,visual:"l"}
+    ]
+  },
+  doctor:{
+    normal:{range:97,visual:"j",mark:1},
+    first:{name:"照疫提灯",projectile:true,single:true,mark:2,heal:8,damage:28,cd:.94,visual:"i",tip:"命中刻印两层疫痕并回血"},
+    second:{name:"隔离护符",guard:true,mark:1,damage:26,cd:1.18,visual:"l",tip:"防护后反震，给攻击者刻印疫痕"},
+    chords:[
+      {name:"提灯闪灼",range:129,mark:2,damage:37,visual:"i"},
+      {name:"冷雾封路",radial:true,range:123,detonate:true,damage:34,visual:"k"},
+      {name:"净疫光潮",projectile:true,wide:true,detonate:true,damage:46,visual:"i"}
+    ]
+  }
+};
+function currentDuelChords() {
+  const loadout = duelLoadouts[selectedCharacter];
+  if (!loadout || !secondCharacter()) return staffChords;
+  const summonRecharge = loadout.second.summon ? 5.2 : 0;
+  const timers = [{l:.64,j:1.30},{l:.73,i:1.46},{j:1.58,i:1.74}];
+  return Object.fromEntries(["ij","jl","il"].map((key,index)=>{
+    const move = loadout.chords[index];
+    const cooldown = {...timers[index]};
+    if (move.summon) cooldown.i = summonRecharge;
+    return [key,{color:loadout.first.color || presets[selectedCharacter].skills.i.color,...move,cooldown}];
+  }));
+}
+const staffItemTuning = {armorSeconds:2,executeRatio:.35,executeDamage:40,heal:38};
+const combatRecovery = {killHp:3,reviveHp:35,reviveSeconds:2};
+const staffUtilities = {
+  armor:{name:"短暂霸体",label:"霸体",icon:"盾",color:"#ffe4a3",
+    description:`获得 ${staffItemTuning.armorSeconds} 秒霸体，受击仍扣血，抓取可以打断。`},
+  execute:{name:"范围斩杀",label:"斩杀",icon:"刃",color:"#ff9d8f",
+    description:`斩杀周围生命低于 ${staffItemTuning.executeRatio*100}% 的敌人，其余范围内目标受到 ${staffItemTuning.executeDamage} 点基础伤害。`},
+  heal:{name:"回复生命",label:"回血",icon:"药",color:"#a5eeab",description:`立即回复 ${staffItemTuning.heal} 点生命。`},
+  refresh:{name:"刷新技能",label:"刷新",icon:"回",color:"#d3baff",description:"清除普攻、一技能和二技能的剩余冷却。"},
+  dash:{name:"长距离位移",label:"位移",icon:"跃",color:"#a3ddff",description:"沿当前朝向快速移动 365 距离单位。"}
+};
+const staffDropChance = .35;
+const staffDropWeights = {heal:24,armor:20,execute:20,refresh:18,dash:18};
 const skillCategories = {
+  staff:{j:"位移",i:"范围",l:"普攻",space:"范围"},
   runner:{i:"伤害",k:"范围",l:"射击",space:"范围"},
   samurai:{i:"位移",k:"防御",l:"防御",space:"伤害"},
   cowboy:{i:"射击",k:"伤害",l:"位移",space:"射击"},
@@ -240,6 +439,7 @@ const skillCategories = {
   doctor:{i:"射击",k:"范围",l:"防御",space:"范围"}
 };
 const comboRoutes = {
+  staff:{from:[],to:[],tip:"长按 J 最多打三段。电脑同时按两个键，手机从任一按钮滑向另一个并松手。组合仅有 J＋I、J＋L、I＋L。K 道具独立使用。"},
   runner:{from:["k"],to:["l"],label:"聚敌印记",tip:"K 环斩先标记敌人，L 光刃追击伤害增加 30%。I 破甲还能放大后续伤害。"},
   samurai:{from:["j"],to:["i"],label:"招架破绽",tip:"J 袈裟二连打出破绽后，接 I 踏步突刺增加 30% 伤害。"},
   cowboy:{from:["k"],to:["i","l"],label:"套索标记",tip:"K 套索拉近敌人后，接 I 扇面三连或 L 后撤还击增加 30% 伤害。"},
@@ -258,7 +458,8 @@ const mapThemes = {
   secret:{name:"日本密室",character:"ninja",foes:"密室护卫"},
   tavern:{name:"江湖酒馆",character:"wuxia",foes:"酒馆闹事者"},
   alley:{name:"夜晚小巷",character:"mobster",foes:"敌对帮派"},
-  plague:{name:"黑死病",character:"doctor",foes:"雾中幻影"}
+  plague:{name:"黑死病",character:"doctor",foes:"雾中幻影"},
+  shaolin:{name:"少林寺演武场",character:"staff",foes:"武僧"}
 };
 const bossPatterns = {
   temple:[["盾矛冲锋","lane",320,15],["盾阵震击","ring",132,19]],
@@ -268,9 +469,11 @@ const bossPatterns = {
   secret:[["影镖","lane",525,15],["影步突袭","target",88,19]],
   tavern:[["推山掌","lane",280,18],["回风剑","ring",155,17]],
   alley:[["冷枪伏击","lane",615,18],["交叉火力","target",107,18]],
-  plague:[["提灯照疫","lane",535,16],["封疫冷雾","ring",165,19]]
+  plague:[["提灯照疫","lane",535,16],["封疫冷雾","ring",165,19]],
+  shaolin:[["山门长棍","lane",305,16],["罗汉回环","ring",148,19]]
 };
 const ultimateSkills = {
+  staff:{name:"断潮三叠",damage:96,color:"#b3f4d6",range:210},
   runner:{name:"霓虹爆发",damage:85,color:"#86ffbb",range:240},
   samurai:{name:"一文字斩",damage:110,color:"#ffcc73",range:320},
   cowboy:{name:"正午决斗",damage:92,color:"#ffd499",range:325},
@@ -288,18 +491,21 @@ const storageKey = "neon-rail-character-v1";
 let selectedCharacter = "runner";
 let selectedMap = "temple";
 const presets = {
+  staff:{name:"少林僧人",skills:staffSkills,image:"",energy:{...energyRules}},
   runner:{name:"测试", skills:{}, image:"", energy:{...energyRules}},
   samurai:{name:"日本武士", skills:samuraiSkills, image:"", energy:{...energyRules}},
   cowboy:{name:"西部牛仔", skills:cowboySkills, image:"", energy:{...energyRules}},
   athenian:{name:"雅典卫兵", skills:athenianSkills, image:"", energy:{...energyRules}},
-  pirate:{name:"海盗", skills:pirateSkills, image:"", energy:{...energyRules}},
-  ninja:{name:"忍者", skills:ninjaSkills, image:"", energy:{...energyRules}},
+  pirate:{name:"海盗船长", skills:pirateSkills, image:"", energy:{...energyRules}},
+  ninja:{name:"伊贺忍者", skills:ninjaSkills, image:"", energy:{...energyRules}},
   wuxia:{name:"江湖大侠", skills:wuxiaSkills, image:"", energy:{...energyRules}},
-  mobster:{name:"黑帮大佬", skills:mobsterSkills, image:"", energy:{...energyRules}},
+  mobster:{name:"黑帮教父", skills:mobsterSkills, image:"", energy:{...energyRules}},
   doctor:{name:"鸟嘴医生", skills:doctorSkills, image:"", energy:{...energyRules}}
 };
 for (const key of Object.keys(attacks)) presets.runner.skills[key] = {...attacks[key],name:skillNames[key]};
 const profiles = {};
+const duelProfiles = {};
+const previousDefaultNames = {pirate:"海盗",ninja:"忍者",mobster:"黑帮大佬",staff:"断潮·短棍客"};
 let portrait = null;
 let portraitUrl = "";
 let draftPortrait = "";
@@ -310,6 +516,7 @@ const status = byId("editor-status");
 if (testEdition) for (const [key, attack] of Object.entries(attacks)) {
   const row = document.createElement("div");
   row.className = "skill-fields";
+  row.id = "skill-row-" + key;
   row.innerHTML = `<label><span id="skill-type-${key}">${key.toUpperCase()} · ${skillTypes[key]}</span><input name="${key}-name" maxlength="14" required></label>
     <label>伤害<input name="${key}-damage" type="number" min="1" max="999" required></label>
     <label>冷却（秒，0 为无冷却）<input name="${key}-cd" type="number" min="0" step="any" required></label>
@@ -341,22 +548,62 @@ function applyCharacter(name, skills, url, energy = energyRules) {
     byId("energy-regen").value = energy.regen;
   }
   for (const [key, {name: label, damage, cd, cost = attacks[key].cost}] of Object.entries(skills)) {
+    attacks[key].name = label;
     attacks[key].damage = damage;
     attacks[key].cd = cd;
-    attacks[key].cost = key === "j" ? 0 : cost;
+    attacks[key].cost = secondCharacter() || key === "j" ? 0 : cost;
     if (testEdition) {
       fields[key].name.value = label;
       fields[key].damage.value = damage;
       fields[key].cd.value = cd;
       fields[key].cost.value = attacks[key].cost;
+      fields[key].cost.disabled = secondCharacter() || key === "j";
     }
-    document.querySelector(`[data-key="${key}"] span`).textContent = label;
+    if (!secondCharacter()) document.querySelector(`[data-key="${key}"] span`).textContent = label;
   }
   if (testEdition) {
     draftPortrait = portraitUrl = url;
     previewPortrait(url);
     portrait = url ? new Image() : null;
     if (portrait) portrait.src = url;
+  }
+}
+function renderDuelGuide() {
+  const guide = byId("skill-guide");
+  guide.textContent = "";
+  const add = text => {
+    const row = document.createElement("li");
+    row.textContent = text;
+    guide.append(row);
+  };
+  const loadout = duelLoadouts[selectedCharacter];
+  const label = key => duelButtonLabels[key]+"（"+keyLabel(key)+"）";
+  add(label("l")+" "+attacks.l.name+"。长按最多三段；第三、第四段命中后松手再按，接第四段和抓取。");
+  for (const key of ["j","i"]) {
+    const skill = attacks[key];
+    const base = loadout && (key==="j" ? loadout.first : loadout.second);
+    const short = base ? base.tip : key==="j" ? "进身平推" : "发出脱手棍风";
+    const long = !base ? key==="j" ? "带技能体突进，距离和击退增加" : "棍风更宽，追加水平击退" :
+      base.guard ? "格挡窗口延长，反击伤害增加" :
+      base.summon ? "强化两名小弟的攻击力" :
+      base.step ? "前进距离和伤害增加" :
+      base.projectile ? (base.wide ? "提高弹道伤害" : "拓宽弹道并提高伤害") :
+      "扩大作用范围并提高伤害";
+    add(label(key)+" "+skill.name+"。短按 "+short+"，冷却 "+skill.cd+" 秒。长按 "+long+"，冷却 "+chargedCooldown(skill.cd)+" 秒。");
+  }
+  add(label("o")+" "+ultimateSkills[selectedCharacter].name+"，消耗四格奥义点。");
+  add(label("space")+" 击败敌人后可能掉落道具。靠近拾取，一次持有一个，使用后清空。");
+  add("每次击败敌人回复 "+combatRecovery.killHp+" 点生命。倒地后可在 "+combatRecovery.reviveSeconds+
+    " 秒内按空格，消耗一格奥义点复活，并回复至 "+combatRecovery.reviveHp+" 点生命。");
+  for (const utility of Object.values(staffUtilities)) {
+    add("道具「"+utility.label+"」 "+utility.description);
+  }
+  for (const [keys,move] of Object.entries(currentDuelChords())) {
+    const actions = ["j","i","l"].filter(key=>keys.includes(key)).map(key=>secondKeyboard[key]);
+    const labels = actions.map(action=>duelButtonLabels[action]);
+    const timers = actions.map(action=>duelButtonLabels[action]+" "+move.cooldown[action]+" 秒");
+    add(labels.join(" ↔ ")+"（"+actions.map(keyLabel).join("＋")+"） "+move.name+
+      (move.tip ? "，"+move.tip : "")+"。各键冷却 "+timers.join(" / ")+"。");
   }
 }
 if (testEdition) try {
@@ -373,10 +620,11 @@ if (testEdition) try {
     if (samurai.skills.l.damage === 0) samurai.skills.l.damage = samuraiSkills.l.damage;
     profiles.samurai = samurai;
   }
-  for (const character of ["cowboy","athenian","pirate","ninja","wuxia","mobster","doctor"]) {
+  for (const character of ["cowboy","athenian","pirate","ninja","wuxia","mobster","doctor","staff"]) {
     const profile = JSON.parse(localStorage.getItem(storageKey + "-" + character));
     if (!profile) continue;
     const previousNames = {
+      staff:{l:"短棍五式"},
       wuxia:{j:"青锋点剑",i:"踏燕穿身",l:"回风扫剑"},
       mobster:{l:"撤步双射"},
       doctor:{j:"巡诊手杖",i:"提灯引路",k:"冷雾封路",l:"护符反震"}
@@ -396,49 +644,100 @@ function selectCharacter(character) {
     form.querySelector("[type=submit]").disabled = false;
   }
   selectedCharacter = character;
+  if (battleMode === "battle") {
+    selectedMap = challengeFinalMap(character);
+    byId("map-choice").value = selectedMap;
+  }
+  byId("skill-wheel").classList?.toggle("second-skill-wheel",secondCharacter());
+  byId("regular-energy").hidden = secondCharacter();
+  if (testEdition) byId("energy-editor").hidden = secondCharacter();
+  if (testEdition) byId("skill-editor-title").textContent = secondCharacter() ? "普攻与两个技能" : "四个攻击技能";
   byId("character-choice").value = character;
-  const chargeRule = character === "samurai"
+  const chargeRule = secondCharacter()
+    ? "J 普攻、I 一技能、L 二技能、空格奥义。击败敌人时可能掉落道具，拾取后按 K 使用。"
+    : character === "samurai"
     ? "武士的 J、I、K、L 每次命中都能充能。K 和 L 在反击命中时结算。集满四格后按空格释放奥义。"
     : "I、K、L 每命中一个敌人充一格。集满四格后按空格释放奥义。";
   byId("public-charge").textContent = chargeRule;
-  byId("public-combo").textContent = comboRoutes[character].tip;
+  const loadout = secondCharacter() ? duelLoadouts[character] : null;
+  const comboTip = loadout ? comboRoutes.staff.tip : comboRoutes[character].tip;
+  byId("public-combo").textContent = comboTip;
   if (testEdition) {
     byId("charge-rule").textContent = chargeRule;
-    byId("combo-rule").textContent = comboRoutes[character].tip;
+    byId("combo-rule").textContent = comboTip;
   }
   document.querySelector('[data-key="space"] span').textContent = ultimateSkills[character].name;
   const preset = presets[character];
-  const profile = testEdition ? (profiles[character] || preset) : preset;
+  let profile = testEdition ? (profiles[character] || preset) : preset;
+  const battleSkills = loadout ? {
+    j:{...loadout.first,color:preset.skills.i.color,description:loadout.first.tip+"。长按强化出招。",cost:0},
+    i:{...loadout.second,color:preset.skills.l.color,description:loadout.second.tip+"。长按强化出招。",cost:0},
+    k:staffSkills.k,
+    l:{...preset.skills.j,cd:.24,description:"前三段连续攻击，第三段命中后可手动接第四段，再接第五段抓取。",cost:0}
+  } : preset.skills;
+  if (loadout) {
+    let saved = duelProfiles[character];
+    if (!saved && testEdition) {
+      try { saved = JSON.parse(localStorage.getItem(storageKey+"-duel-"+character)); } catch {}
+    }
+    profile = saved || {...profile,skills:battleSkills};
+  }
   for (const key of Object.keys(attacks)) {
-    attacks[key] = {...preset.skills[key]};
+    attacks[key] = {...battleSkills[key]};
     if (testEdition) {
-      byId("skill-type-" + key).textContent = key.toUpperCase() + " · " +
-        (character === "runner" ? skillTypes[key] : preset.skills[key].name);
+      byId("skill-row-" + key).hidden = secondCharacter() && key === "k";
+      byId("skill-type-" + key).textContent = keyLabel(key) + " · " +
+        (!secondCharacter() && character === "runner" ? skillTypes[key] : battleSkills[key].name);
       byId("skill-effect-" + key).textContent =
-        character === "runner" ? skillEffects[key] : preset.skills[key].description;
+        !secondCharacter() && character === "runner" ? skillEffects[key] : battleSkills[key].description;
     }
   }
-  applyCharacter(character === "runner" ? preset.name : profile.name,
+  const displayName = character === "runner" || profile.name === previousDefaultNames[character] ? preset.name : profile.name;
+  applyCharacter(displayName,
     profile.skills, profile.image, profile.energy || preset.energy);
   const guide = byId("skill-guide");
   guide.textContent = "";
   const categories = {j:"普攻",...skillCategories[character]};
-  for (const [key,skill] of Object.entries(profile.skills)) {
+  const ultimate = ultimateSkills[character];
+  if (secondCharacter()) {
+    renderDuelGuide();
+  } else {
+    for (const [key,skill] of Object.entries(profile.skills)) {
+      const row = document.createElement("li");
+      const description = character === "runner" ? skillEffects[key] : battleSkills[key].description;
+      row.textContent = keyLabel(key)+" "+skill.name+"（"+categories[key]+"） "+description;
+      guide.append(row);
+    }
     const row = document.createElement("li");
-    const description = character === "runner" ? skillEffects[key] : preset.skills[key].description;
-    row.textContent = key.toUpperCase() + " " + skill.name + "（" + categories[key] + "） " + description;
+    row.textContent = "空格 "+ultimate.name+"（"+categories.space+"奥义）";
     guide.append(row);
   }
-  const ultimate = ultimateSkills[character];
-  const ultimateGuide = document.createElement("li");
-  ultimateGuide.textContent = "空格 " + ultimate.name + "（" + categories.space + "奥义）";
-  guide.append(ultimateGuide);
   for (const button of buttons) {
-    if (!button.closest?.(".skill-wheel")) continue;
-    const key = button.dataset.key;
+    const original = button.dataset.key;
+    if (!(original === "space" || Object.hasOwn(attacks,original))) continue;
+    const touch = button.closest?.(".skill-wheel");
+    const caption = button.querySelector("b");
+    if (secondCharacter()) {
+      const key = secondWheel[original];
+      const label = duelButtonLabels[key];
+      if (caption) caption.textContent = touch ? label : keyLabel(key);
+      if (!touch) button.querySelector("span").textContent = label;
+      const tag = touch && button.querySelector(".tap-kind");
+      const effect = duelTapKinds[character][key] || "";
+      if (tag) tag.textContent = effect;
+      button.setAttribute("aria-label",touch && effect ? label+"，"+effect : label);
+      continue;
+    }
+    const key = original;
+    if (!touch) {
+      if (caption) caption.textContent = key === "space" ? "空格" : key.toUpperCase();
+      continue;
+    }
     const category = categories[key];
     const name = key === "space" ? ultimate.name : profile.skills[key].name;
-    button.querySelector("b").textContent = category;
+    if (caption) caption.textContent = category;
+    const tag = button.querySelector(".tap-kind");
+    if (tag) tag.textContent = caption ? "" : category;
     button.setAttribute("aria-label",key === "space" ? category + "奥义，" + name : category + "，" + name);
   }
   if (testEdition) status.textContent = "";
@@ -507,13 +806,17 @@ form.onsubmit = event => {
     return;
   }
   applyCharacter(name, skills, draftPortrait, energy);
+  if (secondCharacter()) renderDuelGuide();
   player.energy = energyRules.max;
   player.energyWarning = 0;
   player.cooldown = {};
-  profiles[selectedCharacter] = {name, skills, image:portraitUrl, energy};
+  const savedProfile = {name,skills,image:portraitUrl,energy};
+  const adapted = secondCharacter() && selectedCharacter !== "staff";
+  (adapted ? duelProfiles : profiles)[selectedCharacter] = savedProfile;
   try {
-    const profileKey = selectedCharacter === "runner" ? storageKey : storageKey + "-" + selectedCharacter;
-    localStorage.setItem(profileKey, JSON.stringify(profiles[selectedCharacter]));
+    const profileKey = adapted ? storageKey+"-duel-"+selectedCharacter :
+      selectedCharacter === "runner" ? storageKey : storageKey+"-"+selectedCharacter;
+    localStorage.setItem(profileKey,JSON.stringify(savedProfile));
     status.textContent = "已应用并保存到当前浏览器。";
   } catch {
     status.textContent = "已应用到本次游戏，浏览器未保存配置。";
@@ -521,10 +824,32 @@ form.onsubmit = event => {
 };
 }
 const held = new Set();
+const heldBasics = new Set();
 const stick = {pointer:null,source:null,x:0,y:0};
 let landscapeMode = false;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-let player, foes, shots, effects, barrels, allies, wave, state, nextWave, previous;
+const world = {width:1920,playerRight:1896,enemyRight:1900,back:60,front:161};
+let player, foes, shots, effects, barrels, allies, pickups, wave, state, nextWave, previous;
+let battleMode = "battle";
+const clearedMaps = new Set();
+let routeFinalMap = null;
+let trainingMap = "temple";
+function challengeFinalMap(character) {
+  return Object.keys(mapThemes).find(map=>mapThemes[map].character===character) || "temple";
+}
+function chooseChallengeMap() {
+  const choices = Object.keys(mapThemes).filter(map=>!clearedMaps.has(map) && map!==routeFinalMap);
+  if (choices.length) return choices[Math.floor(Math.random()*choices.length)];
+  return clearedMaps.has(routeFinalMap) ? null : routeFinalMap;
+}
+let unrestrictedTraining = false;
+let trainingPartner = "still";
+const trainingDrills = {
+  push:{name:"近身平推",x:220,range:78,width:28,shape:"lane",windup:.62},
+  grab:{name:"近身抓摔",x:208,range:65,shape:"ring",windup:.70,grab:true},
+  shot:{name:"远程射击",x:730,range:720,width:25,shape:"lane",windup:.70}
+};
+const trainingUnlimited = () => battleMode === "training" && unrestrictedTraining;
 let ultimateScene = null;
 let bossScene = null;
 const ultimateSceneDuration = 1;
@@ -540,44 +865,141 @@ const soldierStyles = {
   heavy:{reach:92,width:50,damage:14,recovery:1.25,speed:76,name:"重击",shape:"ring",windup:.49},
   ranged:{reach:255,width:25,damage:8,recovery:1.1,speed:94,name:"远程攻击",shape:"lane",windup:.42}
 };
+function soldierProfile(type,role,name,changes={}) {
+  return {...soldierStyles[type],type,role,name,...changes};
+}
+const mapSoldiers = {
+  temple:[
+    soldierProfile("quick","短剑卫","盾沿快击",{reach:42,damage:8,speed:110}),
+    soldierProfile("heavy","持盾卫","青铜盾震",{reach:81,windup:.55,damage:13}),
+    soldierProfile("ranged","投石手","投石直击",{reach:245,width:19,ranged:true,windup:.54})
+  ],
+  bamboo:[
+    soldierProfile("quick","快刀浪人","侧身快斩",{reach:53,width:22,speed:133,recovery:.69}),
+    soldierProfile("heavy","居合浪人","踏步拔刀",{shape:"lane",reach:126,width:23,windup:.60,damage:14,grabs:false}),
+    soldierProfile("ranged","竹弓手","林间箭",{reach:270,width:17,ranged:true,windup:.49})
+  ],
+  frontier:[
+    soldierProfile("quick","酒馆打手","近身直拳",{reach:43,recovery:.52,damage:7}),
+    soldierProfile("heavy","散弹匪徒","扇面散弹",{shape:"fan",reach:170,width:54,ranged:true,windup:.61,damage:13,grabs:false}),
+    soldierProfile("ranged","左轮枪手","左轮快射",{reach:285,width:16,ranged:true,windup:.37,recovery:1.24})
+  ],
+  voyage:[
+    soldierProfile("quick","登船手","弯刀短劈",{reach:50,speed:119}),
+    soldierProfile("heavy","投桶水手","火药桶落点",{shape:"target",reach:218,blast:63,windup:.68,damage:15,grabs:false}),
+    soldierProfile("ranged","甲板枪手","火绳枪",{reach:254,width:28,ranged:true,windup:.57,recovery:1.29})
+  ],
+  secret:[
+    soldierProfile("quick","巡门忍者","苦无快刺",{reach:40,speed:133,recovery:.55}),
+    soldierProfile("heavy","潜伏护卫","伏击落点",{shape:"target",reach:157,blast:50,windup:.48,damage:13,grabs:false}),
+    soldierProfile("ranged","手里剑客","扇面飞镖",{shape:"fan",reach:250,width:48,ranged:true,windup:.51})
+  ],
+  tavern:[
+    soldierProfile("quick","醉拳客","贴身连拳",{reach:45,width:24,damage:7,speed:116,recovery:.53}),
+    soldierProfile("heavy","桌边打手","砸桌震击",{reach:87,windup:.59,damage:15,grabs:false}),
+    soldierProfile("ranged","掷碗客","酒碗落点",{shape:"target",reach:206,blast:51,width:35,damage:8,windup:.57})
+  ],
+  alley:[
+    soldierProfile("quick","前哨混混","手杖快敲",{reach:49,damage:8,recovery:.71}),
+    soldierProfile("heavy","伏击帮众","侧巷交叉火力",{shape:"fan",reach:190,width:49,windup:.60,ranged:true,damage:13,grabs:false}),
+    soldierProfile("ranged","街角枪手","冷枪直线",{reach:271,width:20,windup:.45,ranged:true,recovery:1.15})
+  ],
+  plague:[
+    soldierProfile("quick","雾行影","雾爪",{reach:51,width:27,damage:7,speed:117}),
+    soldierProfile("heavy","灰袍幻影","冷雾环震",{reach:103,windup:.65,damage:13,grabs:false}),
+    soldierProfile("ranged","提灯幻影","提灯凝光",{shape:"target",reach:233,blast:58,windup:.67,damage:9})
+  ],
+  shaolin:[
+    soldierProfile("quick","练棍武僧","短棍点刺",{reach:60,width:19,speed:109,recovery:.67}),
+    soldierProfile("heavy","护院武僧","回环扫棍",{reach:103,windup:.53,damage:14,grabs:false}),
+    soldierProfile("ranged","执长棍僧","直线长戳",{reach:160,width:22,windup:.43,damage:10})
+  ]
+};
+const mapTerrain = {
+  temple:{name:"石柱掩体",description:"受到的远程伤害降低 35%",color:"#d1d7bc",rangedDamage:.65,
+    zones:[[635,124,106,24],[1268,87,107,23]]},
+  bamboo:{name:"密竹草带",description:"步行减速，敌人减速更多",color:"#8dd3a0",playerSpeed:.82,foeSpeed:.56,
+    zones:[[567,86,158,25],[1220,131,172,26]]},
+  frontier:{name:"硬土车辙",description:"横向步行加速 30%",color:"#f0c888",playerX:1.30,foeX:1.16,
+    zones:[[545,109,195,18],[1220,109,224,19]]},
+  voyage:{name:"湿滑甲板",description:"横向加速，纵向步行减慢",color:"#a9dffc",playerX:1.27,playerY:.74,foeX:1.15,foeY:.78,
+    zones:[[624,111,160,29],[1372,102,169,29]]},
+  secret:{name:"苇席暗区",description:"敌方小兵的出手预告延长 0.18 秒",color:"#d2bded",foeWindup:.18,
+    zones:[[614,121,141,25],[1261,86,148,25]]},
+  tavern:{name:"桌凳过道",description:"双方步行减慢",color:"#eeb480",playerSpeed:.66,foeSpeed:.61,
+    zones:[[572,86,100,21],[1120,132,115,24]]},
+  alley:{name:"探照灯带",description:"被灯照到时，小兵进攻更频繁",color:"#ffbcaa",foeRecovery:.78,
+    zones:[[645,115,129,35],[1360,107,115,31]]},
+  plague:{name:"浓雾区",description:"小兵发现你的距离缩短",color:"#cae0ba",foeReach:.72,
+    zones:[[566,123,175,25],[1215,89,153,24]]},
+  shaolin:{name:"演武圆阵",description:"在圈内击杀，每名敌人额外回复 2 点生命",color:"#f0d28e",killBonus:2,
+    zones:[[720,110,134,34],[1220,110,141,32]]}
+};
+function terrainAt(x,y) {
+  if (battleMode === "training") return null;
+  const terrain = mapTerrain[selectedMap];
+  return terrain?.zones.some(([cx,cy,rx,ry])=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1) ? terrain : null;
+}
 function spawn() {
   const styles = ["quick","heavy","ranged"];
   foes = Array.from({length: wave + 2}, (_, i) => ({
-    x: 600 + (i % 3) * 125, y: 40 + i * 38, hp: 44 + wave * 4,
+    x: 600+(wave-1)*130+i*118, y: 68+i*21, hp: 44 + wave * 4,
     face: -1, strike: .5 + i * .11, flash: 0, stun: 0, exposed: 0,
-    soldier:styles[(i+wave-1) % styles.length]
+    soldier:styles[(i+wave-1) % styles.length],
+    soldierProfile:mapSoldiers[selectedMap][(i+wave-1)%styles.length]
   }));
   nextWave = .8;
 }
 function spawnBoss() {
   const character = mapThemes[selectedMap].character;
   const maxHp = 280;
-  foes = [{x:737,y:110,face:-1,hp:maxHp,maxHp,character,boss:true,patterns:bossPatterns[selectedMap],
+  foes = [{x:1260,y:110,face:-1,hp:maxHp,maxHp,character,boss:true,patterns:bossPatterns[selectedMap],
     pattern:0,windup:null,strike:.65,flash:0,stun:0,exposed:0}];
   bossScene = {x:foes[0].x,y:foes[0].y,elapsed:0,duration:bossSceneDuration,
     title:presets[character].name,kicker:"首领登场",color:"#ffc08c"};
 }
 function reset() {
   held.clear();
+  heldBasics.clear();
   resetStick();
   ultimateScene = null;
   bossScene = null;
-  player = {x: 160, y: 110, hp: 100, face: 1, cooldown: {}, flash: 0, stun: 0,
+  player = {x: 160, y: 110, hp: 100, face: 1, cooldown: {}, flash: 0, stun: 0,fallen:false,reviveLeft:0,deathCharge:null,
     energy:energyRules.max, energyWarning:0, ultimate:0, action:null, moving:false, stance:null, dash:null,
-    comboWindow:0,dodge:0,freeDash:0,thrustPrep:null};
+    comboWindow:0,dodge:0,freeDash:0,thrustPrep:null,basicRepeat:0};
+  if (secondCharacter()) Object.assign(player,{staffTime:0,staffInput:null,staffSwipe:null,staffMove:null,
+    staffCombo:0,staffComboUntil:0,staffConfirmedStage:0,staffAutoStopped:false,staffManualUntil:0,
+    reaction:null,utilityItem:null,utilityArmor:0});
   impactShake.left = 0;
   wave = 1;
   shots = [];
   effects = [];
   barrels = [];
   allies = [];
-  spawn();
+  pickups = [];
+  if (battleMode === "training") {
+    const drill = trainingDrills[trainingPartner];
+    foes = [{x:drill?.x ?? 315,y:110,face:-1,hp:Infinity,flash:0,strike:drill ? 1 : 0,stun:0,dummy:true,drill}];
+  } else spawn();
 }
 function screen(mode) {
   state = mode;
   held.clear();
+  heldBasics.clear();
   resetStick();
+  if (player && secondCharacter()) {
+    player.staffInput = null;
+    player.staffSwipe = null;
+    player.staffManualUntil = 0;
+  }
   byId("overlay").hidden = mode === "playing";
+  byId("battle-mode-label").hidden = mode !== "ready";
+  const trainingSetup = mode === "ready" && battleMode === "training";
+  byId("map-picker-row").hidden = !trainingSetup;
+  byId("map-choice-label").hidden = !trainingSetup;
+  byId("map-choice").disabled = !trainingSetup;
+  byId("training-options").hidden = mode !== "ready" || battleMode !== "training";
+  byId("training-partner-label").hidden = byId("training-options").hidden;
   byId("battle-setup").hidden = mode !== "ready" || pickerCards.length > 0;
   byId("icon-picker").hidden = mode !== "ready" || pickerCards.length === 0;
   byId("game-arena").classList?.toggle("is-choosing",mode === "ready");
@@ -591,7 +1013,11 @@ function screen(mode) {
       else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = right-strip.clientWidth;
     }
   }
-  byId("return-to-setup").hidden = !["paused","won","lost"].includes(mode);
+  const allMapsCleared = routeFinalMap ? clearedMaps.has(routeFinalMap) : clearedMaps.size === Object.keys(mapThemes).length;
+  const returnButton = byId("return-to-setup");
+  returnButton.hidden = !["paused","won","lost"].includes(mode);
+  returnButton.textContent = mode === "won" ? "回到主页面" : "重新选人和关卡";
+  byId("start").hidden = mode === "won" && allMapsCleared;
   byId("touch-controls").hidden = mode !== "playing";
   byId("pause").disabled = !["playing", "paused"].includes(mode);
   byId("pause").textContent = mode === "paused" ? "继续 [Esc]" : "暂停 [Esc]";
@@ -599,12 +1025,70 @@ function screen(mode) {
   byId("touch-pause").textContent = mode === "paused" ? "继续" : "暂停";
   const theme = mapThemes[selectedMap];
   const copy = {
-    ready: [theme.name, "击退三波" + theme.foes + "，挑战" + presets[theme.character].name + "。", "开始战斗"],
+    ready: battleMode === "training"
+      ? ["训练场",trainingPartner === "still" ? "木桩无限生命，留在原地且不会攻击。" :
+        "木桩会原地反复使用「" + trainingDrills[trainingPartner].name + "」。","开始训练"]
+      : ["选择角色","其余地图随机安排。最终关卡「"+mapThemes[challengeFinalMap(selectedCharacter)].name+"」。","开始挑战"],
     paused: ["战斗暂停", "按 Esc 或点击按钮继续。", "继续战斗"],
-    lost: ["挑战失败", "可以重新挑战当前地图。", "再来一次"],
-    won: ["挑战完成", "已击败首领" + presets[theme.character].name + "。", "再玩一次"]
+    revive: ["角色倒地","", "复活起身"],
+    lost: ["挑战失败",player.fallen && (player.deathCharge ?? player.ultimate) < 1 ? "奥义点不足，无法复活。" : "可以重新挑战当前地图。","再来一次"],
+    won: allMapsCleared
+      ? ["全地图通关","感谢游玩，别忘了请blbshld吃肯德基",""]
+      : ["挑战完成", "已击败首领" + presets[theme.character].name + "。本轮通关 "+clearedMaps.size+" / "+Object.keys(mapThemes).length+" 张地图。", "下一关"]
   }[mode];
   if (copy) ["headline", "hint", "start"].forEach((id, i) => byId(id).textContent = copy[i]);
+  if (mode === "revive") updateReviveText();
+}
+function completeChallenge() {
+  clearedMaps.add(selectedMap);
+  screen("won");
+}
+function nextChallenge() {
+  if (state !== "won" || battleMode !== "battle") return;
+  if (routeFinalMap && clearedMaps.has(routeFinalMap)) return;
+  const nextMap = routeFinalMap ? chooseChallengeMap() : Object.keys(mapThemes).find(map=>!clearedMaps.has(map));
+  if (!nextMap) return;
+  const carry = {hp:player.hp,ultimate:player.ultimate,energy:player.energy};
+  if (secondCharacter()) carry.utilityItem = player.utilityItem;
+  selectedMap = nextMap;
+  byId("map-choice").value = selectedMap;
+  reset();
+  Object.assign(player,carry);
+  screen("playing");
+}
+function updateReviveText() {
+  byId("hint").textContent = "剩余 "+(Math.ceil(player.reviveLeft*10)/10).toFixed(1)+" 秒，按空格或点按钮消耗 1 格奥义点。";
+}
+function enterPlayerDefeat() {
+  player.fallen = true;
+  player.dash = player.stance = player.action = player.thrustPrep = null;
+  player.moving = false;
+  if (secondCharacter()) {
+    player.staffMove = null;
+    player.staffRecovery = 0;
+  }
+  if ((player.deathCharge ?? player.ultimate) >= 1) {
+    player.reviveLeft = combatRecovery.reviveSeconds;
+    screen("revive");
+  } else screen("lost");
+}
+function advanceRevive(dt) {
+  player.reviveLeft = Math.max(0,player.reviveLeft-dt);
+  if (player.reviveLeft <= 0) screen("lost");
+  else updateReviveText();
+}
+function revivePlayer() {
+  if (state !== "revive" || player.ultimate < 1 || player.reviveLeft <= 0) return;
+  player.ultimate--;
+  player.hp = combatRecovery.reviveHp;
+  player.fallen = false;
+  player.reviveLeft = 0;
+  player.deathCharge = null;
+  player.flash = .8;
+  player.stun = 0;
+  player.reaction = null;
+  effects.push({type:"staff-notice",x:player.x,y:player.y,life:.65,max:.65,color:"#b9ffd6",text:"复活 +" + combatRecovery.reviveHp});
+  screen("playing");
 }
 function shakeOnImpact(strength) {
   const current = impactShake.strength * impactShake.left / impactShake.duration;
@@ -613,6 +1097,7 @@ function shakeOnImpact(strength) {
   impactShake.left = impactShake.duration;
 }
 function comboDamage(foe, key, damage) {
+  if (secondCharacter()) return damage;
   if (selectedCharacter === "doctor") {
     if (key === "k" || key === "ultimate") {
       damage += (foe.sigil?.stacks || 0)*10;
@@ -632,25 +1117,32 @@ function comboDamage(foe, key, damage) {
   if (selectedCharacter === "wuxia" && key === "k") foe.link = {label:"掌击失衡",left:3};
   return damage;
 }
-function hit(foe, damage, direction, color, strength = 3, charge = false, key = "", perfect = false) {
+function hit(foe, damage, direction, color, strength = 3, charge = false, key = "", perfect = false, damageOnly = false) {
   damage = comboDamage(foe,key,damage);
   const critical = perfect || Math.random() < criticalChance;
   const vulnerability = foe.exposed > 0 ? 1.5 : 1;
   damage = Math.round(damage * vulnerability * (critical ? criticalMultiplier : 1));
   foe.hp -= damage;
   foe.flash = .15;
-  foe.stun = Math.max(foe.stun || 0, .16);
+  if (!damageOnly) foe.stun = Math.max(foe.stun || 0,.16);
   if (critical) shakeOnImpact(strength + 4);
-  if (!foe.boss) {
+  if (!foe.boss && !damageOnly) {
     foe.strike = Math.max(foe.strike,.34);
     foe.windup = null;
   }
-  foe.x = clamp(foe.x + direction * 15, 20, 940);
+  if (!damageOnly && !foe.dummy) foe.x = clamp(foe.x + direction * 15,20,world.enemyRight);
   if (charge) player.ultimate = Math.min(ultimateMax, player.ultimate + 1);
   const lifetime = critical ? .62 : .42;
   effects.push({type:"number", x:foe.x, y:foe.y, life:lifetime, max:lifetime, color, damage, critical});
 }
 function attack(key) {
+  if (secondCharacter()) {
+    if (key === "space") useStaffUtility();
+    else if (key === "o") {
+      if (canStartStaffMove()) useUltimate();
+    } else if (key === "l" || key === "j" || key === "i") startStaffMove(key);
+    return;
+  }
   if (ultimateScene || bossScene || player.stun > 0 || player.stance || player.dash || player.thrustPrep) return;
   if (key === "space") {
     useUltimate();
@@ -659,8 +1151,8 @@ function attack(key) {
   const a = attacks[key];
   const dodgeDash = selectedCharacter === "wuxia" && key === "i";
   const freeDash = dodgeDash && player.freeDash > 0;
-  const cost = freeDash ? 0 : a.cost;
-  if (!freeDash && player.cooldown[key] > 0) return;
+  const cost = freeDash || trainingUnlimited() ? 0 : a.cost;
+  if (!trainingUnlimited() && !freeDash && player.cooldown[key] > 0) return;
   if (player.energy < cost) {
     player.energyWarning = .75;
     return;
@@ -672,7 +1164,7 @@ function attack(key) {
   player.energy = Math.max(0, player.energy - cost);
   player.energyWarning = 0;
   player.action = {key, left:a.motion, duration:a.motion};
-  player.cooldown[key] = a.cd;
+  player.cooldown[key] = trainingUnlimited() ? 0 : a.cd;
   const {x, y, face} = player;
   if (selectedCharacter === "cowboy") {
     cowboyAttack(key,a);
@@ -718,12 +1210,420 @@ function attack(key) {
       if (!foe.boss) foe.strike = Math.max(foe.strike,.8);
     } else if (key === "i") {
       foe.exposed = 3;
-    } else if (key === "k") {
+    } else if (key === "k" && !foe.dummy) {
       const length = Math.hypot(dx, dy * 1.45);
-      foe.x = clamp(foe.x + (length ? dx / length : face) * 75, 20, 940);
-      foe.y = clamp(foe.y + (length ? dy / length : 0) * 75, 16, 218);
+      foe.x = clamp(foe.x + (length ? dx / length : face) * 75,20,world.enemyRight);
+      foe.y = clamp(foe.y + (length ? dy / length : 0) * 75,world.back,world.front);
     }
   }
+}
+const basicKey = () => secondCharacter() ? "l" : "j";
+function holdBasic(source) {
+  if (heldBasics.has(source)) return;
+  heldBasics.add(source);
+  if (heldBasics.size === 1) {
+    if (secondCharacter()) {
+      player.staffAutoStopped = false;
+      if (canContinueStaffCombo() && (player.staffRecovery > 0 || player.cooldown.l > 0)) {
+        player.staffManualUntil = player.staffTime+.18;
+        return;
+      }
+    }
+    attack(basicKey());
+    player.basicRepeat = .08;
+  }
+}
+function repeatBasic(dt) {
+  player.basicRepeat = Math.max(0,player.basicRepeat-dt);
+  if (!heldBasics.size || player.basicRepeat > 0 || (!trainingUnlimited() && player.cooldown[basicKey()] > 0)) return;
+  if (secondCharacter() && (player.staffAutoStopped || player.staffCombo >= 3)) return;
+  attack(basicKey());
+  player.basicRepeat = .08;
+}
+const staffChordWindow = .12;
+const staffHoldTime = .35;
+const staffMoveTiming = {
+  "横打":[.05,.07],"进步推棍":[.06,.08],"挑棍":[.075,.09],"贴地回扫":[.08,.10],"锁肩摔":[.10,.17],
+  "踏潮棍":[.09,.10],"踏潮·蓄势":[.16,.15],"回流棍风":[.10,.12],"贴地棍风":[.14,.15],
+  "截浪挑棍":[.10,.12],"伏潮横扫":[.115,.15],"双潮棍风":[.14,.15]
+};
+function canStartStaffMove() {
+  return state === "playing" && !bossScene && !ultimateScene && !player.stun && !player.reaction && !player.staffMove && !player.dash && !player.stance &&
+    !(player.staffRecovery > 0);
+}
+function canContinueStaffCombo() {
+  return player.staffTime <= player.staffComboUntil && player.staffCombo >= 3 &&
+    player.staffConfirmedStage === player.staffCombo;
+}
+function advanceStaffManualInput() {
+  if (!player.staffManualUntil) return;
+  if (player.staffTime > player.staffManualUntil || !canContinueStaffCombo()) {
+    player.staffManualUntil = 0;
+    return;
+  }
+  if (canStartStaffMove() && (trainingUnlimited() || !(player.cooldown.l > 0))) {
+    player.staffManualUntil = 0;
+    startStaffMove("l");
+  }
+}
+function staffReaction(actor,type) {
+  if (type === "grab") actor.reaction = {type,left:.32};
+}
+function advanceStaffReaction(actor,dt) {
+  if (!actor.reaction) return;
+  actor.reaction.left -= dt;
+  if (actor.reaction.left > 0) return;
+  actor.reaction = null;
+}
+function staffHit(foe, move, skill, options) {
+  if (foe.reaction?.type === "grab") return false;
+  const body = foe.windup ? (foe.boss ? "super" : "skill") : "normal";
+  const interrupts = move.result === "grab" || (options.key !== "l" && body !== "super") || body === "normal";
+  const facing = Math.sign(foe.x-options.x) || options.face;
+  let damage = skill.damage*(move.power || 1);
+  if (move.detonate && foe.sigil) {
+    damage += 10*foe.sigil.stacks;
+    foe.sigil = null;
+  }
+  hit(foe,damage,facing,skill.color,5,options.charge,options.key,Boolean(options.perfect),!interrupts);
+  if (move.mark) foe.sigil = {stacks:Math.min(3,(foe.sigil?.stacks || 0)+move.mark),left:6};
+  if (move.expose) foe.exposed = Math.max(foe.exposed || 0,move.expose);
+  if (!interrupts && foe.hp > 0) {
+    effects.push({type:"staff-notice",x:foe.x,y:foe.y,life:.4,max:.4,color:"#ffdca2",
+      text:body === "super" ? "霸体 · 未打断" : "技能体 · 未打断"});
+  }
+  if (interrupts) {
+    foe.windup = null;
+    if (move.result === "grab" && !foe.dummy) {
+      foe.x = clamp(options.x+facing*42,20,world.enemyRight);
+      foe.y = options.y;
+    }
+    if (move.stagger) foe.stun = Math.max(foe.stun,move.stagger);
+    if (move.push && !foe.dummy) foe.x = clamp(foe.x+facing*move.push,20,world.enemyRight);
+    staffReaction(foe,move.result);
+  }
+  return true;
+}
+function playStaffImpact(move,skill,key,charge=true) {
+  const {x,y,face} = player;
+  const options = {x,y,face,key,charge};
+  if (move.backstep) player.x = clamp(x-face*move.backstep,24,world.playerRight);
+  if (move.summon) {
+    allies = [-24,24].map((offset,index)=>({x:clamp(x-face*42,24,world.playerRight),
+      y:clamp(y+offset,world.back,world.front),face,left:4,strike:move.boost ? .12 : .23+index*.14,
+      skill:{...skill,damage:skill.damage*(move.power || 1)},charged:false,swing:0,moving:false,ally:true}));
+    return false;
+  }
+  if (move.barrel) {
+    for (const offset of move.split ? [-21,21] : [0]) {
+      barrels.push({x:clamp(x+face*114,24,world.playerRight),y:clamp(y+offset,world.back,world.front),
+        left:.52,skill:{...skill,range:move.range},duel:{move,options}});
+    }
+    return false;
+  }
+  if (move.blink || move.pull) {
+    const distance = foe => Math.hypot(foe.x-x,(foe.y-y)*1.45);
+    const target = foes.filter(foe=>foe.hp>0 && !foe.reaction && distance(foe)<=move.range &&
+      (!move.pull || (foe.x-x)*face>=0)).sort((a,b)=>distance(a)-distance(b))[0];
+    if (!target) return false;
+    if (move.pull) {
+      effects.push({type:"rope",x,y,toX:target.x,toY:target.y,face,life:.28,max:.28,color:skill.color});
+      if (!target.dummy && !(target.boss && target.windup)) {
+        target.x = clamp(x+face*Math.min(Math.abs(target.x-x),73),20,world.enemyRight);
+        target.y = clamp(y+(target.y-y)*.3,world.back,world.front);
+      }
+    } else {
+      effects.push({type:"smoke",x,y,range:42,life:.25,max:.25,color:skill.color});
+      const side = Math.sign(target.x-x) || face;
+      player.x = clamp(target.x+side*29,24,world.playerRight);
+      player.y = target.y;
+      player.face = Math.sign(target.x-player.x) || -side;
+      effects.push({type:"blade-cut",x:player.x,y:player.y,face:player.face,life:.24,max:.24,color:skill.color});
+    }
+    return staffHit(target,move,skill,options);
+  }
+  if (move.projectile) {
+    const hitFoes = new Set();
+    for (const drift of move.fan ? [-135,0,135] : [0]) {
+      shots.push({x:x+face*24,y,face,drift,life:move.short?.24:.55,speed:740,width:move.wide?27:19,
+        piercing:!move.single,hitFoes,skill,charge,staff:{move,options},key,healing:move.heal});
+    }
+    return false;
+  }
+  if (move.step) player.x = clamp(x+face*move.step,24,world.playerRight);
+  if (move.trace) effects.push({type:"duel",x,y,toX:x+face*move.range,toY:y,life:.12,max:.12,color:skill.color});
+  else effects.push({type:move.radial?"pulse":"blade-cut",followUp:move.radial,x:player.x,y,face,
+    range:move.range,life:.25,max:.25,color:skill.color});
+  const targets = move.result === "grab" ? [...foes].sort((first,second) =>
+    Math.hypot(first.x-player.x,(first.y-y)*1.45)-Math.hypot(second.x-player.x,(second.y-y)*1.45)) : foes;
+  let connected = false;
+  for (const foe of targets) {
+    if (foe.hp <= 0) continue;
+    const dx = foe.x-player.x, dy = foe.y-y;
+    if (move.radial ? Math.hypot(dx,dy*1.45) <= move.range :
+      (foe.x-x)*face >= -10 && dx*face >= -(move.step || 0)-12 && dx*face <= move.range && Math.abs(dy) <= (move.depth || 31)) {
+      if (staffHit(foe,move,skill,options)) {
+        connected = true;
+        if (move.result === "grab" || move.trace) break;
+      }
+    }
+  }
+  return connected;
+}
+function startStaffMove(key, chord=null, charged=false) {
+  const freeDodge = !chord && selectedCharacter === "wuxia" && key === "j" && player.freeDash > 0;
+  const cooldowns = chord ? chord.cooldown : {[key]:charged && key !== "l" ? chargedCooldown(attacks[key].cd) : attacks[key].cd};
+  if (!canStartStaffMove() || (!trainingUnlimited() && !freeDodge &&
+      Object.keys(cooldowns).some(part=>player.cooldown[part] > 0))) return;
+  const loadout = duelLoadouts[selectedCharacter];
+  const skill = chord || attacks[key];
+  const basic = key === "l" && !chord;
+  let stage = 0;
+  let move;
+  if (basic) {
+    if (player.staffTime > player.staffComboUntil ||
+        (player.staffCombo >= 3 && player.staffConfirmedStage !== player.staffCombo)) player.staffCombo = 0;
+    stage = player.staffCombo+1;
+    move = staffNormals[player.staffCombo];
+    if (loadout) {
+      move = {...move,...loadout.normal,
+        range:stage===5 ? 101 : loadout.normal.range+(stage-1)*8,
+        trace:stage < 5 && loadout.normal.trace,
+        visual:selectedCharacter==="samurai" && stage%2===0 ? "return-cut" : loadout.normal.visual};
+    }
+    player.staffCombo = (player.staffCombo+1) % staffNormals.length;
+    player.staffComboUntil = player.staffTime+.66;
+    player.staffConfirmedStage = 0;
+    if (heldBasics.size && stage >= 3) player.staffAutoStopped = true;
+  } else if (chord) {
+    move = chord;
+  } else if (loadout) {
+    const base = key === "j" ? loadout.first : loadout.second;
+    move = {...base,name:charged?base.name+"·蓄势":base.name};
+    if (charged) {
+      move.power = 1.18;
+      if (move.range) move.range += 16;
+      if (move.step) move.step += 18;
+      if (move.projectile) move.wide = true;
+    }
+    if (selectedCharacter === "wuxia" && key === "j") {
+      player.freeDash = 0;
+      player.dodge = freeDodge ? 0 : .24;
+    }
+  } else if (key === "j") {
+    move = charged ? {name:"踏潮·蓄势",range:120,step:91,push:26,stagger:.22,power:1.22}
+      : {name:"踏潮棍",range:99,step:65,result:"standing"};
+  } else {
+    move = charged ? {name:"贴地棍风",projectile:true,wide:true,push:14,power:1.17}
+      : {name:"回流棍风",projectile:true,result:"standing"};
+  }
+  if (!move) return;
+  for (const [part,seconds] of Object.entries(cooldowns)) player.cooldown[part] = trainingUnlimited() ? 0 : seconds;
+  player.energyWarning = 0;
+  if (move.guard) {
+    const duration = charged ? .72 : .58;
+    player.stance = {key,left:duration,duration,duel:{move,skill},frontal:move.frontal,
+      moveFactor:move.lunge ? 0 : move.frontal ? .45 : selectedCharacter==="samurai" ? .55 : .74};
+    player.action = {key:move.visual || "l",left:duration,duration};
+    return;
+  }
+  const [windup,recovery] = loadout ? [move.windup || (basic ? .061+stage*.01 : charged ? .145 : .09),
+    basic ? .061+stage*.012 : chord ? .16 : .12] : staffMoveTiming[move.name];
+  const duration = windup+recovery;
+  player.action = {key:move.visual || "staff-strike",left:duration,duration,motion:move.name,contact:windup/duration};
+  player.staffMove = {left:windup,body:move.body || (!basic && charged && key === "j" ? "skill":"normal"),
+    recovery,impacts:[{move,skill,key:chord?"chord":key,charge:!basic,stage}]};
+  if (!basic) effects.push({type:"staff-notice",x:player.x,y:player.y,life:.55,max:.55,color:skill.color,text:move.name});
+}
+function advanceStaffMove(dt) {
+  const action = player.staffMove;
+  if (!action) return;
+  action.left -= dt;
+  while (action.left <= 0 && action.impacts.length) {
+    const {move,skill,key,charge,stage} = action.impacts.shift();
+    if (move.motion) {
+      const duration = action.impacts.length ? .13 : action.recovery;
+      player.action = {key:"staff-strike",left:duration,duration,motion:move.motion,contact:.28};
+    }
+    const connected = playStaffImpact(move,skill,key,charge);
+    if (stage) {
+      player.staffConfirmedStage = connected ? stage : 0;
+      if (stage >= 3 && !connected) player.staffCombo = 0;
+    }
+    action.left += .13;
+  }
+  if (!action.impacts.length) {
+    player.staffMove = null;
+    player.staffRecovery = action.recovery || 0;
+  }
+}
+function useStaffUtility() {
+  if (!canStartStaffMove() || !player.utilityItem) return;
+  const kind = player.utilityItem;
+  const utility = staffUtilities[kind];
+  player.utilityItem = null;
+  player.staffInput = null;
+  const {x,y,face} = player;
+  if (kind === "armor") {
+    player.utilityArmor = staffItemTuning.armorSeconds;
+  } else if (kind === "execute") {
+    const range = 145;
+    effects.push({type:"pulse",x,y,range,life:.32,max:.32,color:"#f1a58e"});
+    for (const foe of foes) {
+      if (foe.hp <= 0 || Math.hypot(foe.x-x,(foe.y-y)*1.45) > range) continue;
+      const maxHp = foe.maxHp || 44+wave*4;
+      if (!foe.dummy && foe.hp < maxHp*staffItemTuning.executeRatio) {
+        foe.hp = 0;
+        effects.push({type:"staff-notice",x:foe.x,y:foe.y,life:.60,max:.60,color:"#ffb99f",text:"斩杀"});
+      } else {
+        staffHit(foe,{}, {damage:staffItemTuning.executeDamage,color:utility.color},
+          {x,y,face,key:"item",charge:false});
+      }
+    }
+  } else if (kind === "heal") {
+    player.hp = Math.min(100,player.hp+staffItemTuning.heal);
+  } else if (kind === "refresh") {
+    for (const key of ["j","i","l"]) player.cooldown[key] = 0;
+  } else {
+    beginDash(x+face*365,y,.22);
+    player.dash.retreat = true;
+  }
+  effects.push({type:"staff-notice",x,y,life:.52,max:.52,color:"#c6ffe7",text:utility.name});
+}
+function updateStaffPickups(oldX,oldY) {
+  if (player.utilityItem || !pickups.length) return;
+  const dx = player.x-oldX, dy = (player.y-oldY)*1.45;
+  const lengthSquared = dx*dx+dy*dy;
+  for (const [index,item] of pickups.entries()) {
+    const x = item.x-oldX, y = (item.y-oldY)*1.45;
+    const along = lengthSquared ? clamp((x*dx+y*dy)/lengthSquared,0,1) : 0;
+    if (Math.hypot(x-dx*along,y-dy*along) > 29) continue;
+    pickups.splice(index,1);
+    player.utilityItem = item.kind;
+    const utility = staffUtilities[item.kind];
+    effects.push({type:"staff-notice",x:item.x,y:item.y,life:.65,max:.65,color:utility.color,text:"拾取 · "+utility.label});
+    return;
+  }
+}
+function dropStaffItem(foe, roll=Math.random) {
+  if (roll() >= staffDropChance) return;
+  let ticket = roll()*100;
+  for (const [kind,weight] of Object.entries(staffDropWeights)) {
+    ticket -= weight;
+    if (ticket < 0) {
+      pickups.push({kind,x:foe.x,y:foe.y});
+      return;
+    }
+  }
+}
+function settleDefeatedFoes() {
+  const defeated = foes.filter(foe=>foe.hp<=0 && !foe.dummy);
+  if (!defeated.length) return;
+  foes = foes.filter(foe=>foe.hp>0 || foe.dummy);
+  if (player.hp > 0) {
+    const heal = combatRecovery.killHp+(terrainAt(player.x,player.y)?.killBonus || 0);
+    player.hp = Math.min(100,player.hp+heal*defeated.length);
+  }
+  if (secondCharacter()) for (const foe of defeated) dropStaffItem(foe);
+}
+function beginStaffInput(key,source="keyboard") {
+  if (!["j","i","l"].includes(key)) {
+    attack(key);
+    return;
+  }
+  const input = player.staffInput;
+  if (input) {
+    if (input.inputs.has(key) || player.staffTime-input.started > staffChordWindow+1e-9) return;
+    if (input.inputs.size === 2) {
+      player.staffInput = null;
+      return;
+    }
+    input.inputs.set(key,source);
+    return;
+  }
+  if (canStartStaffMove() || (key === "l" && canContinueStaffCombo())) {
+    player.staffInput = {origin:key,started:player.staffTime,inputs:new Map([[key,source]])};
+  }
+}
+function releaseStaffInput(key,source="keyboard",cancelled=false) {
+  if (key === "l") heldBasics.delete(source);
+  const input = player.staffInput;
+  if (input?.inputs.get(key) !== source) return;
+  if (cancelled) {
+    player.staffInput = null;
+    return;
+  }
+  finishStaffInput({released:true});
+}
+function finishStaffInput({released=false,charged=false}={}) {
+  const input = player.staffInput;
+  if (!input) return;
+  player.staffInput = null;
+  if (input.inputs.size > 1) {
+    const keys = [...input.inputs.keys()].map(key=>secondKeybinds[key]).sort().join("");
+    const chord = currentDuelChords()[keys];
+    if (chord) startStaffMove(input.origin,chord);
+  } else if (input.origin === "l") {
+    const source = input.inputs.get("l");
+    holdBasic(source);
+    if (released) heldBasics.delete(source);
+  } else {
+    startStaffMove(input.origin,null,charged || player.staffTime-input.started >= staffHoldTime);
+  }
+}
+function advanceStaffInput() {
+  const input = player.staffInput;
+  if (!input) return;
+  const elapsed = player.staffTime-input.started;
+  if ((input.inputs.size > 1 || input.origin === "l") && elapsed >= staffChordWindow) finishStaffInput();
+  else if (elapsed >= staffHoldTime) finishStaffInput({charged:true});
+}
+function startStaffSwipe(key,source,x,y) {
+  if (!["j","i","l"].includes(key)) {
+    attack(key);
+    return;
+  }
+  if (player.staffSwipe || (!canStartStaffMove() && !(key==="l" && canContinueStaffCombo()))) return;
+  player.staffSwipe = {origin:key,source,x,y,started:player.staffTime,target:null,moved:false,committed:false};
+}
+function trackStaffSwipe(source,x,y) {
+  const swipe = player.staffSwipe;
+  if (swipe?.source !== source || swipe.committed || !Number.isFinite(x) || !Number.isFinite(y)) return;
+  if (Math.hypot(x-swipe.x,y-swipe.y)<12) {
+    swipe.target = null;
+    return;
+  }
+  swipe.moved = true;
+  const slot = document.elementFromPoint?.(x,y)?.closest(".skill-wheel button");
+  const key = secondWheel[slot?.dataset.key];
+  swipe.target = key !== swipe.origin && ["j","i","l"].includes(key) ? key : null;
+}
+function endStaffSwipe(source,x,y,cancelled=false) {
+  const swipe = player.staffSwipe;
+  if (swipe?.source !== source) return;
+  trackStaffSwipe(source,x,y);
+  player.staffSwipe = null;
+  heldBasics.delete(source);
+  if (cancelled || swipe.committed) return;
+  if (swipe.target) {
+    const pair = [swipe.origin,swipe.target].map(key=>secondKeybinds[key]).sort().join("");
+    const chord = currentDuelChords()[pair];
+    if (chord) startStaffMove(swipe.origin,chord);
+  } else if (!swipe.moved) {
+    if (swipe.origin === "l") {
+      holdBasic(source);
+      heldBasics.delete(source);
+    } else startStaffMove(swipe.origin,null,player.staffTime-swipe.started >= staffHoldTime);
+  }
+}
+function advanceStaffSwipe() {
+  const swipe = player.staffSwipe;
+  if (!swipe || swipe.committed || swipe.moved) return;
+  const basic = swipe.origin === "l";
+  if (player.staffTime-swipe.started < (basic ? .24 : staffHoldTime)) return;
+  swipe.committed = true;
+  if (basic) holdBasic(swipe.source);
+  else startStaffMove(swipe.origin,null,true);
 }
 function cowboyAttack(key, skill) {
   const {x,y,face} = player;
@@ -732,11 +1632,13 @@ function cowboyAttack(key, skill) {
       const distance = (foe.x-x)*face;
       return foe.hp > 0 && distance >= 0 && distance <= skill.range && Math.abs(foe.y-y) <= skill.width;
     }).sort((first,second) => (first.x-second.x)*face)[0];
-    effects.push({type:"rope",x,y,face,toX:target?.x ?? clamp(x+face*skill.range,0,960),
+    effects.push({type:"rope",x,y,face,toX:target?.x ?? clamp(x+face*skill.range,0,world.width),
       toY:target?.y ?? y,life:.29,max:.29,color:skill.color});
     if (target) {
-      target.x = clamp(target.x + face * Math.min(0,62-Math.abs(target.x-x)),20,940);
-      target.y += (y-target.y)*.75;
+      if (!target.dummy) {
+        target.x = clamp(target.x + face * Math.min(0,62-Math.abs(target.x-x)),20,world.enemyRight);
+        target.y += (y-target.y)*.75;
+      }
       hit(target,skill.damage,0,skill.color,4,true,key);
       target.stun = .48;
     }
@@ -768,7 +1670,7 @@ function themedAttack(key, skill) {
     return;
   }
   if (mobster && key === "l") {
-    allies = [-26,26].map((offset,i) => ({x:clamp(x-face*38,24,936),y:clamp(y+offset,16,218),
+    allies = [-26,26].map((offset,i) => ({x:clamp(x-face*38,24,world.playerRight),y:clamp(y+offset,world.back,world.front),
       face,left:6,strike:.22+i*.18,skill:{...skill},charged:false,swing:0,moving:false,ally:true}));
     return;
   }
@@ -778,7 +1680,7 @@ function themedAttack(key, skill) {
     return;
   }
   if (selectedCharacter === "pirate" && key === "k") {
-    barrels.push({x:clamp(x+face*110,24,936),y,left:.55,skill:{...skill}});
+    barrels.push({x:clamp(x+face*110,24,world.playerRight),y,left:.55,skill:{...skill}});
     return;
   }
   const projectile = (selectedCharacter === "pirate" && (key === "i" || key === "l")) ||
@@ -802,7 +1704,7 @@ function themedAttack(key, skill) {
     if (target) {
       const approach = Math.sign(target.x-x) || face;
       const exit = target.x+approach*31;
-      player.x = clamp(exit >= 24 && exit <= 936 ? exit : target.x-approach*31,24,936);
+      player.x = clamp(exit >= 24 && exit <= world.playerRight ? exit : target.x-approach*31,24,world.playerRight);
       player.y = target.y;
       player.face = Math.sign(target.x-player.x) || -approach;
       effects.push({type:"smoke",x,y,range:47,life:.28,max:.28,color:skill.color});
@@ -825,12 +1727,12 @@ function themedAttack(key, skill) {
     const knockback = smoke || mobster ? 0 : radial ? Math.sign(foe.x-x) : face;
     hit(foe,skill.damage,knockback,skill.color,4,key !== "j",key);
     if (radial) foe.stun = mobster ? .68 : .55;
-    if ((athenian || wuxia) && key === "k") foe.x = clamp(foe.x+face*(wuxia ? 46 : 30),20,940);
+    if (!foe.dummy && (athenian || wuxia) && key === "k") foe.x = clamp(foe.x+face*(wuxia ? 46 : 30),20,world.enemyRight);
   }
 }
 function useUltimate() {
-  if (player.ultimate < ultimateMax) return;
-  player.ultimate = 0;
+  if (!trainingUnlimited() && player.ultimate < ultimateMax) return;
+  if (!trainingUnlimited()) player.ultimate = 0;
   const skill = ultimateSkills[selectedCharacter];
   const radial = ["runner","athenian","wuxia","doctor"].includes(selectedCharacter);
   const {x,y,face} = player;
@@ -843,6 +1745,21 @@ function useUltimate() {
 function resolveUltimate({skill,radial,x,y,face}) {
   player.action = {key:"ultimate",left:.48,duration:.48};
   shakeOnImpact(11);
+  if (selectedCharacter === "staff") {
+    const strike = (power,motion,stagger) => ({move:{range:skill.range,radial:true,power,motion,stagger},
+      skill,key:"ultimate",charge:false});
+    player.staffMove = {left:0,body:"super",recovery:.16,impacts:[
+      strike(.30,"断潮·起",.16),strike(.30,"断潮·承",.16),strike(.40,"断潮·落",.28)
+    ]};
+    advanceStaffMove(0);
+    return;
+  }
+  const ultimateHit = (target,direction,strength) => {
+    if (secondCharacter()) {
+      staffHit(target,{detonate:selectedCharacter==="doctor",stagger:.24},skill,
+        {x,y,face,key:"ultimate",charge:false});
+    } else hit(target,skill.damage,direction,skill.color,strength,false,"ultimate");
+  };
   if (["cowboy","ninja","mobster"].includes(selectedCharacter)) {
     const distance = foe => Math.hypot(foe.x-x,(foe.y-y)*1.45);
     const targets = foes.filter(foe => foe.hp > 0 && distance(foe) <= skill.range)
@@ -850,7 +1767,7 @@ function resolveUltimate({skill,radial,x,y,face}) {
     for (const target of targets) {
       effects.push({type:selectedCharacter === "ninja" ? "shadow-cut" : "duel",x,y,
         toX:target.x,toY:target.y,life:.32,max:.32,color:skill.color});
-      hit(target,skill.damage,Math.sign(target.x-x),skill.color,9,false,"ultimate");
+      ultimateHit(target,Math.sign(target.x-x),9);
     }
     return;
   }
@@ -863,7 +1780,7 @@ function resolveUltimate({skill,radial,x,y,face}) {
     const inRange = radial ? Math.hypot(dx,dy*1.45) <= skill.range :
       dx*face >= -12 && dx*face <= skill.range && Math.abs(dy) <= 58;
     if (inRange) {
-      hit(foe,skill.damage,radial ? Math.sign(dx) : face,skill.color,10,false,"ultimate");
+      ultimateHit(foe,radial ? Math.sign(dx) : face,10);
       targetsHit++;
     }
   }
@@ -877,7 +1794,7 @@ function advanceUltimateScene(dt) {
   resolveUltimate(scene);
 }
 function beginDash(x, y, duration, target = null) {
-  player.dash = {x:clamp(x,24,936), y:clamp(y,16,218), left:duration, target, hitFoes:new Set()};
+  player.dash = {x:clamp(x,24,world.playerRight),y:clamp(y,world.back,world.front),left:duration,target,hitFoes:new Set()};
 }
 function advanceDash(dt) {
   const dash = player.dash;
@@ -888,7 +1805,7 @@ function advanceDash(dt) {
   if (dash.target) {
     const target = dash.target;
     player.face = Math.sign(target.x - player.x) || player.face;
-    dash.x = clamp(target.x - player.face * 12,24,936);
+    dash.x = clamp(target.x - player.face * 12,24,world.playerRight);
     dash.y = target.y;
   }
   player.x += (dash.x - player.x) * fraction;
@@ -900,7 +1817,7 @@ function advanceDash(dt) {
       if (foe.x < Math.min(oldX,player.x)-18 || foe.x > Math.max(oldX,player.x)+18) continue;
       dash.hitFoes.add(foe);
       hit(foe,skill.damage,player.face,skill.color,6,true,key);
-      if (selectedCharacter === "athenian") foe.x = clamp(foe.x+player.face*26,20,940);
+      if (!foe.dummy && selectedCharacter === "athenian") foe.x = clamp(foe.x+player.face*26,20,world.enemyRight);
     }
   }
   dash.left -= dt;
@@ -913,6 +1830,24 @@ function defendAgainst(foe) {
   if (player.dash?.target) return true;
   if (!player.stance) return false;
   if (player.stance.frontal && (foe.x-player.x)*player.face < 0) return false;
+  if (player.stance.duel) {
+    const stance = player.stance;
+    const {move,skill} = stance.duel;
+    if (stance.replied) return true;
+    stance.replied = true;
+    const perfect = stance.duration-stance.left <= perfectWindow+1e-9;
+    effects.push({type:perfect?"perfect-guard":"guard",x:player.x,y:player.y,
+      life:.58,max:.58,color:perfect?"#ffe190":skill.color});
+    player.face = Math.sign(foe.x-player.x) || player.face;
+    if (move.lunge) {
+      player.x = clamp(foe.x-player.face*25,24,world.playerRight);
+      player.y = foe.y;
+      player.stance = null;
+    }
+    player.action = {key:move.lunge?"counter":"guard-cut",left:.27,duration:.27};
+    staffHit(foe,move,skill,{x:player.x,y:player.y,face:player.face,key:"guard",charge:true,perfect});
+    return true;
+  }
   const {key} = player.stance;
   const skill = attacks[key];
   const counter = key === "k";
@@ -932,19 +1867,20 @@ function defendAgainst(foe) {
     player.action = {key:"guard-cut", left:.28, duration:.28};
     effects.push({type:"blade-cut",followUp:true,x:player.x,y:player.y,face:player.face,life:.24,max:.24,color:skill.color});
     hit(foe,skill.damage,player.face,skill.color,5,true,key,perfect);
-    if (player.stance.knockback) foe.x = clamp(foe.x+player.face*32,20,940);
+    if (player.stance.knockback) foe.x = clamp(foe.x+player.face*32,20,world.enemyRight);
   }
   return true;
 }
 function endCounterStance() {
   const stance = player.stance;
   if (!stance) return;
-  if (!stance.replied) {
+  if (!stance.replied && !trainingUnlimited()) {
     player.cooldown[stance.key] = (player.cooldown[stance.key] || 0) + missedCounterCooldown;
   }
   player.stance = null;
 }
-function hurtPlayer(attacker, damage) {
+function hurtPlayer(attacker, damage, reaction = null, power = "skill") {
+  if (player.hp <= 0) return;
   if (defendAgainst(attacker)) return;
   if (player.dodge > 0) {
     player.dodge = 0;
@@ -955,8 +1891,20 @@ function hurtPlayer(attacker, damage) {
   }
   if (player.flash) return;
   player.hp = Math.max(0,player.hp-damage);
+  if (player.hp === 0) player.deathCharge = player.ultimate;
   player.flash = .46;
   if (player.dash?.armored) return;
+  if (secondCharacter()) {
+    const body = player.staffMove?.body;
+    if (reaction !== "grab" && (player.utilityArmor > 0 || body === "super" || (body === "skill" && power === "normal"))) return;
+    player.staffMove = player.staffInput = null;
+    player.staffSwipe = null;
+    player.staffRecovery = 0;
+    player.staffCombo = 0;
+    player.staffConfirmedStage = 0;
+    player.staffManualUntil = 0;
+    staffReaction(player,reaction);
+  }
   player.stun = .26;
   player.action = null;
   player.dash = null;
@@ -966,11 +1914,36 @@ function hurtPlayer(attacker, damage) {
 }
 function resolveEnemyStrike(foe,telegraph) {
   const {shape,x,y,face,range,damage,width=25} = telegraph;
-  const inRange = shape === "lane"
-    ? (player.x-x)*face >= -14 && (player.x-x)*face <= range && Math.abs(player.y-y) <= width
-    : Math.hypot(player.x-x,(player.y-y)*1.45) <= range;
+  const forward = (player.x-x)*face;
+  const isDirectional = shape === "lane" || shape === "fan";
+  const halfWidth = shape === "fan" ? width*(.37+.63*clamp(forward/range,0,1)) : width;
+  const inRange = isDirectional ? forward >= -14 && forward <= range && Math.abs(player.y-y) <= halfWidth :
+    Math.hypot(player.x-x,(player.y-y)*1.45) <= range;
   effects.push({...telegraph,type:"boss-strike",life:.30,max:.30,color:"#ffc08c"});
-  if (inRange) hurtPlayer(foe,damage);
+  foe.swingShape = shape;
+  if (inRange) {
+    const cover = telegraph.ranged ? terrainAt(player.x,player.y)?.rangedDamage ?? 1 : 1;
+    hurtPlayer(foe,Math.round(damage*cover),telegraph.grab ? "grab" : null);
+  }
+}
+function updateTrainingPartner(foe,dt) {
+  const drill = foe.drill;
+  if (!drill) return;
+  if (foe.stun > 0) {
+    foe.stun = Math.max(0,foe.stun-dt);
+    return;
+  }
+  if (foe.windup) {
+    foe.windup.left -= dt;
+    if (foe.windup.left > 0) return;
+    const windup = foe.windup;
+    foe.windup = null;
+    foe.strike = 1.45;
+    foe.swing = .25;
+    resolveEnemyStrike(foe,windup);
+  } else if (foe.strike <= 0) {
+    foe.windup = {...drill,x:foe.x,y:foe.y,face:foe.face,left:drill.windup,damage:0};
+  }
 }
 function updateBoss(boss, dt) {
   const moveX = player.x-boss.x, moveY = player.y-boss.y;
@@ -994,36 +1967,51 @@ function updateBoss(boss, dt) {
     boss.pattern++;
   } else if (!closeEnough) {
     boss.moving = true;
-    const speed = boss.hp < boss.maxHp/2 ? 134 : 112;
-    boss.x += Math.sign(moveX)*Math.min(Math.abs(moveX),speed*dt);
-    boss.y += Math.sign(moveY)*Math.min(Math.abs(moveY),86*dt);
+    const terrain = terrainAt(boss.x,boss.y);
+    const speed = (boss.hp < boss.maxHp/2 ? 134 : 112)*(terrain?.foeSpeed ?? 1);
+    boss.x += Math.sign(moveX)*Math.min(Math.abs(moveX),speed*dt*(terrain?.foeX ?? 1));
+    boss.y += Math.sign(moveY)*Math.min(Math.abs(moveY),86*dt*(terrain?.foeSpeed ?? 1)*(terrain?.foeY ?? 1));
   }
 }
 function updateSoldier(foe,x,y,dt) {
-  const style = soldierStyles[foe.soldier];
+  const style = foe.soldierProfile || soldierStyles[foe.soldier];
   const reach = style?.reach ?? 39;
   const width = style?.width ?? 23;
+  const playerTerrain = terrainAt(player.x,player.y);
+  const alertReach = reach*(playerTerrain?.foeReach ?? 1);
+  const needsApproach = style?.shape === "target" ? Math.hypot(x,y*1.45) > alertReach :
+    Math.abs(x)>alertReach || Math.abs(y)>width || (style?.shape==="ring" && Math.hypot(x,y*1.45)>alertReach);
   if (foe.windup) {
     const telegraph = foe.windup;
     telegraph.left -= dt;
     if (telegraph.left > 0) return;
     foe.windup = null;
     foe.swing = .25;
-    foe.strike = style.recovery;
+    foe.strike = style.recovery*(playerTerrain?.foeRecovery ?? 1);
     resolveEnemyStrike(foe,telegraph);
-  } else if (Math.abs(x) > reach || Math.abs(y) > width ||
-    (style?.shape === "ring" && Math.hypot(x,y*1.45) > reach)) {
+  } else if (needsApproach) {
     foe.moving = true;
-    foe.x += Math.sign(x)*Math.min(Math.max(0,Math.abs(x)-Math.min(32,reach)),dt*(style?.speed ?? 82+wave*12));
-    foe.y += Math.sign(y)*Math.min(Math.abs(y),dt*72);
+    const terrain = terrainAt(foe.x,foe.y);
+    const speed = terrain?.foeSpeed ?? 1;
+    foe.x += Math.sign(x)*Math.min(Math.max(0,Math.abs(x)-Math.min(32,alertReach)),
+      dt*(style?.speed ?? 82+wave*12)*speed*(terrain?.foeX ?? 1));
+    foe.y += Math.sign(y)*Math.min(Math.abs(y),dt*72*speed*(terrain?.foeY ?? 1));
   } else if (foe.strike <= 0) {
     if (style?.windup) {
-      foe.windup = {name:style.name,shape:style.shape,range:reach,width,damage:style.damage,
-        face:foe.face,x:foe.x,y:foe.y,left:style.windup};
+      const aimed = style.shape === "target";
+      foe.windup = {name:style.name,shape:style.shape,range:style.blast || reach,width,damage:style.damage,
+        ranged:style.ranged,face:foe.face,x:aimed?player.x:foe.x,y:aimed?player.y:foe.y,
+        left:style.windup+(playerTerrain?.foeWindup || 0)};
+      if (secondCharacter() && foe.soldier === "heavy" && style.grabs !== false) {
+        foe.grabTurn = !foe.grabTurn;
+        if (foe.grabTurn && Math.hypot(x,y*1.45) <= 55) {
+          Object.assign(foe.windup,{name:"抓摔",range:55,grab:true});
+        }
+      }
     } else {
-      foe.strike = style?.recovery ?? .88;
+      foe.strike = (style?.recovery ?? .88)*(playerTerrain?.foeRecovery ?? 1);
       foe.swing = .25;
-      hurtPlayer(foe,style?.damage ?? 10);
+      hurtPlayer(foe,style?.damage ?? 10,null,"normal");
     }
   }
 }
@@ -1047,22 +2035,35 @@ function updateAllies(dt) {
     } else if (ally.strike <= 0) {
       ally.strike = .85;
       ally.swing = .25;
-      hit(target,ally.skill.damage,0,ally.skill.color,4,!ally.charged,"l");
+      if (secondCharacter()) staffHit(target,{},ally.skill,{x:ally.x,y:ally.y,face:ally.face,key:"ally",charge:!ally.charged});
+      else hit(target,ally.skill.damage,0,ally.skill.color,4,!ally.charged,"l");
       ally.charged = true;
     }
   }
   allies = allies.filter(ally => ally.left > 0);
 }
 function update(dt) {
+  const oldX = player.x, oldY = player.y;
+  if (secondCharacter()) {
+    player.staffTime += dt;
+    player.utilityArmor = Math.max(0,player.utilityArmor-dt);
+    player.staffRecovery = Math.max(0,(player.staffRecovery || 0)-dt);
+    advanceStaffReaction(player,dt);
+    advanceStaffMove(dt);
+    advanceStaffInput();
+    advanceStaffSwipe();
+  }
   player.dodge = Math.max(0,player.dodge-dt);
   player.freeDash = Math.max(0,player.freeDash-dt);
   player.comboWindow = Math.max(0,player.comboWindow-dt);
-  player.energy = Math.min(energyRules.max, player.energy + energyRules.regen * dt);
+  if (!secondCharacter()) player.energy = Math.min(energyRules.max, player.energy + energyRules.regen * dt);
   player.energyWarning = Math.max(0, player.energyWarning - dt);
   if (player.action && (player.action.left -= dt) <= 0) player.action = null;
   impactShake.left = Math.max(0, impactShake.left - dt);
   player.stun = Math.max(0, player.stun - dt);
   for (const key of Object.keys(attacks)) player.cooldown[key] = Math.max(0,(player.cooldown[key] || 0)-dt);
+  if (secondCharacter()) advanceStaffManualInput();
+  repeatBasic(dt);
   if (player.stance && (player.stance.left -= dt) <= 0) endCounterStance();
   let dashTime = dt;
   if (player.thrustPrep && (player.thrustPrep.left -= dt) <= 0) {
@@ -1073,16 +2074,19 @@ function update(dt) {
     player.dash.armored = true;
     player.action = {key:"i",left:prep.duration,duration:prep.duration};
   }
-  const locked = player.stun > 0 || player.stance?.key === "k" || player.dash || player.thrustPrep;
+  const locked = player.stun > 0 || player.stance?.key === "k" || player.dash || player.thrustPrep ||
+    player.reaction || player.staffMove || player.staffRecovery > 0;
   const dx = locked ? 0 : clamp(Number(held.has("d")) - Number(held.has("a")) + stick.x,-1,1);
   const dy = locked ? 0 : clamp(Number(held.has("w")) - Number(held.has("s")) + stick.y,-1,1);
   player.moving = Boolean(dx || dy);
   const length = Math.max(1,Math.hypot(dx,dy));
-  const speedFactor = player.stance?.moveFactor ?? (player.stance?.frontal ? .45 : 1);
-  player.x = clamp(player.x + dx * dt * 250 * speedFactor / length, 24, 936);
-  player.y = clamp(player.y + dy * dt * 145 * speedFactor / length, 16, 218);
+  const terrain = terrainAt(player.x,player.y);
+  const speedFactor = (player.stance?.moveFactor ?? (player.stance?.frontal ? .45 : 1))*(terrain?.playerSpeed ?? 1);
+  player.x = clamp(player.x + dx*dt*250*speedFactor*(terrain?.playerX ?? 1)/length,24,world.playerRight);
+  player.y = clamp(player.y + dy*dt*145*speedFactor*(terrain?.playerY ?? 1)/length,world.back,world.front);
   if (dx && !player.stance?.frontal) player.face = Math.sign(dx);
   if (player.dash && dashTime > 0) advanceDash(dashTime);
+  if (secondCharacter()) updateStaffPickups(oldX,oldY);
   player.flash = Math.max(0, player.flash - dt);
   for (const shot of shots) {
     const oldX = shot.x;
@@ -1097,9 +2101,13 @@ function update(dt) {
       return Math.abs(foe.y-(oldY+(shot.y-oldY)*along)) < shot.width;
     }).sort((first,second) => (first.x-second.x)*shot.face);
     for (const target of targets) {
+      if (shot.staff) {
+        if (!staffHit(target,shot.staff.move,shot.skill,shot.staff.options)) continue;
+      } else {
+        hit(target,shot.skill.damage,shot.face,shot.skill.color,3,shot.charge,shot.key);
+      }
       shot.hitFoes.add(target);
-      hit(target,shot.skill.damage,shot.face,shot.skill.color,3,shot.charge,shot.key);
-      if (shot.healing) player.hp = Math.min(100,player.hp+shot.healing);
+      if (shot.healing && player.hp > 0) player.hp = Math.min(100,player.hp+shot.healing);
       if (shot.stun) target.stun = Math.max(target.stun,shot.stun);
       if (!shot.piercing) {
         shot.life = 0;
@@ -1107,7 +2115,7 @@ function update(dt) {
       }
     }
   }
-  shots = shots.filter(s => s.life > 0 && s.x > 0 && s.x < 960);
+  shots = shots.filter(s => s.life > 0 && s.x > 0 && s.x < world.width);
   for (const barrel of barrels) {
     barrel.left -= dt;
     if (barrel.left > 0) continue;
@@ -1115,7 +2123,8 @@ function update(dt) {
     effects.push({type:"blast",x,y,range:skill.range,life:.38,max:.38,color:skill.color});
     for (const foe of foes) {
       if (foe.hp > 0 && Math.hypot(foe.x-x,(foe.y-y)*1.45) <= skill.range) {
-        hit(foe,skill.damage,Math.sign(foe.x-x),skill.color,7,true,"k");
+        if (barrel.duel) staffHit(foe,barrel.duel.move,skill,{...barrel.duel.options,x,y});
+        else hit(foe,skill.damage,Math.sign(foe.x-x),skill.color,7,true,"k");
       }
     }
   }
@@ -1132,6 +2141,14 @@ function update(dt) {
     if (foe.sigil && (foe.sigil.left -= dt) <= 0) foe.sigil = null;
     foe.swing = Math.max(0, (foe.swing || 0) - dt);
     foe.moving = false;
+    if (secondCharacter()) {
+      advanceStaffReaction(foe,dt);
+      if (foe.reaction) continue;
+    }
+    if (foe.dummy) {
+      updateTrainingPartner(foe,dt);
+      continue;
+    }
     if (foe.stun > 0) {
       foe.stun = Math.max(0, foe.stun - dt);
       if (!foe.boss) continue;
@@ -1144,9 +2161,9 @@ function update(dt) {
   }
   for (const effect of effects) effect.life -= dt;
   effects = effects.filter(e => e.life > 0);
-  foes = foes.filter(f => f.hp > 0);
-  if (!player.hp) screen("lost");
-  else if (!foes.length && wave === 4) screen("won");
+  settleDefeatedFoes();
+  if (!player.hp) enterPlayerDefeat();
+  else if (!foes.length && wave === 4) completeChallenge();
   else if (!foes.length && (nextWave -= dt) <= 0) {
     wave += 1;
     player.hp = Math.min(100, player.hp + 20);
@@ -1391,7 +2408,62 @@ function plagueBackdrop() {
     rect(x-5,196,11,15,"#e5b36c");
   }
 }
+function shaolinBackdrop() {
+  const sky = ctx.createLinearGradient(0,0,0,260);
+  sky.addColorStop(0,"#638b8c");
+  sky.addColorStop(1,"#e7d1a3");
+  rect(0,0,960,460,sky);
+  ellipse(730,64,39,39,"#fff2c5");
+  for (const [start,peak,end,shade] of [[-75,122,322,"#819087"],[143,343,563,"#909e8c"],[521,720,959,"#798d82"],[755,914,1063,"#718678"]]) {
+    ctx.beginPath();
+    ctx.moveTo(start,217);ctx.quadraticCurveTo(peak-38,74,peak,61+(peak%29));
+    ctx.quadraticCurveTo(peak+53,122,end,217);ctx.closePath();
+    ctx.fillStyle=shade;ctx.fill();
+  }
+  rect(0,202,960,46,"#6c7161");
+  for (let x=30;x<960;x+=139) {
+    line(x,223,x+10,149,"#494b37",5);
+    ellipse(x+8,157,31,22,"#415b47");
+    ellipse(x-12,178,31,16,"#4a6450");
+  }
+  rect(334,130,292,99,"#8d5340");
+  rect(350,144,260,79,"#c08a5d");
+  for (const x of [350,408,480,552,610]) rect(x-5,145,10,82,"#714033");
+  rect(457,172,46,57,"#49362c");
+  const roof = (x,y,w) => {
+    ctx.beginPath();
+    ctx.moveTo(x,y+19);ctx.quadraticCurveTo(x+w*.18,y+17,x+w*.50,y-29);
+    ctx.quadraticCurveTo(x+w*.82,y+17,x+w,y+19);
+    ctx.quadraticCurveTo(x+w*.54,y+37,x,y+19);
+    ctx.closePath();ctx.fillStyle="#46555a";ctx.fill();
+    ctx.beginPath();ctx.moveTo(x,y+19);ctx.quadraticCurveTo(x+w*.5,y+37,x+w,y+19);
+    ctx.strokeStyle="#b68b58";ctx.lineWidth=3;ctx.stroke();
+  };
+  roof(297,116,366);
+  rect(427,91,106,17,"#8d5440");
+  roof(393,75,174);
+  rect(441,148,78,17,"#41332e");
+  ctx.fillStyle="#f7d28c";ctx.textAlign="center";ctx.font="bold 12px system-ui";
+  ctx.fillText("少林演武",480,161);ctx.textAlign="start";
+  for (const x of [376,584]) {
+    line(x,147,x,163,"#47302d",2);
+    ellipse(x,173,10,12,"#bb593e");
+    line(x-7,176,x+7,176,"#edaa63",1.5);
+  }
+  for (let i=0;i<3;i++) rect(415-i*11,226+i*6,130+i*22,6,i%2?"#9f9280":"#c1aa89");
+  const paving = ctx.createLinearGradient(0,244,0,460);
+  paving.addColorStop(0,"#afaa93");paving.addColorStop(1,"#615e54");
+  rect(0,244,960,216,paving);
+  for (const y of [252,278,309,352,402,452]) line(0,y,960,y,"#ded2b55c",2);
+  for (let x=-220;x<1260;x+=100) line(480+(x-480)*.67,244,x,460,"#4e50484d",2);
+  ctx.beginPath();ctx.ellipse(480,331,109,42,0,0,Math.PI*2);
+  ctx.strokeStyle="#ece1b466";ctx.lineWidth=2;ctx.stroke();
+}
 function backdrop(map = selectedMap) {
+  if (map === "shaolin") {
+    shaolinBackdrop();
+    return;
+  }
   if (["voyage","secret","tavern","alley","plague"].includes(map)) {
     if (map === "voyage") voyageBackdrop();
     else if (map === "secret") secretBackdrop();
@@ -1474,11 +2546,112 @@ function backdrop(map = selectedMap) {
   ctx.font="bold 12px monospace";ctx.fillStyle="#fff0cf";
   ctx.fillText("X",x+70,y+4);ctx.fillText("Y",x-4,y-62);
 }
+// Each pose specifies hand X/Y, weapon angle, torso lean, and the lead-foot step.
+const characterMotions = {
+  runner:{
+    j:[[9,-58,-1.7,-.12,-3],[34,-46,.32,.19,7],[.20,.47]],
+    i:[[4,-79,-2.65,-.22,-4],[34,-37,.85,.30,11],[.42,.65]],
+    k:[[1,-52,-2.3,-.18,-5],[29,-53,3.15,.21,9],[.28,.75]],
+    l:[[8,-43,-.8,-.12,-2],[39,-54,-.10,.15,5],[.26,.51]],
+    ultimate:[[3,-75,-2.7,-.27,-5],[42,-52,2.8,.22,13],[.23,.67]]
+  },
+  samurai:{
+    "diagonal-cut":[[2,-77,-2.25,-.19,-3],[32,-39,.82,.24,8],[.26,.54]],
+    "return-cut":[[16,-43,.80,.13,-1],[34,-55,-1.45,.14,8],[.14,.43]],
+    i:[[13,-46,-.25,-.10,-3],[43,-50,-.04,.32,13],[.12,.52]],
+    counter:[[3,-41,2.65,-.12,-2],[42,-56,-.20,.31,11],[.17,.46]],
+    "guard-cut":[[11,-65,-1.34,-.20,-2],[33,-52,.15,.20,5],[.18,.48]],
+    ultimate:[[2,-45,2.95,-.18,-6],[44,-55,-.45,.30,15],[.21,.48]]
+  },
+  cowboy:{
+    j:[[12,-42,1.15,-.06,-2],[34,-57,-.14,-.08,1],[.21,.44]],
+    i:[[16,-52,.15,.13,-3],[36,-59,-.22,-.11,4],[.31,.62]],
+    k:[[6,-80,-2.2,-.14,-2],[37,-65,.08,.24,7],[.33,.58]],
+    l:[[10,-53,-.30,-.24,-9],[32,-56,-.02,-.28,-11],[.16,.39]],
+    ultimate:[[6,-47,.72,-.29,-4],[40,-60,-.16,-.04,11],[.22,.70]]
+  },
+  athenian:{
+    j:[[6,-53,-.05,-.15,-4],[36,-54,-.06,.23,8],[.27,.52]],
+    i:[[8,-61,.55,.09,-1],[21,-54,-.65,.35,13],[.16,.50]],
+    k:[[1,-66,-2.15,-.19,-5],[35,-45,.85,.24,11],[.33,.65]],
+    "guard-cut":[[12,-55,-.62,-.06,-4],[23,-56,-.90,.29,7],[.14,.42]],
+    ultimate:[[4,-60,-1.7,-.25,-5],[31,-59,.5,.09,12],[.35,.68]]
+  },
+  pirate:{
+    j:[[6,-74,-2.08,-.15,-3],[37,-42,.65,.24,8],[.26,.58]],
+    i:[[13,-56,.15,.16,-4],[27,-55,-.16,-.29,-8],[.36,.46]],
+    k:[[9,-38,.60,-.15,-2],[35,-32,.19,.31,8],[.21,.57]],
+    l:[[9,-52,.28,.07,-3],[29,-59,-.11,-.23,2],[.18,.37]],
+    ultimate:[[5,-65,-1.75,-.22,-6],[42,-56,-.17,-.27,12],[.31,.58]]
+  },
+  ninja:{
+    j:[[11,-47,.56,-.17,-3],[32,-49,-.30,.30,6],[.17,.41]],
+    i:[[3,-68,-1.72,-.15,-5],[35,-62,-.22,.27,7],[.34,.51]],
+    k:[[3,-40,.72,-.25,-2],[38,-45,-.38,.37,11],[.12,.37]],
+    l:[[12,-55,-1.30,.02,-1],[22,-27,.8,.34,7],[.23,.47]],
+    ultimate:[[2,-46,.62,-.26,-5],[39,-64,-2.35,.29,12],[.15,.71]]
+  },
+  wuxia:{
+    j:[[7,-47,.10,-.16,-5],[33,-52,-.15,.28,7],[.20,.43]],
+    i:[[7,-41,.62,.22,-4],[39,-48,-.08,.38,13],[.15,.49]],
+    k:[[4,-55,-.82,-.23,-6],[40,-58,-1.42,.16,12],[.34,.62]],
+    l:[[2,-47,2.68,-.21,-4],[33,-40,.65,.30,10],[.32,.72]],
+    ultimate:[[4,-73,-2.68,-.26,-5],[43,-49,2.45,.25,13],[.29,.78]]
+  },
+  mobster:{
+    j:[[11,-65,-1.94,-.12,-3],[36,-45,.75,.22,5],[.28,.54]],
+    i:[[7,-48,.78,-.03,-4],[33,-62,-.06,-.19,1],[.23,.36]],
+    k:[[11,-58,-.51,-.18,-2],[23,-50,1.13,.16,6],[.33,.58]],
+    l:[[10,-61,.25,-.07,-2],[25,-79,-1.76,-.13,4],[.24,.58]],
+    ultimate:[[11,-48,-.23,-.15,-4],[39,-62,-.10,-.24,7],[.19,.64]]
+  },
+  doctor:{
+    j:[[8,-54,.04,-.14,-3],[34,-56,-.1,.19,7],[.24,.49]],
+    i:[[8,-46,.47,-.08,-3],[36,-64,-.72,.16,5],[.31,.59]],
+    k:[[7,-62,-.9,-.21,-4],[30,-35,.74,.24,8],[.35,.67]],
+    "guard-cut":[[6,-66,-1.22,-.16,-3],[26,-57,-.64,.12,6],[.20,.49]],
+    ultimate:[[3,-53,.33,-.32,-5],[29,-83,-1.52,.09,8],[.26,.71]]
+  }
+};
+const staffPoses = {
+  "横打":[[5,-54,-1.7,-.19,-3],[32,-51,.38,.18,7]],
+  "进步推棍":[[6,-44,.11,-.17,-3],[38,-50,-.07,.25,10]],
+  "挑棍":[[9,-29,.9,.25,-3],[27,-70,-1.60,-.10,8]],
+  "贴地回扫":[[5,-40,-2.5,.27,-5],[33,-23,.19,.38,10]],
+  "锁肩摔":[[7,-62,-1.2,-.24,-4],[19,-40,2.64,.40,9]],
+  "踏潮棍":[[6,-42,.5,.14,-4],[37,-50,-.16,.32,13]],
+  "踏潮·蓄势":[[4,-34,1.2,-.31,-10],[40,-60,-.55,.34,17]],
+  "回流棍风":[[3,-56,-2.25,-.19,-4],[36,-56,-.3,.20,6]],
+  "贴地棍风":[[6,-46,-2.65,.09,-6],[32,-27,.15,.34,8]],
+  "截浪挑棍":[[11,-37,1.16,.31,-3],[34,-68,-1.45,.16,13]],
+  "伏潮横扫":[[3,-31,2.17,.39,-3],[36,-34,-.64,.33,13]],
+  "双潮棍风":[[3,-77,-2.3,-.18,-6],[40,-51,-.15,.26,10]],
+  "断潮·起":[[4,-34,1.46,.30,-6],[32,-70,-1.64,.17,13]],
+  "断潮·承":[[6,-77,-2.61,-.26,-4],[41,-66,-.05,.30,15]],
+  "断潮·落":[[2,-84,-2.38,-.28,-5],[35,-22,1.21,.42,15]]
+};
 function actor(a, hero, time) {
+  if (a.dummy) {
+    const x = a.x, y = floor(a.y);
+    ellipse(x,y,26,7,"#06120ebb");
+    rect(x-17,y-5,34,5,"#52362b");
+    rect(x-4,y-68,8,66,"#60432f");
+    rect(x-19,y-63,38,12,"#835d40");
+    ellipse(x,y-58,19,25,a.flash ? "#fff0cc" : "#c3965c");
+    ellipse(x,y-58,13,18,"#8b5139");
+    ellipse(x,y-58,7,10,"#eab775");
+    const pose = a.reaction ? "抓取" : "";
+    ctx.font = "bold 13px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fff3c8";
+    ctx.fillText(a.windup?.name || (pose ? "训练木桩 · "+pose : "训练木桩 · ∞"),x,y-92);
+    ctx.textAlign = "start";
+    return;
+  }
   const x=a.x,y=floor(a.y);
   const stride = a.moving && !a.stun ? Math.sin(time * 13) : 0;
   const bob = a.moving ? -Math.abs(stride) * 2.5 : 0;
-  const action = hero ? a.action : null;
+  const action = hero ? a.action : a.swing > 0 ? {key:"enemy",left:a.swing,duration:.25} : null;
   const character = a.character ?? (hero ? selectedCharacter : undefined);
   const crowd = !hero && !a.boss && !a.ally;
   const cowboy = character === "cowboy";
@@ -1491,6 +2664,9 @@ function actor(a, hero, time) {
   const wuxia = character === "wuxia";
   const mobster = character === "mobster" || a.ally;
   const doctor = character === "doctor";
+  const staff = character === "staff";
+  const novice = crowd && selectedMap === "shaolin";
+  const monk = staff || novice;
   const brawler = crowd && selectedMap === "tavern";
   const rival = crowd && selectedMap === "alley";
   const phantom = crowd && selectedMap === "plague";
@@ -1513,22 +2689,36 @@ function actor(a, hero, time) {
     const eased = stage === 1 ? 1-(1-t)**3 : t*t*(3-2*t);
     [handX,handY,bladeAngle,lean,step] = poses[stage].map((value,i) => value + (poses[stage+1][i]-value)*eased);
   };
-  if (a.windup) {
-    handX = 8;
-    handY = -69;
-    bladeAngle = -1.2;
-    lean = -.16;
-  } else if (a.stun > 0 && !a.boss) {
+  const motion = characterMotions[character]?.[action?.key];
+  if (a.stun > 0 && !a.boss) {
     lean = -.21;
     handX = 11;
     handY = -58;
     bladeAngle = -.9;
+  } else if (action?.key === "staff-strike" && staffPoses[action.motion]) {
+    const [prepare,contact] = staffPoses[action.motion];
+    attackPose(prepare,contact,[action.contact*.52,action.contact]);
+  } else if (hero && secondCharacter() && (a.staffInput || (a.staffSwipe && !a.staffSwipe.committed))) {
+    const input = a.staffInput || a.staffSwipe;
+    const amount = clamp((a.staffTime-input.started)/.095,0,1);
+    handX += (input.origin === "j" ? -11 : -15)*amount;
+    handY -= (input.origin === "j" ? 4 : 17)*amount;
+    bladeAngle -= (input.origin === "j" ? .17 : 1.2)*amount;
+    lean -= .12*amount;
+    step = -4*amount;
+  } else if (a.windup) {
+    const launch = a.windup.shape === "lane";
+    handX = launch ? 13 : 5;
+    handY = launch ? -56 : -76;
+    bladeAngle = launch ? -.23 : -2.05;
+    lean = launch ? -.09 : -.25;
+  } else if (action?.key === "guard-cut" && motion) {
+    attackPose(...motion);
   } else if ((athenian || doctor) && a.stance) {
-    handX = 21;
-    handY = -55;
-    lean = .10;
-  } else if (action?.key === "guard-cut") {
-    attackPose([10,-61,-1.2,-.15,-2],[31,-52,.24,.20,5],[.18,.50]);
+    handX = athenian ? 19 : 26;
+    handY = athenian ? -52 : -63;
+    bladeAngle = athenian ? -.75 : -.4;
+    lean = athenian ? .15 : -.12;
   } else if (hero && selectedCharacter === "samurai" && a.stance) {
     const sheathed = a.stance.key === "k";
     handX = sheathed ? -4 : 14;
@@ -1540,41 +2730,20 @@ function actor(a, hero, time) {
     handY = -61;
     bladeAngle = -.95;
     lean = -.19;
-  } else if (hero && selectedCharacter === "samurai" && (action?.key === "i" || action?.key === "counter")) {
-    attackPose([11,-45,-.25,-.14,-2],[40,-52,-.04,.29,11],[.14,.48]);
   } else if (hero && ultimateScene) {
     handX = 7;
     handY = -57;
     bladeAngle = selectedCharacter === "samurai" ? Math.PI : -1.85;
     lean = -.13;
-  } else if (action?.key === "ultimate") {
-    attackPose([8,-70,-2.3,-.2,-3],[37,-46,.42,.27,12],[.18,.47]);
-  } else if ((athenian || wuxia) && (action?.key === "j" || action?.key === "i")) {
-    attackPose([9,-52,-.15,-.14,-3],[33,-52,-.02,.24,9],[.25,.52]);
-  } else if ((ninja || pirate) && action?.key === "i") {
-    attackPose([7,-69,-1.4,-.16,-2],[32,-56,-.08,.20,7],[.20,.45]);
-  } else if ((cowboy || mobster || doctor) && action && action.key !== "j") {
-    if (action.key === "k") {
-      attackPose([6,-78,-2.2,-.14,-2],[34,-63,.08,.16,4],[.24,.55]);
+  } else if (motion) {
+    if (action.contact) attackPose(motion[0],motion[1],[action.contact*.52,action.contact]);
+    else attackPose(...motion);
+  } else if (!hero && action?.key === "enemy" && (a.swingShape || a.soldier === "heavy" || a.soldier === "ranged")) {
+    if (a.swingShape === "lane" || a.soldier === "ranged") {
+      attackPose([9,-56,-.06,.02,-3],[35,-54,-.12,-.17,2],[.10,.35]);
     } else {
-      attackPose([10,-44,-.7,-.12,-2],[35,-58,-.12,action.key==="l" ? -.23 : .12,6],[.17,.38]);
+      attackPose([5,-78,-2.24,-.2,-3],[30,-27,.92,.43,11],[.16,.46]);
     }
-  } else if (action?.key === "diagonal-cut") {
-    attackPose([2,-77,-2.25,-.19,-3],[32,-39,.82,.24,8],[.26,.54]);
-  } else if (action?.key === "return-cut") {
-    attackPose([20,-43,.55,.13,-1],[34,-55,-1.35,.14,8],[.14,.43]);
-  } else if (action?.key === "j") {
-    attackPose([8,-57,-1.78,-.13,-3],[35,-47,.32,.20,8],[.24,.55]);
-  } else if (action?.key === "i") {
-    attackPose([3,-79,-2.65,-.23,-4],[33,-38,.82,.30,11],[.36,.63]);
-  } else if (action?.key === "k") {
-    handX = 17 + 17 * Math.cos(progress * Math.PI * 2);
-    handY = -55 - 7 * Math.sin(progress * Math.PI * 2);
-    bladeAngle = progress * Math.PI * 2 - .8;
-    lean = Math.sin(progress * Math.PI * 2) * .15;
-    step = 5 * swing;
-  } else if (action?.key === "l") {
-    attackPose([6,-48,-.75,-.14,-2],[34,-55,.03,.17,5],[.20,.43]);
   } else if (punch) {
     handX += 15 * punch;
     handY -= 10 * punch;
@@ -1586,6 +2755,10 @@ function actor(a, hero, time) {
   }
   ellipse(x,y,23,7,"#06120ebb");
   ctx.save();ctx.translate(x,y);ctx.scale(a.face,1);
+  if (a.fallen) {
+    ctx.translate(-12,-13);
+    ctx.rotate(-Math.PI/2);
+  } else if (a.reaction?.type === "grab") ctx.rotate(.22);
   if (hero && !a.character && portrait?.complete && portrait.naturalWidth) {
     const scale = Math.min(94 / portrait.naturalWidth, 90 / portrait.naturalHeight);
     const w = portrait.naturalWidth * scale, h = portrait.naturalHeight * scale;
@@ -1598,14 +2771,14 @@ function actor(a, hero, time) {
   }
   const samurai = character === "samurai";
   const ronin = crowd && selectedMap === "bamboo";
-  const armor = a.flash ? "#fff3d6" : wuxia ? "#557f75" : mobster ? "#454956" : doctor ? "#4f685f" :
+  const armor = a.flash ? "#fff3d6" : staff ? "#d09248" : novice ? "#a58d73" : wuxia ? "#557f75" : mobster ? "#454956" : doctor ? "#4f685f" :
     brawler ? "#b17f61" : rival ? "#6f536a" : phantom ? "#6d816b" : athenian ? "#c39861" : pirate ? "#a95148" : ninja ? "#515577" :
     sailor ? "#627a86" : sentry ? "#7a597d" : cowboy ? "#aa7348" : bandit ? "#655c59" : samurai ? "#963b37" : hero ? "#a4b4a6" : ronin ? "#687c65" : "#be925a";
-  const edge = mobster || rival ? "#222833" : doctor || phantom ? "#303d3a" : wuxia || brawler ? "#354b45" :
+  const edge = monk ? "#674637" : mobster || rival ? "#222833" : doctor || phantom ? "#303d3a" : wuxia || brawler ? "#354b45" :
     athenian ? "#715333" : pirate || sailor ? "#4a353a" : ninja || sentry ? "#272839" :
     cowboy ? "#563b2c" : bandit ? "#383438" : samurai ? "#352630" : hero ? "#315c56" : ronin ? "#344638" : "#725032";
-  const cloth = samurai ? "#302a37" : hero ? "#283d38" : "#43332e";
-  const skin = hero || ronin ? "#c79272" : "#a98a70";
+  const cloth = monk ? "#554b43" : samurai ? "#302a37" : hero ? "#283d38" : "#43332e";
+  const skin = monk ? "#cfa27e" : hero || ronin ? "#c79272" : "#a98a70";
   const drawLeg = (hip, foot, lift, color) => {
     const knee = (hip + foot) / 2 + 2 + lift * .35;
     line(hip,-42+bob,knee,-22-lift*.4,samurai ? cloth : color,samurai ? 12 : 8);
@@ -1618,7 +2791,7 @@ function actor(a, hero, time) {
   ctx.translate(step*.3,-43+bob);
   ctx.rotate(lean);
   ctx.translate(0,43);
-  if (hero && !samurai && !cowboy && !pirate && !ninja && !mobster) {
+  if (hero && !monk && !samurai && !cowboy && !pirate && !ninja && !mobster) {
     const hem = -17-stride*8-step*.6;
     ctx.beginPath();
     ctx.moveTo(-10,-69);
@@ -1636,6 +2809,15 @@ function actor(a, hero, time) {
   ctx.lineTo(8,-57); ctx.lineTo(7,-43); ctx.lineTo(-8,-43);
   ctx.lineTo(-7,-55); ctx.closePath();
   ctx.fillStyle=armor; ctx.fill();
+  if (monk) {
+    ctx.beginPath();ctx.moveTo(-9,-70);ctx.lineTo(8,-48);ctx.lineTo(10,-38);
+    ctx.quadraticCurveTo(0,-31,-13-stride*3,-40);ctx.lineTo(-7,-57);ctx.closePath();
+    ctx.fillStyle = staff ? "#ad5d3e" : "#796a55";ctx.fill();
+    line(-7,-69,8,-49,"#e3ad62",2);
+    if (staff) {
+      for (const [bx,by] of [[-5,-69],[-2,-66],[1,-64],[4,-65],[6,-68]]) ellipse(bx,by,1.5,1.5,"#613e2f");
+    }
+  }
   line(-8,-48,7,-48,cloth,4);
   line(-6,-66,5,-54,edge,2);
   if (mobster || rival) {
@@ -1644,7 +2826,7 @@ function actor(a, hero, time) {
     line(0,-63,0,-55,"#a95559",2);
   } else if (wuxia || brawler) {
     line(-8,-67,7,-54,"#d3c9a9",2);
-    line(-9,-47,9,-47,wuxia?"#d4a064":"#773f39",3);
+    line(-9,-47,9,-47,wuxia ? "#d4a064" : "#773f39",3);
   } else if (cowboy || bandit) {
     line(-7,-67,3,-61,cowboy?"#bc4841":"#835060",3);
     line(4,-67,-2,-60,edge,2);
@@ -1670,7 +2852,7 @@ function actor(a, hero, time) {
   line(elbowX,elbowY,handX,handY,skin,5);
   ellipse(handX,handY,3,3,skin);
   if (athenian) {
-    const shieldX = a.stance ? 18 : -12;
+    const shieldX = a.stance || action?.key === "i" || action?.key === "guard-cut" ? 18 : -12;
     ellipse(shieldX,-49,13,17,"#684b34");
     ellipse(shieldX,-49,11,15,"#cca369");
     ellipse(shieldX,-49,4,5,"#f3d99b");
@@ -1679,16 +2861,22 @@ function actor(a, hero, time) {
   } else if (ronin) {
     line(handX,handY,handX+20,handY-8,"#d9dacc",2);
     line(handX,handY-3,handX+3,handY+3,"#7e644d",2);
-  } else if (!hero) {
+  } else if (!hero && !monk) {
     ellipse(-14,-49,8,12,"#765736");
     ellipse(-14,-49,6,10,"#c69c60");
     ellipse(-14,-49,2,3,"#e9ce93");
   }
   line(0,-78,0,-71,skin,5);
   ellipse(1,-83,4.6,6,skin);
-  ctx.beginPath(); ctx.arc(0,-84,5.4,Math.PI*.88,Math.PI*2);
-  ctx.fillStyle=edge; ctx.fill();
-  if (doctor || phantom) {
+  if (!monk) {
+    ctx.beginPath();ctx.arc(0,-84,5.4,Math.PI*.88,Math.PI*2);
+    ctx.fillStyle=edge;ctx.fill();
+  }
+  if (monk) {
+    ellipse(1,-84,5.6,6.6,skin);
+    line(-2,-87,1,-88,"#e7bb95",1.6);
+    if (staff) ellipse(2,-86.5,.65,.65,"#a16a57");
+  } else if (doctor || phantom) {
     rect(-7,-92,13,6,edge);
     line(-11,-86,9,-86,edge,3);
     ctx.beginPath();ctx.moveTo(1,-85);ctx.lineTo(12,-79);ctx.lineTo(1,-78);ctx.closePath();
@@ -1699,7 +2887,7 @@ function actor(a, hero, time) {
     line(-11,-85,11,-85,edge,3);
     line(-5,-87,6,-87,"#8d6974",1);
   } else if (wuxia || brawler) {
-    line(-6,-85,6,-85,wuxia?"#d8b479":"#8b493d",2);
+    line(-6,-85,6,-85,wuxia ? "#d8b479" : "#8b493d",2);
     line(-5,-85,-13,-78,edge,2);
   } else if (pirate || sailor) {
     line(-8,-85,8,-86,edge,3);
@@ -1734,18 +2922,27 @@ function actor(a, hero, time) {
     line(-4,-86,-5,-80,edge,2);
   }
   line(2,-84,6,-84,hero?"#e4e1c4":"#ffd39d",1.4);
-  if(hero || a.boss || a.ally){
+  if(hero || a.boss || a.ally || monk){
     ctx.translate(handX,handY);
     ctx.rotate(bladeAngle);
-    if (doctor) {
-      if (action?.key === "i" || a.stance) {
+    if (monk) {
+      const back = staff ? -30 : -24, tip = staff ? 49 : 38;
+      line(back,0,tip,0,"#694b35",5);
+      line(back+1,-1,tip-1,-1,"#d3ad72",2.5);
+      line(back+2,0,back+8,0,"#eae2b6",3.5);
+      line(tip-8,0,tip-2,0,"#eae2b6",3.5);
+    } else if (doctor) {
+      if (["i","k","guard-cut","ultimate"].includes(action?.key) || a.stance) {
         line(0,0,10,6,"#443c31",2);
         rect(6,6,9,10,"#ebc383");
         ellipse(10,11,11,10,"#ebc38350");
       } else line(-8,0,27,0,"#af9264",3);
     } else if (mobster) {
-      if (action?.key === "i" || action?.key === "l" || action?.key === "ultimate") {
+      if (action?.key === "i" || action?.key === "ultimate") {
         line(-3,4,1,0,"#62534e",3);line(0,0,12,0,"#cad1d1",3);
+      } else if (action?.key === "l") {
+        line(1,6,1,-4,"#d8bb87",2);
+        line(1,-4,11,-1,"#b85c60",3);
       } else line(-8,0,23,0,"#ac886c",3);
     } else if (wuxia) {
       if (action?.key === "l" || action?.key === "ultimate" || a.boss) {
@@ -1758,10 +2955,27 @@ function actor(a, hero, time) {
       line(-19,0,27,0,"#a36a46",2.7);
       line(26,0,36,0,"#e8d4aa",3.2);
     } else if (ninja) {
-      line(-4,0,13,0,"#d8e2e9",2.5);
+      if (action?.key === "i") {
+        for (const angle of [0,Math.PI/4,Math.PI/2,3*Math.PI/4]) {
+          const dx = Math.cos(angle)*6, dy = Math.sin(angle)*6;
+          line(7-dx,-dy,7+dx,dy,"#d8e2e9",2);
+        }
+      } else if (action?.key === "l") {
+        ellipse(4,0,5,5,"#7b9ba8");
+      } else line(-4,0,13,0,"#d8e2e9",2.5);
     } else if (pirate) {
-      ctx.beginPath();ctx.moveTo(-3,0);ctx.quadraticCurveTo(15,4,26,-5);
-      ctx.strokeStyle="#e0d7bc";ctx.lineWidth=3;ctx.stroke();
+      if (action?.key === "k") {
+        rect(-2,-7,14,14,"#7e523e");
+        rect(-2,-5,14,2,"#d2a778");
+        rect(-2,3,14,2,"#d2a778");
+        ellipse(7,-9,2,2,"#ffad72");
+      } else if (["i","l","ultimate"].includes(action?.key)) {
+        line(-4,6,1,0,"#694a3e",4);
+        line(0,0,action.key === "l" ? 13 : 23,0,"#ddd1ae",action.key === "l" ? 3 : 6);
+      } else {
+        ctx.beginPath();ctx.moveTo(-3,0);ctx.quadraticCurveTo(15,4,26,-5);
+        ctx.strokeStyle="#e0d7bc";ctx.lineWidth=3;ctx.stroke();
+      }
     } else if (cowboy) {
       if (action?.key === "k") {
         ellipse(8,0,9,6,"#c49462");
@@ -1792,13 +3006,14 @@ function actor(a, hero, time) {
   } else if(!hero){
     rect(x-18,y-96,36,3,"#1d231f");
     rect(x-18,y-96,36*a.hp/(a.maxHp || 44+wave*4),3,"#ffa786");
-    if (a.windup || a.link || a.sigil || a.soldier || (!a.boss && a.stun > 0) || a.exposed > 0) {
+    if (a.windup || a.link || a.sigil || a.soldier || a.reaction || (!a.boss && a.stun > 0) || a.exposed > 0) {
       ctx.font = "bold 13px system-ui";
       ctx.fillStyle = "#fff0a0";
       const reaction = a.stun > .16 ? "打断" : "僵直";
-      const label = a.windup?.name || [a.link?.label,a.sigil && "疫痕 ×"+a.sigil.stacks,
+      const poseLabel = a.reaction ? "抓取" : "";
+      const label = a.windup?.name || [poseLabel,a.link?.label,a.sigil && "疫痕 ×"+a.sigil.stacks,
         !a.boss && a.stun > 0 && reaction,a.exposed > 0 && "破甲"].filter(Boolean).join(" · ");
-      const role = {quick:"轻兵",heavy:"重兵",ranged:"远程兵"}[a.soldier];
+      const role = a.soldierProfile?.role || {quick:"轻兵",heavy:"重兵",ranged:"远程兵"}[a.soldier];
       ctx.fillText(label || role,x-18,y-103);
     }
   }
@@ -1838,13 +3053,15 @@ function drawUltimateTitle(scene) {
 function drawBossArea({shape,x,y,face,range,width=25},active) {
   const border = active ? "#ffe6aa" : "#ffaf85";
   const fill = active ? "#ffbd5599" : "#f274554d";
-  if (shape === "lane") {
-    const end = clamp(x+face*range,0,960);
+  if (shape === "lane" || shape === "fan") {
+    const end = clamp(x+face*range,0,world.width);
     const center = floor(y);
     const halfHeight = width*.82;
-    rect(Math.min(x,end),center-halfHeight,Math.abs(end-x),2*halfHeight,fill);
-    line(x,center-halfHeight,end,center-halfHeight,border,2);
-    line(x,center+halfHeight,end,center+halfHeight,border,2);
+    const startHeight = halfHeight*(shape==="fan"?.37:1);
+    const endHeight = shape==="fan" ? halfHeight*(.37+.63*Math.abs(end-x)/range) : halfHeight;
+    ctx.beginPath();ctx.moveTo(x,center-startHeight);ctx.lineTo(end,center-endHeight);
+    ctx.lineTo(end,center+endHeight);ctx.lineTo(x,center+startHeight);ctx.closePath();
+    ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=border;ctx.lineWidth=2;ctx.stroke();
   } else {
     const verticalRadius = range*.82/1.45;
     ellipse(x,floor(y),range,verticalRadius,fill);
@@ -1855,13 +3072,56 @@ function drawBossArea({shape,x,y,face,range,width=25},active) {
     ctx.stroke();
   }
 }
+function drawTerrain() {
+  if (battleMode === "training") return;
+  const terrain = mapTerrain[selectedMap];
+  if (!terrain) return;
+  for (const [x,y,rx,ry] of terrain.zones) {
+    const ground = floor(y);
+    const radiusY = ry*.82;
+    ellipse(x,ground,rx,radiusY,terrain.color+"22");
+    ctx.beginPath();ctx.ellipse(x,ground,rx,radiusY,0,0,Math.PI*2);
+    ctx.strokeStyle=terrain.color+"a0";ctx.lineWidth=1.6;ctx.stroke();
+    ctx.save();
+    ctx.font="bold 13px system-ui";
+    ctx.textAlign="center";
+    ctx.fillStyle="#18211ee8";
+    ellipse(x,ground,40,11,"#18211ed0");
+    ctx.fillStyle=terrain.color;
+    ctx.fillText(terrain.name,x,ground+4);
+    ctx.restore();
+    for (const side of [-1,1]) {
+      const edgeX = x+side*rx*.71;
+      if (selectedMap === "temple") {
+        ellipse(edgeX,ground-1,18,6,"#252c2766");
+        rect(edgeX-9,ground-28,18,28,"#a8a28c");
+        rect(edgeX-12,ground-29,24,5,"#e1d5b6");
+      } else if (selectedMap === "bamboo") {
+        for (let twig=-1;twig<=1;twig++) line(edgeX+twig*6,ground,edgeX+twig*8-4,ground-13,"#8bae77",2);
+      } else if (selectedMap === "tavern") {
+        rect(edgeX-12,ground-5,24,5,"#9a6346");
+        line(edgeX-9,ground,edgeX-9,ground+6,"#603d32",2);
+        line(edgeX+9,ground,edgeX+9,ground+6,"#603d32",2);
+      } else {
+        line(edgeX-10,ground+side*3,edgeX+10,ground+side*3,terrain.color+"77",2);
+      }
+    }
+  }
+}
 function draw() {
   ctx.save();
   const scene = ultimateScene || bossScene;
+  const lastCameraX = world.width-canvas.width;
+  const playerCameraX = clamp(player.x-canvas.width*.45,0,lastCameraX);
+  let cameraX = playerCameraX;
+  if (scene) {
+    const targetCameraX = clamp(scene.x-canvas.width*.5,0,lastCameraX);
+    cameraX += (targetCameraX-playerCameraX)*ultimateSceneAmount(scene);
+  }
   if (scene && !reducedMotion?.matches) {
     const amount = ultimateSceneAmount(scene);
     const zoom = 1 + amount * .64;
-    const focusX = clamp(scene.x,canvas.width/(2*zoom),canvas.width-canvas.width/(2*zoom));
+    const focusX = clamp(scene.x-cameraX,canvas.width/(2*zoom),canvas.width-canvas.width/(2*zoom));
     const focusY = clamp(floor(scene.y)-47,canvas.height/(2*zoom),canvas.height-canvas.height/(2*zoom));
     ctx.translate(canvas.width/2,canvas.height/2);
     ctx.scale(zoom,zoom);
@@ -1875,7 +3135,12 @@ function draw() {
     ctx.scale(zoom, zoom);
     ctx.translate(-canvas.width / 2, -canvas.height / 2);
   }
+  ctx.translate(-cameraX,0);
+  ctx.save();
+  ctx.scale(world.width/canvas.width,1);
   backdrop();
+  ctx.restore();
+  drawTerrain();
   const boss = foes.find(foe => foe.boss && foe.hp > 0);
   for (const foe of foes) if (foe.windup) drawBossArea(foe.windup,false);
   for (const barrel of barrels) {
@@ -1885,6 +3150,21 @@ function draw() {
     rect(barrel.x-10,y-21,20,3,"#c59067");
     rect(barrel.x-10,y-9,20,3,"#c59067");
     ellipse(barrel.x+5,y-30,3,3,barrel.left < .22 ? "#fff0aa" : "#fa966e");
+  }
+  for (const item of pickups) {
+    const utility = staffUtilities[item.kind];
+    const groundY = floor(item.y);
+    const y = groundY-21-Math.sin(animationTime*4+item.x)*3;
+    ellipse(item.x,groundY,19,5,"#101d18aa");
+    ellipse(item.x,y,20,20,utility.color+"46");
+    ellipse(item.x,y,15,15,utility.color);
+    ellipse(item.x,y,12,12,"#22342e");
+    ctx.save();
+    ctx.textAlign = "center";
+    ctx.font = "bold 14px system-ui";
+    ctx.fillStyle = utility.color;
+    ctx.fillText(utility.icon,item.x,y+5);
+    ctx.restore();
   }
   const actors=[...foes,...allies,player].sort((a,b)=>b.y-a.y);
   for(const a of actors) actor(a,a===player,animationTime);
@@ -1908,11 +3188,11 @@ function draw() {
       continue;
     }
     ctx.translate(e.x,floor(e.y));
-    if (e.type === "perfect-guard" || e.type === "dodge-success") {
+    if (e.type === "perfect-guard" || e.type === "dodge-success" || e.type === "staff-notice") {
       ctx.textAlign = "center";
       ctx.font = "900 24px system-ui";
       ctx.fillStyle = e.color;
-      ctx.fillText(e.type === "perfect-guard" ? "完美防反" : "闪避成功 · 免费续招",-8,-110);
+      ctx.fillText(e.text || (e.type === "perfect-guard" ? "完美防反" : "闪避成功 · 免费续招"),-8,-110);
     } else if(e.type==="number"){
       const rise = 1-e.life/e.max;
       ctx.font = e.critical ? "900 24px system-ui" : "bold 18px monospace";
@@ -2002,20 +3282,43 @@ function draw() {
   }
   ctx.restore();
   if (scene) drawUltimateTitle(scene);
-  byId("hurt-status").hidden = player.stun <= 0;
+  const hurtStatus = byId("hurt-status");
+  hurtStatus.hidden = player.stun <= 0 && !player.reaction;
+  hurtStatus.textContent = player.reaction ? "· 被抓取" : "· 受击僵直";
   byId("energy").max = energyRules.max;
   byId("energy").value = player.energy;
   const formatEnergy = value => Number(value.toFixed(2));
   byId("energy-value").textContent = formatEnergy(player.energy) + " / " + formatEnergy(energyRules.max);
   byId("energy-status").hidden = player.energyWarning <= 0;
-  const ready = player.ultimate === ultimateMax;
+  const unlimited = trainingUnlimited();
+  const ready = unlimited || player.ultimate === ultimateMax;
   const ultimateStatus = byId("ultimate-status");
-  ultimateStatus.textContent = ultimateScene ? "奥义发动中" : player.ultimate + " / " + ultimateMax + (ready ? " 可释放" : "");
+  ultimateStatus.textContent = ultimateScene ? "奥义发动中" : unlimited ? "不限" :
+    player.ultimate + " / " + ultimateMax + (ready ? " 可释放" : "");
   ultimateStatus.className = ready ? "ultimate-ready" : "";
+  const comboHint = byId("staff-combat-hint");
+  let staffHint = "";
+  if (secondCharacter()) {
+    if (player.staffSwipe && !player.staffSwipe.committed) staffHint = player.staffSwipe.target ? "松手发动组合" : "滑向另一技能";
+    else if (player.staffInput) staffHint = player.staffInput.inputs.size > 1 ? "组合已接入" : "按住可组合";
+    else if (player.utilityArmor > 0) staffHint = "霸体 " + (Math.ceil(player.utilityArmor*10)/10).toFixed(1)+"秒";
+    else if (canContinueStaffCombo()) staffHint = "再按普攻 · 第 " + (player.staffCombo+1) + " 段";
+  }
+  comboHint.textContent = staffHint;
+  comboHint.hidden = !staffHint;
+  const itemStatus = byId("staff-item");
+  const heldItem = secondCharacter() ? staffUtilities[player.utilityItem] : null;
+  itemStatus.hidden = !secondCharacter();
+  itemStatus.textContent = heldItem ? "K 道具 · "+heldItem.name : "K 道具 · 空";
   [...(byId("ultimate-gauge").children || [])].forEach((cell,i) => cell.classList.toggle("charged",i < player.ultimate));
   byId("health").value=player.hp;
   byId("hp").textContent=player.hp;
-  byId("wave").textContent=wave === 4 ? "首领回合" : "波次 "+wave+" / 3 · 剩余 "+foes.length;
+  byId("wave").textContent=battleMode === "training" ? unlimited ? "无限制训练 · 木桩生命 ∞" : "训练场 · 木桩生命 ∞" :
+    wave === 4 ? "首领回合" : "波次 "+wave+" / 3 · 剩余 "+foes.length;
+  const terrain = terrainAt(player.x,player.y);
+  const terrainStatus = byId("terrain-status");
+  terrainStatus.hidden = !terrain;
+  terrainStatus.textContent = terrain ? terrain.name+" · "+terrain.description : "";
   byId("boss-hud").hidden = !boss;
   if (boss) {
     byId("boss-status").textContent = "首领 " + presets[boss.character].name + " " + boss.hp + " / " + boss.maxHp;
@@ -2024,28 +3327,44 @@ function draw() {
   }
   byId("coords").textContent="X "+Math.round(player.x)+"　Y "+Math.round(player.y);
   for(const button of buttons) {
-    const key=button.dataset.key;
+    const original = button.dataset.key;
+    const key = secondCharacter() ? secondWheel[original] || original : original;
     button.classList.toggle("active",held.has(key));
-    const cooldown = player.cooldown[key] || 0;
+    const cooldown = unlimited ? 0 : player.cooldown[key] || 0;
     const compact = button.querySelector?.("small");
     const lockedLabel = scene ? "演出中" : player.stun > 0 ? "僵直" :
       player.stance || player.thrustPrep ? "架势中" : player.dash ? "位移中" : "";
     let readiness = "";
-    if (key === "space") {
+    if (secondCharacter() && key === "space") {
+      readiness = heldItem ? lockedLabel || "1 次" : "待拾取";
+      delete button.dataset.energyCost;
+      button.toggleAttribute("data-low-energy",false);
+      button.toggleAttribute("data-cooling",!heldItem);
+      button.classList.toggle("ultimate-ready",false);
+      if (compact) {
+        const tag = button.querySelector(".tap-kind");
+        if (tag) tag.textContent = heldItem?.label || "";
+        compact.textContent = readiness;
+      } else {
+        button.querySelector("span").textContent = heldItem?.name || "道具";
+      }
+      button.setAttribute("aria-label",heldItem?.name || "道具，待拾取");
+    } else if (key === "o" || key === "space") {
       button.classList.toggle("ultimate-ready",ready);
       button.toggleAttribute("data-cooling",!ready);
       readiness = ready ? lockedLabel : player.ultimate + " / " + ultimateMax;
-      if (compact) compact.textContent = ready && !lockedLabel ? "4 / 4" : readiness;
+      if (compact) compact.textContent = ready && !lockedLabel ? (unlimited ? "不限" : "4 / 4") : readiness;
     } else if (Object.hasOwn(attacks,key)) {
       const freeDash = selectedCharacter === "wuxia" && key === "i" && player.freeDash > 0;
-      const cost = freeDash ? 0 : attacks[key].cost;
+      const cost = freeDash || unlimited ? 0 : attacks[key].cost;
       const lowEnergy = player.energy < cost;
-      button.dataset.energyCost = cost;
+      if (secondCharacter()) delete button.dataset.energyCost;
+      else button.dataset.energyCost = cost;
       button.toggleAttribute("data-cooling",!freeDash && cooldown > 0);
       button.toggleAttribute("data-low-energy",lowEnergy);
       readiness = freeDash ? "免费续招" : cooldown > 0 ? (Math.ceil(cooldown*10)/10).toFixed(1) + "秒" :
         lowEnergy ? Math.floor(player.energy) + " / " + cost : lockedLabel;
-      if (compact) compact.textContent = readiness || (cost ? cost + "能量" : "免费");
+      if (compact) compact.textContent = readiness || (secondCharacter() ? "就绪" : cost ? cost + "能量" : "免费");
     }
     if (!compact && readiness) button.dataset.readiness = readiness;
     else delete button.dataset.readiness;
@@ -2053,9 +3372,11 @@ function draw() {
 }
 let animationTime = 0;
 function frame(now) {
-  const dt=Math.min(.035,(now-(previous??now))/1000);
+  const elapsed = Math.max(0,(now-(previous??now))/1000);
+  const dt=Math.min(.035,elapsed);
   previous=now;
-  if(state==="playing") {
+  if (state === "revive") advanceRevive(elapsed);
+  else if(state==="playing") {
     if (ultimateScene) advanceUltimateScene(dt);
     else if (bossScene) {
       bossScene.elapsed += dt;
@@ -2154,6 +3475,8 @@ function setLandscapeMode(enabled) {
     : normalViewport;
   document.documentElement.classList.toggle("mobile-landscape",enabled);
   held.clear();
+  heldBasics.clear();
+  if (player && secondCharacter()) player.staffSwipe = null;
   resetStick();
   byId(enabled ? "exit-landscape" : "enter-landscape").focus();
 }
@@ -2161,31 +3484,73 @@ byId("enter-landscape").onclick = () => setLandscapeMode(true);
 byId("exit-landscape").onclick = () => setLandscapeMode(false);
 byId("touch-pause").onclick = pause;
 byId("start").onclick=()=>{
-  if(state!=="paused") reset();
+  if (state === "revive") {
+    revivePlayer();
+    return;
+  }
+  if (state === "won") {
+    nextChallenge();
+    return;
+  }
+  if(state!=="paused") {
+    clearedMaps.clear();
+    routeFinalMap = battleMode === "battle" ? challengeFinalMap(selectedCharacter) : null;
+    if (routeFinalMap) {
+      selectedMap = chooseChallengeMap();
+      byId("map-choice").value = selectedMap;
+    }
+    reset();
+  }
   screen("playing");
+};
+byId("battle-mode").onchange = event => {
+  if (state !== "ready") return;
+  battleMode = event.target.value === "training" ? "training" : "battle";
+  selectedMap = battleMode === "training" ? trainingMap : challengeFinalMap(selectedCharacter);
+  byId("map-choice").value = selectedMap;
+  reset();
+  screen("ready");
+};
+byId("training-unlimited").onchange = event => {
+  if (state === "ready" && battleMode === "training") unrestrictedTraining = event.target.checked;
+};
+byId("training-partner").onchange = event => {
+  if (state !== "ready" || battleMode !== "training") return;
+  trainingPartner = Object.hasOwn(trainingDrills,event.target.value) ? event.target.value : "still";
+  reset();
+  screen("ready");
 };
 byId("pause").onclick=pause;
 byId("return-to-setup").onclick = () => {
+  clearedMaps.clear();
+  routeFinalMap = null;
+  if (battleMode === "battle") {
+    selectedMap = challengeFinalMap(selectedCharacter);
+    byId("map-choice").value = selectedMap;
+  }
   reset();
   screen("ready");
-  const currentMap = pickerCards.find(card => card.field === "map" && card.value === selectedMap);
-  (currentMap?.button || byId("map-choice")).focus();
+  const field = battleMode === "battle" ? "character" : "map";
+  const value = field === "character" ? selectedCharacter : selectedMap;
+  const currentCard = pickerCards.find(card=>card.field===field && card.value===value);
+  (currentCard?.button || byId(field+"-choice")).focus();
 };
 byId("character-choice").onchange = event => {
   selectCharacter(event.target.value);
 };
 byId("map-choice").onchange = event => {
-  selectMap(event.target.value);
+  if (battleMode === "training" && state === "ready") selectMap(event.target.value);
 };
 function selectMap(map) {
   if (!Object.hasOwn(mapThemes,map)) return;
   selectedMap = map;
+  if (battleMode === "training") trainingMap = map;
   byId("map-choice").value = map;
   selectCharacter(mapThemes[map].character);
 }
 const characterIconColors = {
   athenian:"#92643c",runner:"#29766b",samurai:"#91413f",cowboy:"#8c6541",pirate:"#824449",
-  ninja:"#565583",wuxia:"#497f6d",mobster:"#5f546d",doctor:"#526a55"
+  ninja:"#565583",wuxia:"#497f6d",mobster:"#5f546d",doctor:"#526a55",staff:"#a36643"
 };
 function drawPickerIcon(icon, field, value) {
   const gameContext = ctx;
@@ -2212,8 +3577,8 @@ function drawPickerIcon(icon, field, value) {
 }
 function initializeBattlePicker() {
   for (const [field,handler] of [["map",selectMap],["character",selectCharacter]]) {
-    const strip = byId(field+"-cards");
     const select = byId(field+"-choice");
+    const strip = byId(field+"-cards");
     for (const option of select.options || []) {
       const {value,label} = option;
       const button = document.createElement("button");
@@ -2229,7 +3594,9 @@ function initializeBattlePicker() {
       caption.textContent = label;
       button.append(icon,caption);
       strip.append(button);
-      button.onclick = () => handler(value);
+      button.onclick = () => {
+        if (state === "ready" && (field === "character" || battleMode === "training")) handler(value);
+      };
       pickerCards.push({button,strip,field,value});
     }
   }
@@ -2237,38 +3604,122 @@ function initializeBattlePicker() {
 if (testEdition) byId("editor").ontoggle = () => {
   if (byId("editor").open && state === "playing") screen("paused");
 };
+function keyboardAction(code) {
+  const key = code === "Space" ? "space" : code.startsWith("Key") ? code.slice(3).toLowerCase() : "";
+  return secondCharacter() && !moves.has(key) ? secondKeyboard[key] || "" : key;
+}
 window.addEventListener("keydown",event=>{
   if(event.ctrlKey||event.altKey||event.metaKey) return;
   if(event.target?.closest?.("input, textarea, select, [contenteditable=true]")) return;
+  if (state === "revive" && event.code === "Space" && !event.repeat) {
+    event.preventDefault();
+    revivePlayer();
+    return;
+  }
   if(event.code==="Escape"&&!event.repeat) pause();
-  const key=event.code==="Space"?"space":event.code.startsWith("Key")?event.code.slice(3).toLowerCase():"";
-  if(state!=="playing"||(!moves.has(key)&&!Object.hasOwn(attacks,key)&&key!=="space")) return;
+  const key=keyboardAction(event.code);
+  const combatKey = secondCharacter() ? ["j","i","l","o","space"].includes(key) :
+    Object.hasOwn(attacks,key)||key==="space";
+  if(state!=="playing"||(!moves.has(key)&&!combatKey)) return;
   event.preventDefault();
   if(moves.has(key)) held.add(key);
-  else if(!event.repeat) attack(key);
+  else if(!event.repeat) {
+    if (secondCharacter()) beginStaffInput(key);
+    else if (key === basicKey()) holdBasic("keyboard");
+    else attack(key);
+  }
 });
-window.addEventListener("keyup",event=>held.delete(event.code.slice(3).toLowerCase()));
+window.addEventListener("keyup",event=>{
+  const key = keyboardAction(event.code);
+  held.delete(key);
+  if (key === basicKey()) heldBasics.delete("keyboard");
+  if (secondCharacter() && state === "playing") releaseStaffInput(key);
+});
 window.addEventListener("blur",()=>{
   held.clear();
+  heldBasics.clear();
   resetStick();
+  if (player && secondCharacter()) {
+    player.staffInput = null;
+    player.staffSwipe = null;
+    player.staffManualUntil = 0;
+  }
 });
 for(const button of buttons){
   const key=button.dataset.key;
   if(!moves.has(key)) {
     const touchButton = button.closest?.(".skill-wheel");
-    if (touchButton) {
+    const slotKey = () => secondCharacter() ? secondWheel[key] : key;
+    if (touchButton || key === "j") {
       button.onpointerdown = event => {
         if (event.button !== 0 || (nativeTouch && event.pointerType === "touch")) return;
+        if (!touchButton && slotKey() !== basicKey()) return;
         event.preventDefault();
-        if (state === "playing") attack(key);
+        if (state !== "playing") return;
+        if (secondCharacter()) {
+          if (touchButton) startStaffSwipe(slotKey(),"p"+event.pointerId,event.clientX,event.clientY);
+          else beginStaffInput(slotKey(),"p"+event.pointerId);
+          button.setPointerCapture?.(event.pointerId);
+        } else if (slotKey() === basicKey()) {
+          holdBasic("p"+event.pointerId);
+          button.setPointerCapture?.(event.pointerId);
+        } else attack(key);
+      };
+      button.onpointermove = event => {
+        if (secondCharacter() && touchButton) trackStaffSwipe("p"+event.pointerId,event.clientX,event.clientY);
+      };
+      button.onpointerup = event => {
+        heldBasics.delete("p"+event.pointerId);
+        if (secondCharacter()) {
+          if (touchButton) endStaffSwipe("p"+event.pointerId,event.clientX,event.clientY);
+          else releaseStaffInput(slotKey(),"p"+event.pointerId);
+        }
+      };
+      button.onpointercancel = button.onlostpointercapture = event => {
+        heldBasics.delete("p"+event.pointerId);
+        if (secondCharacter()) {
+          if (touchButton) endStaffSwipe("p"+event.pointerId,event.clientX,event.clientY,true);
+          else releaseStaffInput(slotKey(),"p"+event.pointerId,true);
+        }
       };
       if (nativeTouch) button.addEventListener("touchstart",event => {
+        if (!touchButton && slotKey() !== basicKey()) return;
         event.preventDefault();
-        if (landscapeMode && state === "playing") attack(key);
+        if ((touchButton && !landscapeMode) || state !== "playing") return;
+        if (secondCharacter()) {
+          for (const finger of event.changedTouches) {
+            const source = "t"+finger.identifier;
+            if (touchButton) startStaffSwipe(slotKey(),source,finger.clientX,finger.clientY);
+            else beginStaffInput(slotKey(),source);
+          }
+        } else if (slotKey() === basicKey()) {
+          for (const finger of event.changedTouches) holdBasic("t"+finger.identifier);
+        } else attack(key);
       },{passive:false});
+      if (nativeTouch) {
+        if (touchButton) button.addEventListener("touchmove",event => {
+          if (!secondCharacter()) return;
+          event.preventDefault();
+          for (const finger of event.changedTouches) trackStaffSwipe("t"+finger.identifier,finger.clientX,finger.clientY);
+        },{passive:false});
+        for (const eventName of ["touchend","touchcancel"]) {
+          button.addEventListener(eventName,event => {
+            for (const finger of event.changedTouches) {
+              heldBasics.delete("t"+finger.identifier);
+              if (secondCharacter()) {
+                const source = "t"+finger.identifier, cancelled = eventName==="touchcancel";
+                if (touchButton) endStaffSwipe(source,finger.clientX,finger.clientY,cancelled);
+                else releaseStaffInput(slotKey(),source,cancelled);
+              }
+            }
+          });
+        }
+      }
     }
     button.onclick = event => {
-      if (state === "playing" && (!touchButton || event.detail === 0)) attack(key);
+      if (state === "playing" && (event.detail === 0 || (!touchButton && slotKey() !== basicKey()))) {
+        attack(secondCharacter() ? secondWheel[key] : key);
+      }
     };
     continue;
   }
