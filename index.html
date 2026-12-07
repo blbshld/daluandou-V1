@@ -20,6 +20,34 @@
 .creator-credit summary:hover,.creator-credit summary:focus-visible,.creator-credit[open] summary{color:var(--mint)}
 .creator-credit p{margin:4px 0 0}
 .header-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.arena .overlay .loadout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 auto 12px;text-align:left;width:min(100%,420px)}
+.arena .overlay .loadout[hidden]{display:none}
+.arena .overlay .loadout label{display:grid;gap:4px;font-size:.86rem;color:#d7ebe4;min-width:0}
+.arena .overlay .loadout select{margin:0;width:100%;min-width:0}
+.arena .overlay{justify-items:center;justify-content:stretch;overflow:auto}
+.arena .overlay .loadout[hidden],.battle-picker[hidden]{display:none}
+.battle-picker{width:min(100%,830px);display:grid;gap:9px;margin:0 0 12px;text-align:left}
+.picker-heading{display:block;color:#e2f1e9;font-size:.84rem;font-weight:750;margin-bottom:4px}
+.picker-strip{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(68px,1fr);gap:6px;
+  overflow-x:auto;padding:1px 2px 4px;scrollbar-width:thin;scroll-padding-inline:3px}
+.overlay .picker-card{display:grid;justify-self:stretch;gap:4px;align-content:start;width:100%;min-width:0;
+  padding:3px 3px 5px;border:1px solid #5a776e;border-radius:7px;background:#122822;color:#eafff5;
+  font-size:.76rem;line-height:1.15;font-weight:650;touch-action:pan-x}
+.picker-card canvas.picker-icon{width:100%;height:auto;min-height:0;aspect-ratio:20/11;
+  object-fit:contain;background:#172e27;border-radius:4px;pointer-events:none}
+.picker-card span{overflow-wrap:anywhere;min-height:2.25em;display:grid;place-items:center}
+.overlay .picker-card[aria-pressed="true"]{border-color:#91ffd3;background:#234438;box-shadow:inset 0 0 0 1px #91ffd3}
+.overlay .picker-card:focus-visible{outline:2px solid #ffe2ae;outline-offset:-2px}
+.mobile-landscape .arena.is-choosing{touch-action:auto}
+.mobile-landscape .battle-picker{width:min(100%,680px);gap:5px;margin-bottom:7px}
+.mobile-landscape .picker-strip{grid-auto-columns:minmax(57px,1fr)}
+.mobile-landscape .picker-card canvas.picker-icon{max-height:43px}
+.mobile-landscape .picker-card span{min-height:1.25em}
+.mobile-landscape .is-choosing #headline{font-size:clamp(20px,6vmin,32px)}
+.mobile-landscape .is-choosing #hint{font-size:.8rem;margin:4px 0 8px}
+.overlay-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.overlay-actions .return-to-setup{background:#20352e;color:#e5fff2}
+.overlay-actions .return-to-setup[hidden]{display:none}
 .build-version{color:var(--muted);font-variant-numeric:tabular-nums}
 .arena-version{display:none}
 .mobile-landscape .arena-version{display:inline}
@@ -35,7 +63,7 @@
 .touch-controls,.arena-actions{display:none}
 .mobile-landscape{overflow:hidden;overscroll-behavior:none}
 .mobile-landscape .arena{position:fixed;inset:0;z-index:10;width:100vw;height:100vh;width:100dvw;height:100dvh;border:0;background:#091511;touch-action:none;user-select:none}
-.mobile-landscape .arena canvas{width:100%;height:100%;object-fit:contain}
+.mobile-landscape .arena > canvas{width:100%;height:100%;object-fit:contain}
 .mobile-landscape .arena-hud{padding:9px 115px 12px 12px}
 .mobile-landscape .arena-hud .hud{font-size:clamp(10px,3.3vmin,14px)}
 .mobile-landscape .arena-actions{position:absolute;top:8px;right:8px;z-index:4;display:flex;gap:5px}
@@ -69,16 +97,21 @@
 @media (max-width:550px){
   .arena-hud{padding-left:5px;padding-right:5px}
   .arena-hud #coords,.arena-hud #hurt-status,.arena-hud #energy-status{display:none}
+  .arena canvas{min-height:244px;object-fit:cover}
+  .arena.is-choosing > canvas{min-height:355px}
+  .mobile-landscape .arena canvas{min-height:0}
+  .mobile-landscape .arena.is-choosing > canvas{min-height:0}
+  .arena .overlay p{margin-bottom:10px;font-size:.875rem}
+  .arena .overlay .loadout{gap:6px;margin-bottom:9px}
 }
 </style>
 <main>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.0.3</span></small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
-<div class="loadout"><label>角色<select id="character-choice"><option value="athenian">雅典卫兵</option><option value="samurai">日本武士</option><option value="cowboy">西部牛仔</option><option value="pirate">海盗</option><option value="ninja">忍者</option><option value="wuxia">江湖大侠</option><option value="mobster">黑帮大佬</option><option value="doctor">鸟嘴医生</option></select></label><label>地图<select id="map-choice"><option value="temple">古希腊海滨神庙</option><option value="bamboo">竹林神社</option><option value="frontier">西部小镇</option><option value="voyage">大航海</option><option value="secret">日本密室</option><option value="tavern">江湖酒馆</option><option value="alley">夜晚小巷</option><option value="plague">黑死病</option></select></label></div>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.0.5</span></small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="arena" id="game-arena">
 <canvas width="960" height="460" aria-label="大乱斗横版战斗地图"></canvas>
 <div class="arena-hud">
 <div class="hud"><span><strong id="hero-name">雅典卫兵</strong> · 生命 <meter id="health" min="0" max="100" value="100" aria-label="生命"></meter> <b id="hp">100</b> <strong id="hurt-status" hidden>· 受击僵直</strong></span><span>能量 <meter id="energy" min="0" max="100" value="100" aria-label="能量"></meter> <b id="energy-value">100 / 100</b> <strong id="energy-status" hidden>· 能量不足</strong></span><span id="wave">波次 1 / 3 · 剩余 3</span><span id="coords">X 160　Y 110</span></div>
-<div class="hud"><span>奥义能量 <span id="ultimate-gauge" class="ultimate-gauge" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <strong id="ultimate-status">0 / 4</strong></span><span class="build-version arena-version" data-build-version>v1.0.3</span></div>
+<div class="hud"><span>奥义能量 <span id="ultimate-gauge" class="ultimate-gauge" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <strong id="ultimate-status">0 / 4</strong></span><span class="build-version arena-version" data-build-version>v1.0.5</span></div>
 <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
 </div>
 <div class="arena-actions"><button id="touch-pause">暂停</button><button id="exit-landscape">退出横屏</button></div>
@@ -92,7 +125,19 @@
     <button type="button" data-key="space" aria-label="范围奥义"><b>范围</b><small></small></button>
   </div>
 </div>
-<div class="overlay" id="overlay"><h2 id="headline">清空废弃站台</h2><p id="hint">击退三波巡逻机器人。</p><button id="start">开始战斗</button></div>
+<div class="overlay" id="overlay">
+  <h2 id="headline">古希腊海滨神庙</h2>
+  <p id="hint"></p>
+  <div class="battle-picker" id="icon-picker" hidden>
+    <div><span class="picker-heading" id="map-picker-label">关卡地图</span><div class="picker-strip" id="map-cards" role="group" aria-labelledby="map-picker-label"></div></div>
+    <div><span class="picker-heading" id="character-picker-label">一代角色</span><div class="picker-strip" id="character-cards" role="group" aria-labelledby="character-picker-label"></div></div>
+  </div>
+  <div class="loadout" id="battle-setup">
+    <label>关卡地图<select id="map-choice"><option value="temple">古希腊海滨神庙</option><option value="bamboo">竹林神社</option><option value="frontier">西部小镇</option><option value="voyage">大航海</option><option value="secret">日本密室</option><option value="tavern">江湖酒馆</option><option value="alley">夜晚小巷</option><option value="plague">黑死病</option></select></label>
+    <label>一代角色<select id="character-choice"><optgroup label="一代角色"><option value="athenian">雅典卫兵</option><option value="samurai">日本武士</option><option value="cowboy">西部牛仔</option><option value="pirate">海盗</option><option value="ninja">忍者</option><option value="wuxia">江湖大侠</option><option value="mobster">黑帮大佬</option><option value="doctor">鸟嘴医生</option></optgroup></select></label>
+  </div>
+  <div class="overlay-actions"><button id="start">开始战斗</button><button class="return-to-setup" id="return-to-setup" hidden>重新选人和关卡</button></div>
+</div>
 </div>
 <footer>
 <div class="group"><span>移动</span><button data-key="w" aria-label="向上"><b>W</b> ↑</button><button data-key="a" aria-label="向左"><b>A</b> ←</button><button data-key="s" aria-label="向下"><b>S</b> ↓</button><button data-key="d" aria-label="向右"><b>D</b> →</button></div>
@@ -116,7 +161,8 @@
 const testEdition = false;
 const byId = id => document.getElementById(id);
 const canvas = document.querySelector("canvas");
-const ctx = canvas.getContext("2d");
+let ctx = canvas.getContext("2d");
+const pickerCards = [];
 const buttons = [...document.querySelectorAll("[data-key]")];
 const moves = new Set(["w", "a", "s", "d"]);
 const attacks = {
@@ -532,6 +578,20 @@ function screen(mode) {
   held.clear();
   resetStick();
   byId("overlay").hidden = mode === "playing";
+  byId("battle-setup").hidden = mode !== "ready" || pickerCards.length > 0;
+  byId("icon-picker").hidden = mode !== "ready" || pickerCards.length === 0;
+  byId("game-arena").classList?.toggle("is-choosing",mode === "ready");
+  for (const {button,strip,field,value} of pickerCards) {
+    const selected = value === (field === "map" ? selectedMap : selectedCharacter);
+    button.setAttribute("aria-pressed",String(selected));
+    if (mode === "ready" && selected && strip.clientWidth) {
+      const left = button.offsetLeft;
+      const right = left + button.offsetWidth;
+      if (left < strip.scrollLeft) strip.scrollLeft = left;
+      else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = right-strip.clientWidth;
+    }
+  }
+  byId("return-to-setup").hidden = !["paused","won","lost"].includes(mode);
   byId("touch-controls").hidden = mode !== "playing";
   byId("pause").disabled = !["playing", "paused"].includes(mode);
   byId("pause").textContent = mode === "paused" ? "继续 [Esc]" : "暂停 [Esc]";
@@ -1331,23 +1391,23 @@ function plagueBackdrop() {
     rect(x-5,196,11,15,"#e5b36c");
   }
 }
-function backdrop() {
-  if (["voyage","secret","tavern","alley","plague"].includes(selectedMap)) {
-    if (selectedMap === "voyage") voyageBackdrop();
-    else if (selectedMap === "secret") secretBackdrop();
-    else if (selectedMap === "tavern") tavernBackdrop();
-    else if (selectedMap === "alley") alleyBackdrop();
+function backdrop(map = selectedMap) {
+  if (["voyage","secret","tavern","alley","plague"].includes(map)) {
+    if (map === "voyage") voyageBackdrop();
+    else if (map === "secret") secretBackdrop();
+    else if (map === "tavern") tavernBackdrop();
+    else if (map === "alley") alleyBackdrop();
     else plagueBackdrop();
     line(35,419,100,419,"#fff0cf",2);line(35,419,35,364,"#fff0cf",2);
     ctx.font="bold 12px monospace";ctx.fillStyle="#fff0cf";
     ctx.fillText("X",105,423);ctx.fillText("Y",31,357);
     return;
   }
-  if (selectedMap === "frontier") {
+  if (map === "frontier") {
     frontierBackdrop();
     return;
   }
-  if (selectedMap === "bamboo") {
+  if (map === "bamboo") {
     bambooBackdrop();
     return;
   }
@@ -1419,7 +1479,7 @@ function actor(a, hero, time) {
   const stride = a.moving && !a.stun ? Math.sin(time * 13) : 0;
   const bob = a.moving ? -Math.abs(stride) * 2.5 : 0;
   const action = hero ? a.action : null;
-  const character = hero ? selectedCharacter : a.character;
+  const character = a.character ?? (hero ? selectedCharacter : undefined);
   const crowd = !hero && !a.boss && !a.ally;
   const cowboy = character === "cowboy";
   const bandit = crowd && selectedMap === "frontier";
@@ -1526,7 +1586,7 @@ function actor(a, hero, time) {
   }
   ellipse(x,y,23,7,"#06120ebb");
   ctx.save();ctx.translate(x,y);ctx.scale(a.face,1);
-  if (hero && portrait?.complete && portrait.naturalWidth) {
+  if (hero && !a.character && portrait?.complete && portrait.naturalWidth) {
     const scale = Math.min(94 / portrait.naturalWidth, 90 / portrait.naturalHeight);
     const w = portrait.naturalWidth * scale, h = portrait.naturalHeight * scale;
     ctx.globalAlpha = a.flash ? .55 : 1;
@@ -2105,15 +2165,75 @@ byId("start").onclick=()=>{
   screen("playing");
 };
 byId("pause").onclick=pause;
+byId("return-to-setup").onclick = () => {
+  reset();
+  screen("ready");
+  const currentMap = pickerCards.find(card => card.field === "map" && card.value === selectedMap);
+  (currentMap?.button || byId("map-choice")).focus();
+};
 byId("character-choice").onchange = event => {
   selectCharacter(event.target.value);
-  event.target.blur();
 };
 byId("map-choice").onchange = event => {
-  selectedMap = event.target.value;
-  selectCharacter(mapThemes[selectedMap].character);
-  event.target.blur();
+  selectMap(event.target.value);
 };
+function selectMap(map) {
+  if (!Object.hasOwn(mapThemes,map)) return;
+  selectedMap = map;
+  byId("map-choice").value = map;
+  selectCharacter(mapThemes[map].character);
+}
+const characterIconColors = {
+  athenian:"#92643c",runner:"#29766b",samurai:"#91413f",cowboy:"#8c6541",pirate:"#824449",
+  ninja:"#565583",wuxia:"#497f6d",mobster:"#5f546d",doctor:"#526a55"
+};
+function drawPickerIcon(icon, field, value) {
+  const gameContext = ctx;
+  ctx = icon.getContext("2d");
+  try {
+    if (field === "map") {
+      ctx.scale(icon.width/960,icon.height/390);
+      backdrop(value);
+    } else {
+      const tint = characterIconColors[value];
+      const gradient = ctx.createLinearGradient(0,0,0,icon.height);
+      gradient.addColorStop(0,tint);
+      gradient.addColorStop(1,"#14241f");
+      rect(0,0,icon.width,icon.height,gradient);
+      ellipse(icon.width*.5,icon.height*.59,31,31,"#fff2c524");
+      ctx.translate(icon.width*.46,icon.height*.25);
+      ctx.scale(1.55,1.55);
+      ctx.translate(0,77-floor(110));
+      actor({x:0,y:110,face:1,character:value},true,0);
+    }
+  } finally {
+    ctx = gameContext;
+  }
+}
+function initializeBattlePicker() {
+  for (const [field,handler] of [["map",selectMap],["character",selectCharacter]]) {
+    const strip = byId(field+"-cards");
+    const select = byId(field+"-choice");
+    for (const option of select.options || []) {
+      const {value,label} = option;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "picker-card";
+      const icon = document.createElement("canvas");
+      icon.width = 160;
+      icon.height = 88;
+      icon.className = "picker-icon";
+      icon.setAttribute("aria-hidden","true");
+      drawPickerIcon(icon,field,value);
+      const caption = document.createElement("span");
+      caption.textContent = label;
+      button.append(icon,caption);
+      strip.append(button);
+      button.onclick = () => handler(value);
+      pickerCards.push({button,strip,field,value});
+    }
+  }
+}
 if (testEdition) byId("editor").ontoggle = () => {
   if (byId("editor").open && state === "playing") screen("paused");
 };
@@ -2159,6 +2279,7 @@ for(const button of buttons){
   };
   button.onpointerup=button.onpointercancel=button.onlostpointercapture=()=>held.delete(key);
 }
+initializeBattlePicker();
 selectCharacter(mapThemes[selectedMap].character);
 requestAnimationFrame(frame);
 </script>
