@@ -294,7 +294,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
   <label><input id="music-sfx-mute" type="checkbox"> 音效静音</label>
   
 </details>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.57</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.58</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="arena" id="game-arena" tabindex="-1">
 <template id="zodiac-loading-template">
   <div id="zodiac-loading" aria-hidden="true">
@@ -364,7 +364,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
     <span id="wave">波次 1 / 3 · 剩余 3</span>
     <span id="terrain-status" hidden></span>
     <span id="coords">X 160　Y 110</span>
-    <span class="build-version arena-version" data-build-version>v1.1.57</span>
+    <span class="build-version arena-version" data-build-version>v1.1.58</span>
     <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
   </div>
 </div>
@@ -3482,7 +3482,7 @@ const storyCues={
 function zodiacStoryCue() {
   if (["zodiac-menu","zodiac-campaign-map","zodiac-replay","zodiac-preview","zodiac-journal"].includes(state)) return "zodiacMenu";
   if (state==="zodiac-swap") return "substitution";
-  if (["ready","zodiac-ready"].includes(state)) return "selection";
+  if (state==="zodiac-ready") return "selection";
   if (state==="zodiac-intro") {
     const t=zodiacRun.intro;
     if (t<11) return "warm";
@@ -3531,10 +3531,12 @@ function zodiacStoryCue() {
 }
 function updateBattleMusic() {
   if (zodiacAudio?.state!=="running") return;
-  const cueKey=musicPreview?null:zodiacStoryCue();
+  const inZodiac=Boolean(zodiacRun) || state.startsWith("zodiac-");
+  const cueKey=musicPreview || !inZodiac ? null : zodiacStoryCue();
   const cue=storyCues[cueKey];
   const transitionPlaying=Boolean(byId("zodiac-loading")?.isConnected);
-  const modeKey=transitionPlaying || cue?.silence?null:musicPreview?.mode || (cue?cue.mode ?? "battle":battleMusicState());
+  const modeKey=transitionPlaying || cue?.silence ? null :
+    musicPreview?.mode || (inZodiac ? cue?.mode ?? (cue ? "battle" : battleMusicState()) : null);
   const house=zodiacRun && !zodiacRun.practice ? zodiacHouse() : null;
   const chapterTrack=["aiolia","shaka","shura","pope"].includes(house)?4:
     ["dohko","camus"].includes(house)?5:0;
