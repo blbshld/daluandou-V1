@@ -264,7 +264,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
   <label><input id="music-sfx-mute" type="checkbox"> 音效静音</label>
   
 </details>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.40</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.42</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="arena" id="game-arena" tabindex="-1">
 <canvas width="960" height="460" aria-label="大乱斗横版战斗地图"></canvas>
 <div id="cinema-controls" hidden><span id="cinema-count" aria-label="当前幕数"></span><select id="cinema-chapter" aria-label="跳到指定幕" hidden></select><button id="cinema-previous" type="button">上一幕</button><button id="cinema-replay" type="button">重播本幕</button><button id="cinema-next" type="button">跳到下一幕</button></div>
@@ -283,7 +283,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
     <span id="wave">波次 1 / 3 · 剩余 3</span>
     <span id="terrain-status" hidden></span>
     <span id="coords">X 160　Y 110</span>
-    <span class="build-version arena-version" data-build-version>v1.1.40</span>
+    <span class="build-version arena-version" data-build-version>v1.1.42</span>
     <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
   </div>
 </div>
@@ -3603,12 +3603,12 @@ const zodiacInterludes={
   ],
   "dohko:boss:trial":[
     ["天秤的兵器架","闯宫者","山道被倒下的石梁堵住了。这些兵器能为后面的人开路吗？","libra-rack"],
-    ["五老峰的身影","老年童虎","我是天秤圣衣中留下的幻影。想借这把剑，就先接下我的枪。看清我何时露出空当，也记得在占了上风时收住你的手。","sword"],
+    ["五老峰的身影","老年童虎","我是天秤圣衣留下的幻影。你们在双子宫没有贸然出拳，所以同伴都走到了这里。现在接下我的枪，看见破绽再出手。","sword"],
     ["黄金圣衣",run=>run.dead.has("shiryu")?"童虎":"紫龙",run=>run.dead.has("shiryu")?"来吧。让我看看，你能不能用手里的力量为同伴开路。":"老师……您在五老峰教过我，出拳之前，先想清楚要保护谁。请您看看我的答案。","sword"]
   ],
   "dohko:boss":[
     ["殿中的冰棺","闯宫者",run=>run.frozenFighter?presets[run.frozenFighter].name+"！你原来被封在这里。冰上没有能徒手掰开的裂缝。":"这就是天秤座存放兵器的地方。","libra-discovery"],
-    ["五老峰的身影","老年童虎",run=>run.frozenFighter?"我留在圣衣里的幻影会守着天秤的兵器。先击败我，再用天秤之剑劈开冰棺。":"我的本体还在五老峰。来见你的是天秤圣衣留下的幻影。","sword"],
+    ["五老峰的身影","老年童虎",run=>run.frozenFighter?"我留在圣衣里的幻影会守着天秤的兵器。你们在双子宫追击幻影，卡妙才有机会封住同伴。先击败我，再用天秤之剑沿冰缝下剑。":"我的本体还在五老峰。来见你的是天秤圣衣留下的幻影。","sword"],
     ["青年的黄金圣衣",run=>run.dead.has("shiryu")?"童虎": "紫龙",
       run=>run.dead.has("shiryu")?"紫龙没能走到这里。我会把这一战的答案带回五老峰，替他听完老师最后一课。":
         "老师！那件圣衣……我在五老峰看惯了您的背影，第一次见您穿着它站在我的面前。","sword"]
@@ -5549,7 +5549,7 @@ function updateBoss(boss, dt) {
       shakeOnImpact(9);
       playZodiacCue("heavy");
       boss.stun=.35;
-      effects.push({type:"staff-notice",x:boss.x,y:boss.y,life:1.35,max:1.35,color:"#fff0bb",text:"巨角撞柱 · 从侧面反击"});
+      boss.counterCue={label:"巨角撞柱 · 从侧面反击",duration:boss.counterWindow};
       return;
     }
     if (!finished) return;
@@ -5614,6 +5614,8 @@ function finishBossStrike(boss,telegraph) {
     if (boss.zodiacBoss && caughtPlayer===false) {
       boss.recovering=.68;
       boss.counterWindow=.68;
+      boss.counterCue={label:"攻击落空 · 现在反击",duration:boss.counterWindow};
+      playGameSound("pickup","counter-window",.13,1.3);
     }
     return;
   }
@@ -5622,8 +5624,11 @@ function finishBossStrike(boss,telegraph) {
   boss.counterWindow=opening ? boss.recovering : 0;
   boss.strike=opening ? .28 : .14;
   if (opening && boss.character==="alde" && telegraph.move?.step) boss.hornWindow=boss.counterWindow;
+  boss.counterCue=opening ? {
+    label:boss.character==="shura" && swordCutsTerrain(telegraph.art) ? "避开圣剑 · 现在反击" : "攻击落空 · 现在反击",
+    duration:boss.counterWindow
+  } : null;
   if (opening) playGameSound("pickup","counter-window",.13,1.3);
-  if (opening) effects.push({type:"staff-notice",x:boss.x,y:boss.y,life:.95,max:.95,color:"#c0ffe1",text:"露出破绽 · 现在反击"});
 }
 function hitCasios(casios,damage) {
   casios.hp=Math.max(1,casios.hp-damage);
@@ -10711,7 +10716,11 @@ function drawScene() {
     } else if (foe.counterWindow>0) {
       ellipse(foe.x,floor(foe.y)+3,22,5,"#bff4ca85");
       ctx.save();ctx.textAlign="center";ctx.font="bold 13px system-ui";ctx.fillStyle="#bff4ca";
-      ctx.fillText(uiText("反击窗口"),foe.x,floor(foe.y)-111);ctx.restore();
+      const cue=foe.counterCue;
+      ctx.fillText(uiText(cue?.label || "反击窗口"),foe.x,floor(foe.y)-111);
+      rect(foe.x-30,floor(foe.y)-105,60,4,"#152722");
+      rect(foe.x-30,floor(foe.y)-105,60*clamp(foe.counterWindow/(cue?.duration || foe.counterWindow),0,1),4,"#bff4ca");
+      ctx.restore();
     }
   }
   for (const barrel of barrels) {
@@ -12902,6 +12911,8 @@ Object.assign(uiEnglish,{
   "白玫瑰 · 倒计时处决": "White Rose · Timed Execute",
   "巨角冲": "Great Horn",
   "巨型​​号角": "Titanic Great Horn",
+  "攻击落空": "Attack Missed",
+  "避开圣剑": "Excalibur Dodged",
   "巨角撞柱": "Great Horn Hits Pillar",
   "从侧面反击": "Counter from the Side",
   "露出破绽": "Open to Counter",
@@ -13120,6 +13131,10 @@ Object.assign(uiEnglish,{
 
 
 const storyEnglish={
+
+
+  "我是天秤圣衣留下的幻影": "I am the apparition left in the Libra Cloth. You held back in Gemini Palace, and everyone made it here together. Face my spear and wait for an opening.",
+  "我留在圣衣里的幻影会守着天秤的兵器": "My apparition guards the weapons of Libra. When you pursued the illusion in Gemini Palace, Camus seized the chance to freeze your ally. Defeat me, then guide the Sword of Libra along the crack in the ice.",
 "这块护腕的裂口":"That's a deep crack. Did you use the bracer to take a blow for someone?",
 "圣衣能护住身体":"Your Cloth can protect your body, but when it fails, a Saint must ignite their own Cosmo. That is the path to the Seventh Sense.",
 "挡住我的拳头":"Blocking my fist takes strength. Knowing when to strike takes judgment. Don't spend all your time here.",
