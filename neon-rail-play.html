@@ -254,6 +254,36 @@ clip-path:polygon(0 32%,50% 0,100% 32%,94% 36%,94% 89%,100% 89%,100% 100%,0 100%
 html[lang="en"] .arena-hud .resource-row{grid-template-columns:4.1em var(--hud-meter-width) auto}
 html[lang="en"] .picker-card{hyphens:auto}
 html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-energy-cost) " Energy"}
+#zodiac-loading{position:absolute;inset:0;z-index:30;overflow:hidden;background:#05091c;animation:zodiac-loading-out 4.25s both}
+#zodiac-loading svg{display:block;width:100%;height:100%}
+.zodiac-loading-sky{animation:zodiac-loading-pan 2.35s cubic-bezier(.15,.72,.22,1) both}
+.zodiac-loading-logo{animation:zodiac-loading-logo .26s 1.35s both}
+#zodiac-loading[data-variant="saints"] .zodiac-loading-signs,
+#zodiac-loading[data-variant="signs"] .zodiac-loading-saints{display:none}
+.zodiac-loading-orbit{fill:none;stroke:#efc665;stroke-width:2;transform-origin:480px 220px;animation:zodiac-loading-orbit .85s ease-out both}
+@keyframes zodiac-loading-orbit{from{opacity:1;transform:scale(.25)}to{opacity:.38;transform:scale(1)}}
+.zodiac-loading-rays{fill:none;stroke:#9bdcff;stroke-width:2;animation:zodiac-loading-rays .85s ease-out both}
+@keyframes zodiac-loading-rays{from{opacity:0;stroke-dasharray:0 230}to{opacity:.55;stroke-dasharray:230 0}}
+.zodiac-loading-signs circle{fill:#111a39;stroke:#d2a447;stroke-width:1.5}
+.zodiac-loading-signs text{font:25px "Segoe UI Symbol",sans-serif;fill:#ffdc7e;text-anchor:middle;dominant-baseline:central}
+.zodiac-loading-reveal{animation:zodiac-loading-reveal .28s calc(1.72s + var(--step) * .145s) both}
+.zodiac-loading-saints .zodiac-loading-reveal{animation-delay:calc(1.72s + var(--step) * .28s)}
+@keyframes zodiac-loading-reveal{from{opacity:0}to{opacity:1}}
+.zodiac-loading-blue{animation:zodiac-loading-blue 2.35s both}
+.zodiac-loading-white{animation:zodiac-loading-white 2.35s both}
+.zodiac-loading-black{animation:zodiac-loading-black 2.35s both}
+@keyframes zodiac-loading-pan{from{transform:translateY(-155px)}to{transform:translateY(185px)}}
+@keyframes zodiac-loading-logo{from{opacity:0}to{opacity:1}}
+@keyframes zodiac-loading-blue{0%,11%,53%,100%{opacity:0}15%,49%{opacity:1}}
+@keyframes zodiac-loading-white{0%,47%,56%,100%{opacity:0}50%{opacity:.88}}
+@keyframes zodiac-loading-black{0%,51%,64%,100%{opacity:0}55%,58%{opacity:1}}
+@keyframes zodiac-loading-out{0%,92%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  #zodiac-loading{animation-duration:2.55s}
+  .zodiac-loading-sky,.zodiac-loading-reveal,.zodiac-loading-saints .zodiac-loading-reveal,.zodiac-loading-orbit,.zodiac-loading-rays{animation:none}
+  .zodiac-loading-logo{animation-delay:0s;animation-duration:.12s}
+  .zodiac-loading-blue,.zodiac-loading-white,.zodiac-loading-black{display:none}
+}
 </style>
 <main>
 <details id="music-settings">
@@ -264,8 +294,59 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
   <label><input id="music-sfx-mute" type="checkbox"> 音效静音</label>
   
 </details>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.42</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.57</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="arena" id="game-arena" tabindex="-1">
+<template id="zodiac-loading-template">
+  <div id="zodiac-loading" aria-hidden="true">
+    <svg viewBox="0 0 960 460" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <radialGradient id="zodiac-load-nebula">
+          <stop stop-color="#243e79"/><stop offset=".65" stop-color="#101939"/><stop offset="1" stop-color="#05091c"/>
+        </radialGradient>
+        <filter id="zodiac-load-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+      </defs>
+      <rect width="960" height="460" fill="url(#zodiac-load-nebula)"/>
+      <g class="zodiac-loading-sky" fill="#c8e1ff"><circle cx="914" cy="65" r="2" opacity=".8"/><circle cx="566" cy="485" r="1" opacity=".35"/><circle cx="931" cy="381" r="1" opacity=".35"/><circle cx="390" cy="-179" r="1" opacity=".8"/><circle cx="483" cy="250" r="1" opacity=".35"/><circle cx="19" cy="189" r="1" opacity=".35"/><circle cx="543" cy="151" r="1" opacity=".8"/><circle cx="844" cy="-145" r="1" opacity=".35"/><circle cx="220" cy="299" r="1" opacity=".35"/><circle cx="731" cy="-137" r="1" opacity=".8"/><circle cx="46" cy="302" r="1" opacity=".35"/><circle cx="5" cy="441" r="2" opacity=".35"/><circle cx="236" cy="-194" r="1" opacity=".8"/><circle cx="130" cy="56" r="1" opacity=".35"/><circle cx="782" cy="-163" r="1" opacity=".35"/><circle cx="589" cy="299" r="1" opacity=".8"/><circle cx="250" cy="431" r="1" opacity=".35"/><circle cx="508" cy="-159" r="1" opacity=".35"/><circle cx="780" cy="386" r="1" opacity=".8"/><circle cx="508" cy="258" r="1" opacity=".35"/><circle cx="593" cy="-152" r="1" opacity=".35"/><circle cx="167" cy="480" r="1" opacity=".8"/><circle cx="484" cy="204" r="2" opacity=".35"/><circle cx="512" cy="247" r="1" opacity=".35"/><circle cx="642" cy="56" r="1" opacity=".8"/><circle cx="341" cy="74" r="1" opacity=".35"/><circle cx="556" cy="-105" r="1" opacity=".35"/><circle cx="588" cy="-76" r="1" opacity=".8"/><circle cx="389" cy="243" r="1" opacity=".35"/><circle cx="717" cy="431" r="1" opacity=".35"/><circle cx="684" cy="-224" r="1" opacity=".8"/><circle cx="246" cy="65" r="1" opacity=".35"/><circle cx="51" cy="-26" r="1" opacity=".35"/><circle cx="308" cy="236" r="2" opacity=".8"/><circle cx="959" cy="331" r="1" opacity=".35"/><circle cx="292" cy="38" r="1" opacity=".35"/><circle cx="197" cy="-171" r="1" opacity=".8"/><circle cx="491" cy="446" r="1" opacity=".35"/><circle cx="542" cy="-217" r="1" opacity=".35"/><circle cx="410" cy="232" r="1" opacity=".8"/><circle cx="496" cy="110" r="1" opacity=".35"/><circle cx="699" cy="70" r="1" opacity=".35"/><circle cx="708" cy="-93" r="1" opacity=".8"/><circle cx="149" cy="-169" r="1" opacity=".35"/><circle cx="294" cy="-3" r="2" opacity=".35"/><circle cx="666" cy="-119" r="1" opacity=".8"/><circle cx="105" cy="209" r="1" opacity=".35"/><circle cx="926" cy="208" r="1" opacity=".35"/><circle cx="817" cy="320" r="1" opacity=".8"/><circle cx="896" cy="-72" r="1" opacity=".35"/><circle cx="271" cy="408" r="1" opacity=".35"/><circle cx="637" cy="410" r="1" opacity=".8"/><circle cx="89" cy="477" r="1" opacity=".35"/><circle cx="208" cy="127" r="1" opacity=".35"/><circle cx="636" cy="254" r="1" opacity=".8"/><circle cx="623" cy="48" r="2" opacity=".35"/><circle cx="220" cy="-155" r="1" opacity=".35"/><circle cx="385" cy="-57" r="1" opacity=".8"/><circle cx="269" cy="374" r="1" opacity=".35"/><circle cx="645" cy="391" r="1" opacity=".35"/><circle cx="123" cy="-61" r="1" opacity=".8"/><circle cx="327" cy="262" r="1" opacity=".35"/><circle cx="81" cy="-123" r="1" opacity=".35"/><circle cx="253" cy="198" r="1" opacity=".8"/><circle cx="113" cy="420" r="1" opacity=".35"/><circle cx="84" cy="346" r="1" opacity=".35"/><circle cx="81" cy="-81" r="2" opacity=".8"/><circle cx="345" cy="223" r="1" opacity=".35"/><circle cx="776" cy="374" r="1" opacity=".35"/><circle cx="310" cy="314" r="1" opacity=".8"/><circle cx="935" cy="244" r="1" opacity=".35"/><circle cx="405" cy="225" r="1" opacity=".35"/><circle cx="639" cy="-9" r="1" opacity=".8"/><circle cx="888" cy="-227" r="1" opacity=".35"/><circle cx="200" cy="291" r="1" opacity=".35"/><circle cx="314" cy="-222" r="1" opacity=".8"/><circle cx="88" cy="-180" r="1" opacity=".35"/><circle cx="87" cy="-197" r="2" opacity=".35"/><circle cx="523" cy="475" r="1" opacity=".8"/><circle cx="771" cy="449" r="1" opacity=".35"/><circle cx="689" cy="217" r="1" opacity=".35"/><circle cx="363" cy="317" r="1" opacity=".8"/><circle cx="561" cy="381" r="1" opacity=".35"/><circle cx="290" cy="-215" r="1" opacity=".35"/><circle cx="714" cy="325" r="1" opacity=".8"/><circle cx="414" cy="88" r="1" opacity=".35"/><circle cx="495" cy="429" r="1" opacity=".35"/><circle cx="852" cy="108" r="1" opacity=".8"/><circle cx="780" cy="279" r="2" opacity=".35"/><circle cx="17" cy="329" r="1" opacity=".35"/><circle cx="215" cy="-44" r="1" opacity=".8"/><circle cx="371" cy="53" r="1" opacity=".35"/><circle cx="551" cy="-176" r="1" opacity=".35"/><circle cx="679" cy="-220" r="1" opacity=".8"/><circle cx="112" cy="-5" r="1" opacity=".35"/><circle cx="81" cy="367" r="1" opacity=".35"/><circle cx="33" cy="43" r="1" opacity=".8"/><circle cx="35" cy="23" r="1" opacity=".35"/><circle cx="268" cy="246" r="1" opacity=".35"/><circle cx="46" cy="358" r="2" opacity=".8"/><circle cx="5" cy="420" r="1" opacity=".35"/><circle cx="249" cy="84" r="1" opacity=".35"/><circle cx="280" cy="408" r="1" opacity=".8"/><circle cx="476" cy="-104" r="1" opacity=".35"/><circle cx="175" cy="216" r="1" opacity=".35"/><circle cx="223" cy="373" r="1" opacity=".8"/><circle cx="922" cy="-212" r="1" opacity=".35"/><circle cx="690" cy="100" r="1" opacity=".35"/><circle cx="225" cy="479" r="1" opacity=".8"/><circle cx="178" cy="136" r="1" opacity=".35"/><circle cx="135" cy="-23" r="2" opacity=".35"/><circle cx="867" cy="80" r="1" opacity=".8"/><circle cx="659" cy="204" r="1" opacity=".35"/><circle cx="390" cy="-133" r="1" opacity=".35"/><circle cx="843" cy="155" r="1" opacity=".8"/><circle cx="182" cy="-122" r="1" opacity=".35"/><circle cx="633" cy="-86" r="1" opacity=".35"/><circle cx="741" cy="0" r="1" opacity=".8"/><circle cx="958" cy="453" r="1" opacity=".35"/><circle cx="96" cy="265" r="1" opacity=".35"/><circle cx="556" cy="153" r="1" opacity=".8"/><circle cx="798" cy="127" r="2" opacity=".35"/><circle cx="76" cy="-53" r="1" opacity=".35"/><circle cx="833" cy="-224" r="1" opacity=".8"/><circle cx="634" cy="186" r="1" opacity=".35"/></g>
+      <g class="zodiac-loading-logo">
+        <circle cx="480" cy="220" r="95" fill="#e1c66b" opacity=".12"/>
+        <circle cx="480" cy="220" r="95" fill="none" stroke="#d8b45a" stroke-opacity=".5"/>
+        <g class="zodiac-loading-signs">
+          <ellipse class="zodiac-loading-orbit" cx="480" cy="220" rx="225" ry="162"/>
+          <image data-fighter="pope" x="395" y="105" width="170" height="205"/>
+<g class="zodiac-loading-reveal" style="--step:0"><circle cx="480" cy="58" r="20"/><text x="480" y="58">♈</text></g>
+<g class="zodiac-loading-reveal" style="--step:1"><circle cx="592" cy="80" r="20"/><text x="592" y="80">♉</text></g>
+<g class="zodiac-loading-reveal" style="--step:2"><circle cx="675" cy="139" r="20"/><text x="675" y="139">♊</text></g>
+<g class="zodiac-loading-reveal" style="--step:3"><circle cx="705" cy="220" r="20"/><text x="705" y="220">♋</text></g>
+<g class="zodiac-loading-reveal" style="--step:4"><circle cx="675" cy="301" r="20"/><text x="675" y="301">♌</text></g>
+<g class="zodiac-loading-reveal" style="--step:5"><circle cx="592" cy="360" r="20"/><text x="592" y="360">♍</text></g>
+<g class="zodiac-loading-reveal" style="--step:6"><circle cx="480" cy="382" r="20"/><text x="480" y="382">♎</text></g>
+<g class="zodiac-loading-reveal" style="--step:7"><circle cx="368" cy="360" r="20"/><text x="368" y="360">♏</text></g>
+<g class="zodiac-loading-reveal" style="--step:8"><circle cx="285" cy="301" r="20"/><text x="285" y="301">♐</text></g>
+<g class="zodiac-loading-reveal" style="--step:9"><circle cx="255" cy="220" r="20"/><text x="255" y="220">♑</text></g>
+<g class="zodiac-loading-reveal" style="--step:10"><circle cx="285" cy="139" r="20"/><text x="285" y="139">♒</text></g>
+<g class="zodiac-loading-reveal" style="--step:11"><circle cx="367" cy="80" r="20"/><text x="367" y="80">♓</text></g>
+        </g>
+        <g class="zodiac-loading-saints">
+          <path class="zodiac-loading-rays" d="M480 228 300 360 M480 228 390 360 M480 228 480 360 M480 228 570 360 M480 228 660 360"/>
+          <image data-fighter="saori" x="395" y="99" width="170" height="205"/>
+<image class="zodiac-loading-reveal" data-fighter="seiya" x="250" y="268" width="100" height="155" style="--step:0"/>
+<image class="zodiac-loading-reveal" data-fighter="shiryu" x="340" y="268" width="100" height="155" style="--step:1"/>
+<image class="zodiac-loading-reveal" data-fighter="hyoga" x="430" y="268" width="100" height="155" style="--step:2"/>
+<image class="zodiac-loading-reveal" data-fighter="shun" x="520" y="268" width="100" height="155" style="--step:3"/>
+<image class="zodiac-loading-reveal" data-fighter="ikki" x="610" y="268" width="100" height="155" style="--step:4"/>
+        </g>
+      </g>
+      <g class="zodiac-loading-blue">
+        <path d="M-85 17 Q-47 -3 0 0 Q-40 12 -85 17" fill="#3489ff" filter="url(#zodiac-load-glow)"/>
+        <circle r="19" fill="#559bff" filter="url(#zodiac-load-glow)"/>
+        <path d="M0 -15 4 -4 15 0 4 4 0 15 -4 4 -15 0 -4 -4Z" fill="#dff6ff" stroke="#70bcff" stroke-width="2"/>
+        <animateMotion begin=".28s" dur=".84s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".44 0 .85 .25" path="M-70 370 C160 520 335 30 480 220"/>
+      </g>
+      <rect class="zodiac-loading-white" width="960" height="460" fill="#fff"/>
+      <rect class="zodiac-loading-black" width="960" height="460" fill="#000"/>
+    </svg>
+  </div>
+</template>
 <canvas width="960" height="460" aria-label="大乱斗横版战斗地图"></canvas>
 <div id="cinema-controls" hidden><span id="cinema-count" aria-label="当前幕数"></span><select id="cinema-chapter" aria-label="跳到指定幕" hidden></select><button id="cinema-previous" type="button">上一幕</button><button id="cinema-replay" type="button">重播本幕</button><button id="cinema-next" type="button">跳到下一幕</button></div>
 <button id="story-skip" type="button" hidden>长按跳过剧情 · 空格</button>
@@ -283,7 +364,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
     <span id="wave">波次 1 / 3 · 剩余 3</span>
     <span id="terrain-status" hidden></span>
     <span id="coords">X 160　Y 110</span>
-    <span class="build-version arena-version" data-build-version>v1.1.42</span>
+    <span class="build-version arena-version" data-build-version>v1.1.57</span>
     <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
   </div>
 </div>
@@ -1775,6 +1856,42 @@ function quietGeminiExit() {
   return zodiacHouse() === "saga" && zodiacRun.indoor && !underworldDuel &&
     foes.length === 1 && foes[0].passiveMirror && !foes[0].provoked;
 }
+function showZodiacLoading() {
+  const transition=byId("zodiac-loading-template").content?.firstElementChild?.cloneNode(true);
+  if (!transition) return;
+  const variant=Math.random()<.5?"signs":"saints";
+  transition.setAttribute("data-variant",variant);
+  for (const image of transition.querySelectorAll?.('.zodiac-loading-'+variant+' [data-fighter]') || []) {
+    const icon=document.createElement("canvas");
+    icon.width=170; icon.height=205;
+    const gameContext=ctx;
+    ctx=icon.getContext("2d");
+    try {
+      if (image.dataset.fighter==="saori") {
+        ctx.translate(85,186);
+        ctx.scale(1.3,1.3);
+        drawSaori(0,0,0);
+      } else {
+        ctx.translate(85,182);
+        ctx.scale(1.2,1.2);
+        ctx.translate(0,-floor(110));
+        actor({x:0,y:110,face:1,character:image.dataset.fighter},false,0);
+      }
+    } finally {
+      ctx=gameContext;
+    }
+    image.setAttribute("href",icon.toDataURL());
+  }
+  const arena=byId("game-arena");
+  byId("zodiac-loading")?.remove();
+  transition.querySelector?.(".zodiac-loading-logo")?.addEventListener("animationend",()=>playZodiacLoadingMusic(variant),{once:true});
+  arena.append(transition);
+  updateBattleMusic();
+  transition.addEventListener("animationend",event=>{
+    if (event.target===transition) transition.remove();
+  });
+}
+
 function zodiacSelection(mode) {
   if (mode === "zodiac-ready") {
     zodiacRun.liveDialogue = null;
@@ -2966,6 +3083,14 @@ const compiledScores=musicScores.map(score=>({...score,bars:score.solo?compilePi
 const musicVoices={
   warmPad:{partials:[["triangle",1,.65,-4],["sine",1,.6,5]],cutoff:870,attack:.36,release:.6},
   trumpet:{partials:[["sawtooth",1,.75,0],["triangle",1,.8,0],["sine",2,.28,0],["sine",3,.14,0]],cutoff:2920,attack:.037,release:.13},
+  victoryBrass:{partials:[["sawtooth",1,.96,0],["square",1,.42,-4],["triangle",2,.46,4]],cutoff:2450,attack:.022,release:.085,drive:.15},
+  victoryGuitar:{partials:[["sawtooth",1,.95,0],["square",1,.68,0],["triangle",2,.31,0]],cutoff:2280,attack:.008,release:.055,drive:.35},
+  trombone:{partials:[["sawtooth",1,.72,0],["triangle",1,.9,0],["sine",3,.25,0]],cutoff:1300,attack:.033,release:.08},
+  tuba:{partials:[["triangle",1,1,0],["sine",2,.35,0],["sawtooth",1,.35,0]],cutoff:775,attack:.042,release:.09},
+  maleChoir:{partials:[["triangle",1,.95,-6],["triangle",1,.78,6],["sine",3,.28,0]],cutoff:880,attack:.11,release:.10},
+  tubularBell:{partials:[["sine",1,1,0],["sine",2.01,.37,0],["sine",3.76,.19,0]],cutoff:6100,attack:.004,release:.13,decay:true},
+  warDrum:{partials:[["sine",1,1,0],["triangle",1,.45,0],["sine",2.1,.19,0]],cutoff:630,attack:.005,release:.09,decay:true,drop:true},
+  victoryImpact:{partials:[["sine",1,1,0],["triangle",1,.39,0],["sine",1.5,.15,0]],cutoff:220,attack:.011,release:.14,decay:true,drop:true},
   leadGuitar:{partials:[["sawtooth",1,.68,0],["triangle",1,.85,0],["square",2,.16,0]],cutoff:2150,attack:.012,release:.22},
   synthLead:{partials:[["triangle",1,.85,0],["square",1,.38,4]],cutoff:1840,attack:.03,release:.13},
   horn:{partials:[["triangle",1,1,0],["sine",2,.34,2],["sawtooth",1,.25,-3]],cutoff:1680,attack:.07,release:.18},
@@ -3027,7 +3152,162 @@ function duckBattleMusic() {
   duck.gain.setTargetAtTime(.27,now,.035);
   duck.gain.setTargetAtTime(1,now+1.12,.25);
 }
-function synthMusicVoice(mix,out,instrument,pitch,at,length,level,pan=0) {
+const zodiacLoadingMelody=[
+  {pitch:79,slot:325,gate:325},
+  {pitch:81,slot:325,gate:125},
+  {slot:125},
+  {pitch:82,slot:200,gate:200},
+  {pitch:84,slot:315,gate:315},
+  {pitch:86,slot:950,gate:950}
+];
+const zodiacVictoryArrangements={
+  saints:{
+    title:"Divine Victory", lead:"trumpet", width:1.3, reverb:.25, ratio:2,
+    eq:[["lowshelf",145,2],["highshelf",3500,2]],
+    chords:[[55,58,62],[45,53,57,60],[58,62,65],[48,55,60,64],[50,57,62,66]],
+    doubles:[["horn",.80,-12,-.36],["violin",.55,0,.38]],
+    harmony:[["choir",.45,.34],["organ",.35,-.30]],
+    section:[["violin",.30,.57,12],["strings",.34,-.54,0],["horn",.24,-.40,0]],
+    foundation:[["tuba",.26],["organ",.26]]
+  },
+  signs:{
+    title:"Absolute Domination", lead:"victoryBrass", width:1.2, reverb:.18, ratio:3,
+    eq:[["lowshelf",125,4],["peaking",340,3]],
+    chords:[[55,58,62],[45,52,57,60],[58,62,65],[48,55,60,63],[50,57,62,65]],
+    doubles:[["horn",.85,-12,-.36],["victoryGuitar",.65,-12,.54],["trombone",.60,-12,-.20]],
+    harmony:[["maleChoir",.45,.34],["strings",.35,-.40]],
+    section:[["trombone",.34,-.58,0],["victoryGuitar",.26,.58,0],["maleChoir",.29,.45,-12]],
+    foundation:[["trombone",.27],["strings",.25]]
+  }
+};
+function zodiacVictoryBus(mix,arrangement,start) {
+  const {audio}=mix;
+  const input=audio.createGain(), roomMix=audio.createGain();
+  const dry=audio.createGain();
+  dry.gain.value=1-arrangement.reverb;
+  input.connect(dry);
+  dry.connect(roomMix);
+
+  if (audio.createConvolver) {
+    const room=audio.createConvolver(), wet=audio.createGain();
+    const samples=Math.floor(audio.sampleRate*.42);
+    const impulse=audio.createBuffer(2,samples,audio.sampleRate);
+    for (let channel=0;channel<2;channel++) {
+      const data=impulse.getChannelData(channel);
+      for (let i=0;i<samples;i++) data[i]=(Math.random()*2-1)*(1-i/samples)**2.8;
+    }
+    room.buffer=impulse;
+    wet.gain.value=arrangement.reverb;
+    input.connect(room);
+    room.connect(wet);
+    wet.connect(roomMix);
+  }
+  let tail=roomMix;
+  for (const [type,frequency,gain] of arrangement.eq) {
+    const filter=audio.createBiquadFilter();
+    filter.type=type;
+    filter.frequency.value=frequency;
+    filter.gain.value=gain;
+    filter.Q.value=.8;
+    tail.connect(filter);
+    tail=filter;
+  }
+  const compressor=audio.createDynamicsCompressor();
+  compressor.threshold.value=-18;
+  compressor.ratio.value=arrangement.ratio;
+  compressor.attack.value=.014;
+  compressor.release.value=.12;
+  tail.connect(compressor);
+  const ceiling=10**(-1/20), limiter=audio.createWaveShaper();
+  limiter.curve=Float32Array.from({length:2049},(_,i)=>Math.max(-ceiling,Math.min(ceiling,i/1024-1)));
+  compressor.connect(limiter);
+  const output=audio.createGain();
+  limiter.connect(output);
+  output.connect(mix.music);
+  output.gain.setValueAtTime(1,start);
+  output.gain.setValueAtTime(1,start+2.12);
+  output.gain.linearRampToValueAtTime(0,start+2.24);
+  setTimeout(()=>output.disconnect(),2400);
+  return input;
+}
+function arrangeZodiacVictory(variant,play,crash) {
+  const arrangement=zodiacVictoryArrangements[variant];
+  const divine=variant==="saints";
+  let offset=0, index=0;
+  for (const {pitch,slot,gate} of zodiacLoadingMelody) {
+    if (pitch) {
+      const notes=arrangement.chords[index];
+      const energy=[.88,.78,.81,.92,1][index];
+      const layer=(voice,note,volume,pan=0,length=gate)=>
+        play(voice,note,offset,length,.36*energy*volume,pan*arrangement.width);
+      layer(arrangement.lead,pitch,1);
+      const drums=divine ? "timpani" : "warDrum";
+      const accents=[
+        [0,172], [0], [0,102], [0,82,145,219], [0,110,235,345,475,570,653,724,784]
+      ][index];
+      accents.forEach((beat,hit)=>{
+        const next=accents[hit+1] ?? gate;
+        const duration=Math.min(divine?170:145,next-beat);
+        const strong=hit===0 || (index===4 && hit===4);
+        const drumPitch=(divine?38:34)+(hit%2 && !strong?5:0);
+        play(drums,drumPitch,offset+beat,duration,
+          (divine?.115:.14)*energy*(strong?1:.67),(hit%2?.37:-.37)*arrangement.width);
+      });
+      for (const [voice,volume,transpose,pan] of arrangement.doubles) {
+        layer(voice,pitch+transpose,volume*.46,pan);
+      }
+      for (const [voice,volume,pan] of arrangement.harmony) {
+        for (const note of notes.slice(1)) layer(voice,note,volume*.32,pan);
+      }
+      const bass=notes[0]>53?notes[0]-12:notes[0];
+      layer(divine?"strings":"tuba",bass,(divine?.45:.50)*.6,-.16);
+      layer("bass",bass-12,.45*.46,.08);
+      for (const [voice,volume] of arrangement.foundation) {
+        layer(voice,bass,volume,index%2 ? .18 : -.18);
+      }
+      if (index>=2) {
+        const swell=[.55,.76,1][index-2];
+        const chordTones=[...new Set(notes.map(note=>note%12))].map(tone=>60+tone);
+        arrangement.section.forEach(([voice,volume,pan,octave],section)=>{
+          const note=chordTones[section % chordTones.length]+octave;
+          layer(voice,note,volume*swell,pan);
+        });
+        if (index===4) {
+          for (const note of chordTones) {
+            layer(divine?"choir":"maleChoir",note-12,.18,-.43);
+            layer(divine?"organ":"trombone",note,.16,.42);
+          }
+        }
+      }
+      if (divine && index===4) {
+        layer("tubularBell",pitch-12,.25,.4,740);
+        layer("tubularBell",57,.13,-.48,690);
+        layer("timpani",38,.35,-.25,610);
+        crash(offset);
+      } else if (!divine && (index===0 || index>=2)) {
+        layer("warDrum",bass-12,.60*.68,-.24,Math.min(gate,680));
+        if (index===0 || index===4) layer("victoryImpact",bass-24,.50*.64,0,Math.min(gate,770));
+        if (index===4) {
+          layer("bass",45,.45*.60,.24);
+          layer("warDrum",bass-5,.28,.46,610);
+        }
+      }
+      index++;
+    }
+    offset+=slot;
+  }
+}
+function playZodiacLoadingMusic(variant) {
+  if (zodiacAudio?.state!=="running" || !Object.hasOwn(zodiacVictoryArrangements,variant)) return;
+  const mix=ensureMusicMix(zodiacAudio);
+  const start=mix.audio.currentTime+.015;
+  const out=zodiacVictoryBus(mix,zodiacVictoryArrangements[variant],start);
+  arrangeZodiacVictory(variant,(instrument,pitch,offset,gate,level,pan)=>{
+    const release=Math.min(musicVoices[instrument].release,gate*.48/1000);
+    synthMusicVoice(mix,out,instrument,pitch,start+offset/1000,gate/1000-release,level,pan,true,release);
+  },offset=>musicNoiseDrum(mix,out,"cymbal",start+offset/1000,.35*.13));
+}
+function synthMusicVoice(mix,out,instrument,pitch,at,length,level,pan=0,strictEnd=false,releaseOverride=null) {
   const {audio}=mix;
   const voice=musicVoices[instrument];
   const filter=audio.createBiquadFilter();
@@ -3038,9 +3318,17 @@ function synthMusicVoice(mix,out,instrument,pitch,at,length,level,pan=0) {
   gate.gain.setValueAtTime(.0001,at);
   gate.gain.exponentialRampToValueAtTime(level,at+attack);
   gate.gain.exponentialRampToValueAtTime(voice.decay?level*.18:level*.8,at+length);
-  const end=at+length+voice.release;
+  const end=at+length+(releaseOverride ?? voice.release);
   gate.gain.exponentialRampToValueAtTime(.0001,end);
-  filter.connect(gate);
+  if (voice.drive && audio.createWaveShaper) {
+    const shaper=audio.createWaveShaper();
+    shaper.curve=Float32Array.from({length:513},(_,i)=>{
+      const x=i/256-1;
+      return x*(1-voice.drive)+Math.tanh(x*3)*voice.drive;
+    });
+    filter.connect(shaper);
+    shaper.connect(gate);
+  } else filter.connect(gate);
   const stereo=pan && audio.createStereoPanner?.();
   if (stereo) {
     stereo.pan.value=pan;
@@ -3076,7 +3364,7 @@ function synthMusicVoice(mix,out,instrument,pitch,at,length,level,pan=0) {
       if (--active===0) { filter.disconnect(); gate.disconnect(); stereo?.disconnect?.(); }
     };
     tone.start(at);
-    tone.stop(end+.01);
+    tone.stop(strictEnd?end:end+.01);
   }
 }
 function musicNoiseDrum(mix,out,kind,at,level) {
@@ -3087,7 +3375,7 @@ function musicNoiseDrum(mix,out,kind,at,level) {
     for (let i=0;i<data.length;i++) data[i]=Math.random()*2-1;
   }
   const hit=audio.createBufferSource(), filter=audio.createBiquadFilter(), gate=audio.createGain();
-  const length=kind==="snare"?.15:.055;
+  const length=kind==="cymbal"?.24:kind==="snare"?.15:.055;
   hit.buffer=mix.noise;
   filter.type=kind==="snare"?"bandpass":"highpass";
   filter.frequency.value=kind==="snare"?1680:6400;
@@ -3182,6 +3470,7 @@ const storyCues={
   warm:{track:6,section:"a",gain:.72,instant:true,label:"师徒与亲情"},
   farewell:{track:1,section:"a",gain:.8,instant:true,label:"托付与告别"},
   remembrance:{track:3,section:"a"}, shield:{track:3,section:"a"},
+  zodiacMenu:{track:2,section:"intro",loop:"a",gain:.72,instant:true},
   dawn:{track:2,section:"intro",gain:.76,label:"神盾与苏醒"},
   confession:{track:2,section:"a",gain:.42,label:"撒加忏悔"},
   dawnFarewell:{track:2,section:"loop",startBar:27,gain:.83,label:"黎明告别"},
@@ -3191,6 +3480,7 @@ const storyCues={
   shakaOpen:{track:0,mode:"awake",section:"climax",instant:true,label:"沙加睁眼"}
 };
 function zodiacStoryCue() {
+  if (["zodiac-menu","zodiac-campaign-map","zodiac-replay","zodiac-preview","zodiac-journal"].includes(state)) return "zodiacMenu";
   if (state==="zodiac-swap") return "substitution";
   if (["ready","zodiac-ready"].includes(state)) return "selection";
   if (state==="zodiac-intro") {
@@ -3243,7 +3533,8 @@ function updateBattleMusic() {
   if (zodiacAudio?.state!=="running") return;
   const cueKey=musicPreview?null:zodiacStoryCue();
   const cue=storyCues[cueKey];
-  const modeKey=cue?.silence?null:musicPreview?.mode || (cue?cue.mode ?? "battle":battleMusicState());
+  const transitionPlaying=Boolean(byId("zodiac-loading")?.isConnected);
+  const modeKey=transitionPlaying || cue?.silence?null:musicPreview?.mode || (cue?cue.mode ?? "battle":battleMusicState());
   const house=zodiacRun && !zodiacRun.practice ? zodiacHouse() : null;
   const chapterTrack=["aiolia","shaka","shura","pope"].includes(house)?4:
     ["dohko","camus"].includes(house)?5:0;
@@ -3252,7 +3543,7 @@ function updateBattleMusic() {
   const now=zodiacAudio.currentTime;
   if (!modeKey) {
     pendingMusicUltimate=false;
-    if (musicTransport) fadeMusicVoice(musicTransport,now,cue?.silence?.022:.075);
+    if (musicTransport) fadeMusicVoice(musicTransport,now,transitionPlaying || cue?.silence ? .022 : .075);
     musicTransport=null;
     showMusicStatus("",cue?.label);
     return;
@@ -11532,6 +11823,7 @@ byId("start").onclick=()=>{
       zodiacRun.palaceCleared = false;
       zodiacRun.bossCheckpoint = null;
       zodiacSelection("zodiac-ready");
+      showZodiacLoading();
     }
     return;
   }
@@ -11664,6 +11956,13 @@ function showZodiacJournal(preview=false) {
   const list=byId("zodiac-journal");
   list.textContent="";
   list.setAttribute("aria-label",preview?"全部过场":"已触发的剧情");
+  if (preview && testEdition) {
+    const loadingPreview=document.createElement("button");
+    loadingPreview.type="button";
+    loadingPreview.textContent="十二宫换关动画";
+    loadingPreview.onclick=()=>{ if (state===mode) showZodiacLoading(); };
+    list.append(loadingPreview);
+  }
   for (const entry of preview?zodiacPreviewEntries():readZodiacJournal()) {
     const button=document.createElement("button");
     button.type="button";
@@ -12050,6 +12349,10 @@ function keyboardAction(code) {
   return secondCharacter() && !moves.has(key) ? secondKeyboard[key] || "" : key;
 }
 window.addEventListener("keydown",event=>{
+  if (byId("zodiac-loading")?.isConnected) {
+    if (["Enter"," ","Escape","Tab"].includes(event.key)) event.preventDefault();
+    return;
+  }
   if (musicPreview) {
     if (event.key==="Escape") byId("music-preview-stop").onclick();
     return;
@@ -12359,6 +12662,8 @@ const uiEnglish={
   "小兵发现你的距离缩短": "Soldiers spot you from a shorter distance",
   "演武圆阵": "Training Circle",
   "在圈内击杀，每名敌人额外回复 2 点生命": "Defeating enemies inside the circle restores 2 extra HP each",
+  "十二宫换关动画": "Signs of the Zodiac · Stage Transition",
+  "地图彩蛋": "Map Easter Egg",
   "十二宫": "Signs of the Zodiac",
   "十二宫挑战": "Signs of the Zodiac Campaign",
   "十二宫 · 闯关": "Signs of the Zodiac · Campaign",
