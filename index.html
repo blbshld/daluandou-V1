@@ -38,6 +38,7 @@
   overflow-x:auto;padding:1px 2px 4px;scrollbar-width:thin;scroll-padding-inline:3px}
 #zodiac-bond-step[hidden],#zodiac-cards[hidden]{display:none}
 #zodiac-bond-step{margin:0 auto 12px;color:#e5fff2}
+.bond-options{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 0}.overlay .bond-options button{background:#182923;color:#eafff5;font-size:.8rem;padding:4px 8px}.overlay .bond-options button[aria-pressed="true"]{border-color:var(--mint);color:var(--mint)}.bond-keys{font-size:.8rem}.bond-options kbd,.bond-keys kbd{color:var(--mint)}
 #zodiac-bond-step select{font:inherit;color:#ebfff6;background:#1b3229;border:1px solid #527568;border-radius:4px;padding:6px}
 .overlay .picker-card{display:grid;justify-self:stretch;gap:4px;align-content:start;width:100%;min-width:0;
   padding:3px 3px 5px;border:1px solid #5a776e;border-radius:7px;background:#122822;color:#eafff5;
@@ -155,6 +156,8 @@ clip-path:polygon(0 32%,50% 0,100% 32%,94% 36%,94% 89%,100% 89%,100% 100%,0 100%
 .mobile-landscape .skill-wheel{right:max(var(--wheel-edge,13px),env(safe-area-inset-right));transform:scale(var(--wheel-size,1));transform-origin:bottom right}
 .mobile-landscape .left-hand-controls .joystick{left:auto;right:max(var(--stick-edge,14px),env(safe-area-inset-right));transform-origin:bottom right}
 .mobile-landscape .left-hand-controls .skill-wheel{right:auto;left:max(var(--wheel-edge,13px),env(safe-area-inset-left));transform-origin:bottom left}
+#cinema-chapter{max-width:clamp(94px,21vw,175px);background:#182923;color:#e5fff2;border:1px solid #527568;border-radius:4px;font:inherit;font-size:12px}
+#cinema-chapter[hidden]{display:none}
 #cinema-count{align-self:center;color:#fff2d9;font-size:12px}
 .mobile-landscape #cinema-controls{top:46px;max-width:calc(100% - 16px);flex-wrap:wrap}
 .mobile-landscape #story-skip{top:91px}
@@ -222,10 +225,10 @@ clip-path:polygon(0 32%,50% 0,100% 32%,94% 36%,94% 89%,100% 89%,100% 100%,0 100%
   <label><input id="music-sfx-mute" type="checkbox"> 音效静音</label>
   
 </details>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.5</span></small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.21</span></small><h1>大乱斗</h1></div><div class="header-actions"><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="arena" id="game-arena" tabindex="-1">
 <canvas width="960" height="460" aria-label="大乱斗横版战斗地图"></canvas>
-<div id="cinema-controls" hidden><span id="cinema-count" aria-label="当前幕数"></span><button id="cinema-previous" type="button">上一幕</button><button id="cinema-replay" type="button">重播本幕</button><button id="cinema-next" type="button">跳到下一幕</button></div>
+<div id="cinema-controls" hidden><span id="cinema-count" aria-label="当前幕数"></span><select id="cinema-chapter" aria-label="跳到指定幕" hidden></select><button id="cinema-previous" type="button">上一幕</button><button id="cinema-replay" type="button">重播本幕</button><button id="cinema-next" type="button">跳到下一幕</button></div>
 <button id="story-skip" type="button" hidden>长按跳过剧情 · 空格</button>
 <div id="live-dialogue" class="zodiac-dialogue" aria-live="polite" aria-atomic="true" hidden><strong id="live-dialogue-speaker"></strong><span id="live-dialogue-line"></span></div>
 <div class="arena-hud">
@@ -241,7 +244,7 @@ clip-path:polygon(0 32%,50% 0,100% 32%,94% 36%,94% 89%,100% 89%,100% 100%,0 100%
     <span id="wave">波次 1 / 3 · 剩余 3</span>
     <span id="terrain-status" hidden></span>
     <span id="coords">X 160　Y 110</span>
-    <span class="build-version arena-version" data-build-version>v1.1.5</span>
+    <span class="build-version arena-version" data-build-version>v1.1.21</span>
     <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
   </div>
 </div>
@@ -272,10 +275,10 @@ clip-path:polygon(0 32%,50% 0,100% 32%,94% 36%,94% 89%,100% 89%,100% 100%,0 100%
     <div id="map-picker-row"><span class="picker-heading" id="map-picker-label">训练地图</span><div class="picker-strip" id="map-cards" role="group" aria-labelledby="map-picker-label"></div></div>
     <div><span class="picker-heading" id="character-picker-label">群英荟萃</span><div class="picker-strip" id="character-cards" role="group" aria-labelledby="character-picker-label"></div></div>
   </div>
-  <div class="battle-picker" id="zodiac-picker" hidden><div id="zodiac-bond-step" hidden><label>选择 K 羁绊技 <select id="zodiac-bond"><option value="dash">天马 · 位移</option><option value="armor">天龙 · 霸体</option><option value="refresh">白鸟 · 刷新</option><option value="execute">仙女 · 斩杀</option><option value="heal">凤凰 · 回血</option></select></label> <button id="zodiac-bond-back" type="button">返回选人</button><p id="zodiac-bond-detail"></p></div><div class="picker-strip" id="zodiac-cards" role="group" aria-label="十二宫角色"></div></div>
+  <div class="battle-picker" id="zodiac-picker" hidden><div id="zodiac-bond-step" hidden><label hidden>选择 K 羁绊技 <select id="zodiac-bond"><option value="dash">天马 · 位移</option><option value="armor">天龙 · 霸体</option><option value="refresh">白鸟 · 刷新</option><option value="execute">仙女 · 斩杀</option><option value="heal">凤凰 · 回血</option></select></label><div class="bond-options" role="group" aria-label="羁绊技快捷选择"><button type="button" id="bond-dash"><kbd>1</kbd> 天马 · 位移</button><button type="button" id="bond-armor"><kbd>2</kbd> 天龙 · 霸体</button><button type="button" id="bond-refresh"><kbd>3</kbd> 白鸟 · 刷新</button><button type="button" id="bond-execute"><kbd>4</kbd> 仙女 · 斩杀</button><button type="button" id="bond-heal"><kbd>5</kbd> 凤凰 · 回血</button></div><p class="bond-keys">数字键 1–5 或点按选择 · 战斗中按 <kbd>K</kbd> 或点羁绊键释放</p> <button id="zodiac-bond-back" type="button">返回选人</button><p id="zodiac-bond-detail"></p></div><p id="zodiac-swap-situation" hidden></p><div class="picker-strip" id="zodiac-cards" role="group" aria-label="十二宫角色"></div></div>
   <div id="zodiac-map" hidden>
     <div id="zodiac-map-route" role="group" aria-label="十二宫山道" tabindex="-1"></div>
-    <p id="zodiac-map-message" role="status" aria-live="polite"></p>
+    <p id="zodiac-map-message" role="status" aria-live="polite"></p><p id="zodiac-map-roster" class="bond-keys"></p>
   </div>
   <div id="zodiac-journal" role="group" aria-label="已触发的剧情" hidden></div>
   <div class="loadout" id="battle-setup">
@@ -292,12 +295,12 @@ clip-path:polygon(0 32%,50% 0,100% 32%,94% 36%,94% 89%,100% 89%,100% 100%,0 100%
     <button id="zodiac-new-run" type="button" hidden>从白羊宫重新闯关</button>
     <label id="zodiac-start-label" hidden>重玩起点<select id="zodiac-start"><option value="story">完整关卡</option><option value="gate">从宫门开始</option><option value="boss">直接挑战首领</option></select></label>
     <button id="zodiac-skip" class="return-to-setup" type="button" hidden>跳过本段剧情</button>
-    <button id="zodiac-checkpoint" class="return-to-setup" type="button" hidden>从当前段重试</button>
+    <button id="zodiac-checkpoint" class="return-to-setup" type="button" hidden>从当前段重试</button><button id="training-reset" class="return-to-setup" type="button" hidden>重置陪练</button>
     <button id="heroes-mode" type="button" hidden>群英荟萃大乱斗</button>
     <button id="mode-back" class="return-to-setup" type="button" hidden>返回</button>
     <label id="battle-mode-label">玩法<select id="battle-mode"><option value="battle">关卡战斗</option><option value="training">训练场</option></select></label>
     <label id="training-options" hidden><input id="training-unlimited" type="checkbox"> 无冷却、无能量限制</label>
-    <label id="training-partner-label" hidden>陪练<select id="training-partner"><option value="still">静止木桩</option><option value="push">近身平推</option><option value="grab">近身抓摔</option><option value="shot">远程射击</option></select></label>
+    <label id="training-partner-label" hidden>陪练<select id="training-partner"><option value="still">静止木桩</option><option value="push">近身平推</option><option value="grab">近身抓摔</option><option value="shot">远程射击</option><option value="white-rose">白玫瑰 · 天马侧移</option><option value="excalibur">圣剑 · 天龙霸体</option><option value="seal">五感封印 · 白鸟刷新</option></select></label>
     <button id="start">进入游戏</button><button class="return-to-setup" id="return-to-setup" hidden>重新选人和关卡</button>
   </div>
 </div>
@@ -1358,12 +1361,12 @@ const zodiacApproach = {
   aiolia:{waves:1,style:"quick"},
   shaka:{waves:1,drill:"光圈中央可能是安全的。先看亮起来的是圆心还是外环。",style:"heavy",name:"莲灯外环",shape:"annulus",reach:127,width:48},
   dohko:{waves:1,drill:"击败枪兵，再去取能劈开冰棺的兵器。",style:"heavy"},
-  milo:{waves:2,drill:"先练习躲刺。首领战中，猩红毒针命中满 15 次会直接击杀。",style:"quick",name:"瞄准短刺",shape:"lane",reach:115,width:14},
-  aiolos:{waves:2,drill:"弓卫会拉开距离。离开射线后再追上去。",style:"ranged",name:"长弓瞄准",shape:"lane",reach:280,width:17},
-  shura:{waves:1,drill:"先绕过地上的旧裂缝。圣剑斩落后，新裂缝也会挡住移动。",style:"heavy",name:"剑痕纵切",shape:"lane",reach:135,width:16},
+  milo:{waves:1,drill:"先练习躲刺。首领战中，猩红毒针命中满 15 次会直接击杀。",style:"quick",name:"瞄准短刺",shape:"lane",reach:115,width:14},
+  aiolos:{waves:1,drill:"弓卫会拉开距离。离开射线后再追上去。",style:"ranged",name:"长弓瞄准",shape:"lane",reach:280,width:17},
+  shura:{waves:1,drill:"练习侧移。卫兵的直线斩击锁定时，抬脚离开红线，再沿裂缝边缘绕过去。",style:"heavy",name:"剑痕纵切",shape:"lane",reach:160,width:16,art:"sword"},
   camus:{waves:1,drill:"霜线有明显起手，离开这条线就能避开冻气。",style:"ranged",name:"霜线射击",shape:"lane",reach:250,width:17},
   aphro:{waves:1,drill:"退到红玫瑰花地的金边之外，脚下的花毒就会停止。",style:"ranged",name:"花道阻击",shape:"fan",reach:185,width:38},
-  pope:{waves:2,drill:"教皇卫兵会用假目标诱导走位，先确认哪一处有攻击预警。",style:"ranged",name:"镜座轰击",shape:"target",reach:210,width:26}
+  pope:{waves:1,drill:"教皇卫兵会用假目标诱导走位，先确认哪一处有攻击预警。",style:"ranged",name:"镜座轰击",shape:"target",reach:210,width:26}
 };
 const zodiacWaveCount = () => zodiacApproach[zodiacHouse()]?.waves ?? 3;
 const zodiacBossWave = () => zodiacWaveCount()+1;
@@ -1409,7 +1412,10 @@ let trainingPartner = "still";
 const trainingDrills = {
   push:{name:"近身平推",x:220,range:78,width:28,shape:"lane",windup:.62},
   grab:{name:"近身抓摔",x:208,range:65,shape:"ring",windup:.70,grab:true},
-  shot:{name:"远程射击",x:730,range:720,width:25,shape:"lane",windup:.70}
+  shot:{name:"远程射击",x:730,range:720,width:25,shape:"lane",windup:.70},
+  "white-rose":{name:"白玫瑰",x:460,range:335,width:30,shape:"lane",windup:1.05,ranged:true,art:"roses",move:{color:"#fff5ed",whiteRose:6}},
+  excalibur:{name:"圣剑",x:410,range:270,width:28,shape:"lane",windup:.95,art:"sword",move:{color:"#bdf7dc"}},
+  seal:{name:"封印五感",x:370,range:245,width:44,shape:"ring",windup:.95,art:"wheel",move:{color:"#e9c0ff"}}
 };
 const isTrainingBattle = () => battleMode === "training" || Boolean(zodiacRun?.practice);
 const trainingUnlimited = () => isTrainingBattle() && unrestrictedTraining;
@@ -1547,7 +1553,8 @@ function spawn() {
   const direction = player.x > world.width*.65 ? -1 : 1;
   const maxHp = saints ? 32+wave*5+Math.floor(zodiacRun.stage/3)*3 : 44+wave*4;
   const gemini = saints && zodiacHouse()==="saga";
-  const count = wave+2+(gemini ? 3 : 0);
+  const rehearsal=saints && ["shura","aphro"].includes(zodiacHouse());
+  const count = wave+(rehearsal?1:2)+(gemini ? 3 : 0);
   const start = gemini
     ? clamp(player.x+direction*220,42+(direction<0?(count-1)*81:0),world.enemyRight-18-(direction>0?(count-1)*81:0))
     : player.x+direction*220;
@@ -1567,6 +1574,7 @@ function spawn() {
       lead.soldierProfile={...sanctuarySoldiers.find(unit=>unit.type===drill.style),...drill,windup:.82};
     }
     if (zodiacHouse()==="shura") splitSwordTerrain("sword",660,110,1,210);
+    if (zodiacHouse()==="aphro") roseFields.push({x:350,y:110,radius:67,left:Infinity,enemy:true});
   }
   nextWave = .8;
 }
@@ -1616,7 +1624,7 @@ function zodiacAvailable() {
       (zodiacRun.scorpioRelief?pair.includes(id):!pair.includes(id))));
 }
 function zodiacSelectable() {
-  const guests=zodiacGuestUnlocks.has("marin") || zodiacRun.marinTrial || zodiacRun.journal?["marin"]:[];
+  const guests=zodiacGuestUnlocks.has("marin") || zodiacRun.journal?["marin"]:[];
   if (zodiacRun.practice) return [...zodiacBronze,"marin",...zodiacGold,"pope",...(testEdition ? ["runner"] : [])];
   return [...new Set([...zodiacBronze,...guests,...(zodiacUnlocked ? zodiacGold : []),...(testEdition ? ["runner"] : []),
     ...(zodiacRun.libraReserve ? [zodiacRun.libraReserve] : [])])];
@@ -1683,9 +1691,7 @@ function zodiacBoss(id,phase="initial") {
     kicker:afterTransformation ? "教皇再起 · 双子座" : awakened ? "天舞宝轮" : house,color};
   if (id==="mu" && !zodiacRun.ariesDuel) {
     bossScene=null;
-    const lesson=ariesRequiredActions[zodiacRun.ariesLesson];
-    if (lesson==="pickup") pickups=[{kind:"refresh",x:player.x+61,y:player.y}];
-    if (lesson==="item") player.utilityItem="refresh";
+
   }
 }
 function prepareAriesDuel(mu) {
@@ -1752,9 +1758,11 @@ function renderZodiacPicker() {
     const skill=staffUtilities[bond.value];
     if (!skill) return;
     byId("zodiac-bond-detail").textContent=skill.description+" 冷却 "+bondCooldowns[bond.value]+" 秒。";
+    for (const id of Object.keys(bondCooldowns)) byId("bond-"+id).setAttribute("aria-pressed",String(bond.value===id));
   };
   describeBond();
   bond.onchange=()=>{ if (staffUtilities[bond.value]) zodiacRun.bondSkill=bond.value; describeBond(); };
+  for (const id of Object.keys(bondCooldowns)) byId("bond-"+id).onclick=()=>{ bond.value=id; bond.onchange(); };
   byId("zodiac-bond-back").onclick=()=>{
     zodiacRun.pickerStep="fighter";
     screen(state);
@@ -1762,6 +1770,14 @@ function renderZodiacPicker() {
   if (choosingBond) return;
   const menu = byId("zodiac-cards");
   menu.textContent = "";
+  const situation=byId("zodiac-swap-situation");
+  situation.hidden=state!=="zodiac-swap";
+  if (!situation.hidden) {
+    const boss=foes.find(unit=>unit.boss && unit.hp>0 && !unit.illusion);
+    const phase=boss?.awakened || zodiacRun.transformed?"第二阶段":"第一阶段";
+    const hazard=underworldDuel?"黄泉无掩体":swordFissures.length?"场上有裂缝":roseFields.length?"场上有玫瑰花地":"";
+    situation.textContent=[boss?presets[boss.character].name+" · "+phase+" · 生命 "+Math.ceil(boss.hp)+"/"+boss.maxHp:"当前卫兵剩余 "+foes.length,hazard].filter(Boolean).join(" ｜ ");
+  }
   for (const id of zodiacSelectable()) {
     const [name,house] = zodiacRoster[id] || ["测试",""];
     const button = document.createElement("button");
@@ -1780,6 +1796,15 @@ function renderZodiacPicker() {
     caption.textContent = (house ? house+" · " : "")+name+(frozen ? " · 冻结中" : zodiacRun.dead.has(id) ? " · 已阵亡" : button.disabled ? " · 暂不可出战" : "");
     button.append(icon,caption);
     appendFighterDescription(button,id);
+    if (state==="zodiac-swap") {
+      const advantage={marin:"可侧闪反击",shun:"可隔裂缝牵制",hyoga:"远程控场",ikki:"适合近身破阵",shiryu:"可防守反打",seiya:"善于追击破绽"}[id];
+      if (advantage) {
+        const detail=document.createElement("span");
+        detail.className="picker-description";
+        detail.textContent=advantage;
+        button.append(detail);
+      }
+    }
     menu.append(button);
     button.onclick = () => {
       if (!["zodiac-ready","zodiac-swap"].includes(state) || !zodiacAvailable().includes(id)) return;
@@ -1796,7 +1821,7 @@ function showZodiacBondStep() {
   if (!available.includes(zodiacRun.choice)) zodiacRun.choice=available[0];
   zodiacRun.pickerStep="bond";
   screen(state);
-  byId("zodiac-bond").focus();
+  byId("bond-"+(zodiacRun.bondSkill || "dash")).focus();
 }
 function awaitingLibraReplacement() {
   return zodiacHouse()==="dohko" && Boolean(zodiacRun.frozenFighter) && !zodiacRun.libraReplacement;
@@ -1915,7 +1940,8 @@ function openZodiacDialogue(phase) {
   zodiacRun.dialoguePage = 0;
   zodiacRun.storyTime = 0;
   const house=zodiacHouse();
-  const interlude=house==="camus" && phase==="boss" ? camusReckoningActs() :
+  const interlude=house==="aphro" && phase==="entry" && zodiacAvailable().includes("shun") ? piscesArrivalActs :
+    house==="camus" && phase==="boss" ? camusReckoningActs() :
     zodiacInterludes[house+":"+phase+(house==="dohko" && phase==="boss" && !zodiacRun.frozenFighter?":trial":"")];
   if (interlude) {
     startZodiacEpisode(interlude,phase);
@@ -1974,9 +2000,12 @@ const zodiacBonds={
     ["修罗","当年我没有伸手。紫龙，这一剑我教给你，也教你什么时候该收剑。"]],
   camus:[["卡妙","你的老师水晶圣斗士曾经问我，冷到极点时，人还能为同伴做什么。"],
     ["冰河","我知道答案了。冻气可以夺去温度，可我不会丢下还在等我的人。"]],
-  aphro:[["旁白","玫瑰香让瞬想起仙女岛。师父亚路比奥尼一次次让他收住锁链，记得给对手留出退路。"],
-    ["阿布罗狄","亚路比奥尼与米罗交手时，是我放出了玫瑰。你师父最后闻到的，也是这样的花香。"],
-    ["瞬","再往前，星云气流就会把你卷进去。我只提醒你这一次。"]],
+  aphro:[
+    ["瞬","宫外的玫瑰是你的。阿布罗狄，那天在仙女岛杀我师父的人，也是你吧？"],
+    ["阿布罗狄","是我。教皇命我杀了亚路比奥尼。米罗正和他交手时，我放出了玫瑰。最后出手的是我。"],
+    ["瞬","如果教皇再下同样的命令，你还会照做吗？"],
+    ["阿布罗狄","那天我没有问为什么。今天是你来问我了。出招吧，瞬。"]
+  ],
   pope:[["旁白","神像立在红毯尽头。有人回头看了一眼，队伍里已经有些位置空了。"],
     ["闯宫者","你们替我拖住他。我去取雅典娜的盾，山脚的人还在等。"]]
 };
@@ -2076,6 +2105,8 @@ function zodiacDialoguePages() {
         [["童虎的幻影","天秤的兵器是为了守护同伴。用你的行动证明，你能分清出手和收手的时机。"]],
         [chapter.encounter[1]],[["闯宫者","我明白。请让我通过。"]]];
       const pages=[[lines[2]],chapter.encounter.slice(0,2),chapter.encounter.slice(2)];
+      const resolve={seiya:"我要把真相带到纱织小姐面前。",shiryu:"老师教过我，力量是用来护住身边人的。我会继续走。",hyoga:"我答应过同伴会走到山顶。",shun:"我愿意给你留一条退路，但我得从这里过去。",ikki:"弟弟和同伴都还在等。这一关我会扛过去。",marin:"我替倒下的人接过了这条路。让我过去。"}[selectedCharacter];
+      if (resolve) pages.push([["闯宫者",resolve]]);
       if (["saga","camus","aphro","pope"].includes(id)) pages.push(zodiacBondPage(id));
       return pages;
     }
@@ -2288,6 +2319,7 @@ function screen(mode) {
   }
   const allMapsCleared = zodiacRun ? zodiacRun.cleared : routeFinalMap ? clearedMaps.has(routeFinalMap) : clearedMaps.size === Object.keys(mapThemes).length;
   const returnButton = byId("return-to-setup");
+  byId("training-reset").hidden=mode!=="paused" || !isTrainingBattle();
   const checkpointButton=byId("zodiac-checkpoint");
   const memoryPaused=mode==="zodiac-memory-paused";
   const bossRetry=["lost","paused","zodiac-swap"].includes(mode) && zodiacRun?.indoor &&
@@ -2351,13 +2383,6 @@ function screen(mode) {
 }
 function completeChallenge() {
   if (zodiacRun) {
-    if (zodiacRun.marinTrial) {
-      zodiacRun.marinTrial=false;
-      selectCharacter("seiya",true);
-      reset();
-      completeZodiacStory();
-      return;
-    }
     if (zodiacHouse()==="saga" && zodiacRun.geminiDuel) { finishGeminiDuel(); return; }
     if (ariesLessonActive()) return;
     if (zodiacHouse()==="aiolia" && !zodiacRun.lionSacrifice && !zodiacRun.casiosSacrifice) {
@@ -3089,7 +3114,10 @@ const storyCues={
   substitution:{track:5,section:"intro",loop:"a",gain:.43,mode:"danger",label:"战败换人"},
   opening:{track:3,section:"intro"}, action:{track:0,mode:"boss",section:"b"},
   awakening:{track:0,mode:"awake",section:"climax"},
-  lion:{track:1,section:"b"}, farewell:{track:1,section:"a"},
+  charge:{track:4,mode:"boss",section:"climax",gain:.57,instant:true,label:"剧情激战"},
+  pursuit:{track:0,mode:"danger",section:"b",gain:.55,instant:true,label:"追击与伏击"},
+  warm:{track:6,section:"a",gain:.72,instant:true,label:"师徒与亲情"},
+  farewell:{track:1,section:"a",gain:.8,instant:true,label:"托付与告别"},
   remembrance:{track:3,section:"a"}, shield:{track:3,section:"a"},
   dawn:{track:2,section:"intro",gain:.76,label:"神盾与苏醒"},
   confession:{track:2,section:"a",gain:.42,label:"撒加忏悔"},
@@ -3102,27 +3130,46 @@ const storyCues={
 function zodiacStoryCue() {
   if (state==="zodiac-swap") return "substitution";
   if (["ready","zodiac-ready"].includes(state)) return "selection";
-  if (state==="zodiac-intro") return "opening";
+  if (state==="zodiac-intro") {
+    const t=zodiacRun.intro;
+    if (t<11) return "warm";
+    if (t>=30 && t<49) return "charge";
+    if (t>=zodiacPrologueDuration && t<zodiacPrologueDuration+5.68) return "pursuit";
+    if (t>=zodiacPrologueDuration+5.68 && t<zodiacPrologueDuration+16) return "farewell";
+    return "opening";
+  }
   if (state==="zodiac-memory" || state==="zodiac-memory-paused") {
     if (state==="zodiac-memory-paused") return null;
-    return ({rescue:"action",escape:"action",inscribe:"remembrance",discovery:"farewell",handover:"farewell"})[zodiacRun.memory.act];
+    const {act,time}=zodiacRun.memory;
+    if (act==="inscribe") return time>=19.5?"pursuit":"remembrance";
+    return ({rescue:"pursuit",escape:"pursuit",discovery:"farewell",handover:"farewell"})[act];
   }
   if (state==="zodiac-cutscene") {
     const {kind,elapsed}=zodiacRun.cutscene;
-    if (kind==="dawn") return elapsed<44?"dawn":elapsed<156?"confession":"dawnFarewell";
+    if (kind==="dawn") {
+      if (elapsed>=75 && elapsed<83) return "pursuit";
+      return elapsed<44?"dawn":elapsed<156?"confession":"dawnFarewell";
+    }
     if (kind==="lion-rescue") return elapsed<2.95?"action":elapsed<3.2?"silence":"lionImpact";
     return ({inscription:"remembrance","libra-rescue":"shield","taurus-horn":"action"})[kind] ?? "opening";
   }
   if (state==="zodiac-episode" || state==="zodiac-dialogue") {
-    const phase=state==="zodiac-episode"?zodiacRun.episode.resumePhase:zodiacRun.dialogue;
+    const episode=state==="zodiac-episode"?zodiacRun.episode:null;
+    const phase=episode?episode.resumePhase:zodiacRun.dialogue;
+    const prop=episode?.acts?.[episode.index]?.[3];
     if (phase==="awakening" && state==="zodiac-episode") {
       const {index,time}=zodiacRun.episode;
       return index===0 || time<.48?"silence":"shakaOpen";
     }
-    if (phase==="awakening" || phase==="return") return "awakening";
-    if (phase==="marin-entry" || phase==="boss" || phase==="libra-freeze" || phase==="lion-revival") return "action";
+    if (phase==="return" || prop==="lion-duel" || prop==="phoenix-mountain") return "charge";
+    if (prop==="lion-control" || prop==="lion-question" || prop==="lion-dispute" || prop==="phoenix-mentor" ||
+        phase==="gemini-transfer" || phase==="libra-freeze" || phase==="lion-revival" || phase==="live-lion-revival") return "pursuit";
+    if (prop==="eagle-rescue" || prop==="phoenix" && phase==="phoenix-entry" || phase==="rescue-swap") return "charge";
+    if (prop?.startsWith("marin-") || ["phoenix-lottery","andromeda-mentor","camus-glacier","lushan-waterfall","casios-training","casios-decision","camus-breath"].includes(prop)) return "warm";
+    if (prop==="casios-farewell") return "farewell";
+    if (phase==="awakening") return "awakening";
+    if (phase==="boss" || phase==="live-boss") return "action";
     const house=zodiacHouse();
-    if (house==="aiolia") return "lion";
     if (house==="shaka" && state==="zodiac-episode" && !phase) return "dream";
     if (house==="pope") return "shield";
     return "remembrance";
@@ -3157,7 +3204,8 @@ function updateBattleMusic() {
     if (musicPreview) musicPreview.restart=false;
   }
   const transport=musicTransport;
-  const seek=cue?.instant && transport.cueKey!==cueKey || zodiacRun?.musicSeek;
+  const changedCue=transport.cueKey!==cueKey;
+  const seek=changedCue && (cue?.instant || Boolean(cue && storyCues[transport.cueKey]?.instant)) || zodiacRun?.musicSeek;
   if (seek && zodiacRun) zodiacRun.musicSeek=false;
   if (seek || transport.next<now-.12) {
     transport.next=now+.045;
@@ -3426,7 +3474,7 @@ const zodiacEpisodes={
   ],
   deathmask:[
     ["墙上的目光","闯宫者","它们看着宫门。那条路，它们也曾经走过。","souls"],
-    ["回到人间","闯宫者",()=>selectedCharacter==="shiryu"?"春丽，我听见了。石阶那边还有人在等我。":"远处的灯火还在。沿着它走，就能回到巨蟹宫。","underworld-return","沿灯火走回巨蟹宫"],
+    ["回到人间","闯宫者",()=>selectedCharacter==="shiryu"?"春丽，我听见了。石阶那边还有人在等我。":"远处的灯火还在。我还能听见同伴的声音。","underworld-return","沿灯火走回巨蟹宫"],
     ["最后一盏灯","旁白","墙上的面孔终于合上了眼。还留在宫中的灯火照亮了出口。","fire"]
   ],
   aiolia:[
@@ -3468,7 +3516,7 @@ const zodiacEpisodes={
     ["霜线退开","卡妙","沿着没有封冻的石阶走。把你保留下来的那一点温度带过去。","gate"]
   ],
   aphro:[
-    ["白玫瑰落地","阿布罗狄",()=>selectedCharacter==="shun"?"你把锁链收回去了。你师父也总给人留一步。":"那朵白花已经落下。现在这里能听见风声了。","rose"],
+    ["白玫瑰落地","阿布罗狄",()=>selectedCharacter==="shun"?"你收住了锁链。当年你师父也给我留过退路，我却还是出了手。这是我该担的责任。":"那朵白花已经落下。现在这里能听见风声了。","rose"],
     ["花丛中的空隙","闯宫者",()=>selectedCharacter==="shun"?"老师教我怎么出手，也教我什么时候可以停手。":"从花瓣落下的方向能看见石路。就走那条路。","rose","沿露出的石路前行"],
     ["红毯尽头","旁白","花瓣飞过宫门，教皇厅的灯还亮着。火钟已所剩无几。","gate"]
   ],
@@ -3508,18 +3556,40 @@ const zodiacInterludes={
   ],
   "pope:return":[
     ["教皇的面具","闯宫者","他还能站起来。那件黄金圣衣……双子宫的幻影，原来一直是你在操纵。","mirror"],
-    ["炸气 · 退到殿外","旁白","撒加的小宇宙震碎梁柱。闯宫者退过台阶，第二场战斗移到了教皇厅室外。","galaxy"],
+    ["教皇厅震动",null,null,"galaxy"],
     ["邪恶双子座","撒加","教皇的面具已经没有用了。站在你面前的是双子座撒加。想拿到神盾，就先越过我。","lightning"]
   ]
 };
+function scorpioReliefActs(run) {
+  return [run.libraRescuer,run.libraRescued].filter(id=>id && !run.dead.has(id)).map((id,i)=>[
+    i?"接过战斗":"赶到天蝎宫",presets[id].name,i?"你已经为我们争取到时间。米罗交给我们。":
+      "冰棺已经打开，伤势也稳住了。现在换我们来接这一战。","needle",null,id
+  ]);
+}
+const piscesArrivalActs=[
+  ["双鱼宫外 · 石缝里的玫瑰","旁白","一片红花瓣落到瞬脚边。他用锁链拨开花茎，露出一朵扎进石缝的玫瑰。","pisces-recognition"],
+  ["双鱼宫外 · 仙女岛的花香","瞬","仙女岛上也有这种花香。我找到师父时，他身旁就落着这样的玫瑰。双鱼宫的圣斗士……杀死师父的人就在这里。","pisces-recognition"]
+];
+const andromedaMentorActs=[
+  ["回忆 · 仙女岛的石阶","亚路比奥尼","瞬，锁链已经缠住木桩了。再收紧一点，你确实能扯断它。可如果对面的人已经放下拳头，你还要再拉这一下吗？","andromeda-mentor"],
+  ["回忆 · 松开的锁链","瞬","我可以让锁链挡住他，再留一条路让他退。如果他肯退，这一拳就到这里。","andromeda-mentor"],
+  ["回忆 · 出手的分寸","亚路比奥尼","记住刚才松手的感觉。什么时候收住力量，是你自己要做的决定。","andromeda-mentor"]
+];
+const phoenixMentorActs=[
+  ["回忆 · 死亡皇后岛","古鲁迪","起来，一辉。你还把希望寄托在别人身上。等你只剩下愤怒，凤凰才会回应你。","phoenix-mentor"],
+  ["回忆 · 裂开的石地","一辉","那时我把愤怒当成了力量。我打碎了石地，还以为只要变得更强，就能让我在乎的人永远平安。","phoenix-mentor"],
+  ["回忆 · 我为何变强","一辉","后来我才想明白，替瞬上岛的那一刻，我根本不恨任何人。我只是想让弟弟活着回家。","phoenix-mentor"]
+];
 function phoenixEntryActs(variant) {
   const acts=[["凤凰归来","一辉",variant==="lottery"?"瞬，我答应过会保护你。退后，剩下的交给我。":"毕竟是你们把我从黑暗里拉了回来。这一回，轮到我把你们拉起来了。剩下的交给我。","phoenix",null,"ikki"]];
   if (variant==="lottery") acts.unshift(
     ["回忆 · 死亡皇后岛的签","瞬","死亡皇后岛……哥哥，我抽到了那座岛。","phoenix-lottery"],
     ["回忆 · 把签给我","一辉","岛上的训练会要人命。把签给我，瞬。我替你去。","phoenix-lottery"],
-    ["回忆 · 哥哥的约定","一辉","瞬，看着我。只要你需要我，无论我在哪里，都会赶来。我会永远保护你。","phoenix-lottery"]
+    ["回忆 · 哥哥的约定","一辉","瞬，看着我。只要你需要我，无论我在哪里，都会赶来。我会永远保护你。","phoenix-lottery"],
+    ...phoenixMentorActs
   );
   else if (variant==="mountain") acts.unshift(
+    ...phoenixMentorActs,
     ["回忆 · 山上的凤凰","一辉","只要力量够强，就再也没有人能夺走我想保护的人！","phoenix-mountain"],
     ["回忆 · 把哥哥带回来","瞬","紫龙替我们挡住火焰，冰河封住山路。星矢，和我一起上！哥哥，我们是来带你回去的。","phoenix-mountain"]
   );
@@ -3531,6 +3601,8 @@ function marinEntryActs() {
     ["回忆 · 打疼的拳头","星矢","嘶……疼！石头一道缝都没多，我的指头倒是先肿了。","marin-sore"],
     ["回忆 · 缠上绷带","魔铃","把手给我。先包好。等手不抖了，再盯着裂纹出拳。","marin-bandage"],
     ["回忆 · 碎石","星矢","我看见了！就是那里！","marin-break"],
+    ["回忆 · 姐姐的消息","星矢","魔铃，今天我把石头打碎了。那……有我姐姐星华的消息吗？","marin-seika"],
+    ["回忆 · 继续找下去","魔铃","还没有。今天先回去，把手养好。明天练完，我陪你去问问山下的人。","marin-seika"],
     ["天鹰来援","魔铃","把手松开，让我看看。就像当年在训练场一样，先包好再说。你守住的这条路，由我接着走。","eagle-rescue",null,"marin"]];
 }
 function camusReckoningActs() {
@@ -3538,6 +3610,9 @@ function camusReckoningActs() {
   const acts=[["不自量力","卡妙",dead.has("hyoga")?
     "冰河已经倒下了，你们还敢站在这里？不自量力。以为闯过几座宫，就能挡住我的冻气吗？":
     "冰河，你和这些同伴真是不自量力。以为闯过几座宫，就能挡住我的冻气吗？","ice"]];
+  acts.push(["迎着冻气",presets[selectedCharacter].name,selectedCharacter==="hyoga"?
+    "老师教过我，心稳住，寒气才会凝在掌心。这一回，请您看清我的拳。":
+    "冰河把这条路托给了我们。只要还有人能往上走，他的努力就不会停在这里。","ice"]);
   if (!frozen) return acts;
   if (rescuer && !dead.has(rescuer)) acts.push(["先听挥剑的人",presets[rescuer].name,
     "冰棺是我切开的。那一剑偏一点就会伤到同伴。卡妙，你让我们回头的时候，想过这条路上谁会被留下吗？","ice",null,rescuer]);
@@ -3554,11 +3629,6 @@ function personalZodiacActs(id,acts) {
   const scene=(title,name,line,prop,guest)=>[title,name,line,prop,null,guest];
   const before=[], after=[];
   if (id==="mu" && hero==="seiya") before.push(scene("裂开的护腕","穆","星矢，每次都抢在同伴前面接下那一击，你的圣衣还能撑几次？记住，他们也有保护你的力量。","cloth"));
-  if (id==="mu" && hero==="seiya") {
-    after.push(scene("圣域旧训练场","魔铃","你每次练到天黑，都会问我有没有星华的消息。今天也一样，对吗？","cloth","marin"));
-    after.push(scene("像姐姐那样","星矢","你教我跌倒了怎么站起来，也替我寻找星华。魔铃，你一直像姐姐一样照顾我。","cloth","marin"));
-    after.push(["师徒试炼","魔铃","今天换你看看我的脚步。想学就走过来，我们再练一回。","cloth","靠近魔铃开始可选试炼","marin"]);
-  }
   if (id==="saga" && hero==="shun") before.push(scene("贴地的锁链","瞬","先让锁链走一遍。我会等对面露出那个真正需要我出手的瞬间。","mirror"));
   if (id==="deathmask" && hero==="shiryu") after.push(scene("等你回来的灯","春丽的声音","灯我还留着。你可以把脚步放慢一点，身边还有能接住你的人。","souls","shunrei"));
   if (id==="aiolia") before.push(
@@ -3597,7 +3667,11 @@ function personalZodiacActs(id,acts) {
     "这次我不会自己翻上去。修罗，把手给我。等雅典娜醒来，我们一起把那一夜讲清楚。","gate","shura"));
   if (id==="shura" && run.lionSacrifice==="shiryu") after.push(scene("带回五老峰的话","修罗",
     "等你回五老峰，替我向紫龙的老师说一声。他在狮子宫守住了同伴。我欠他一句当面的话。","gate","dohko-old"));
-  if (id==="aphro" && hero==="shun") after.push(scene("出手之后","瞬","第一段路，我在等锁链告诉我该不该出手。走到这里我明白了，什么时候发力、什么时候松手，我都能自己决定。","rose"));
+  if (id==="aphro") after.unshift(
+    scene("花与锁链","旁白","花瓣落在链环上。","rose-chain-before"),...andromedaMentorActs,
+    scene("松手","旁白",hero==="shun"?"瞬松开手，锁链落在石阶上。":"风吹落链环上的花瓣。","rose-chain-after")
+  );
+  if (id==="aphro" && hero==="shun") after.push(scene("出手之后","瞬","师父的死，我会记住。刚才我收住锁链，是因为到这里就够了。等雅典娜醒来，请你把那天的事亲口告诉她。","rose"));
   return [...before,...acts,...after];
 }
 const zodiacStoryStates=["zodiac-intro","zodiac-cutscene","zodiac-memory","zodiac-episode"];
@@ -3675,7 +3749,7 @@ function nextZodiacAct() {
   const episode=zodiacRun.episode;
   if (++episode.index>=episode.acts.length) {
     if (zodiacRun.journal) finishJournalPlayback();
-    else if (episode.resumePhase==="phoenix-entry") startZodiacFight();
+    else if (["phoenix-entry","marin-entry"].includes(episode.resumePhase)) startZodiacFight();
     else if (episode.resumePhase==="rescue-swap") zodiacSelection("zodiac-swap");
     else if (episode.resumePhase) continueZodiacDialogue(true);
     else if (zodiacRun.cleared) startZodiacCutscene("dawn");
@@ -3695,13 +3769,12 @@ function advanceZodiacEpisode(dt,elapsed) {
   const episode=zodiacRun.episode;
   const [, ,speech, ,task]=currentZodiacAct();
   const line=typeof speech==="function"?speech(zodiacRun):speech;
-  const readingTime=Math.max(6.5,1.6+String(line).length*.15);
+  const readingTime=line==null || currentZodiacAct()[3].startsWith("rose-chain-")?2.7:Math.max(6.5,1.6+String(line).length*.15);
   episode.time+=elapsed;
   if (task) {
     if (episode.arrival!==null && episode.arrival!==undefined) {
       if (episode.time>=Math.max(episode.arrival+.75,readingTime)) {
-        if (task==="靠近魔铃开始可选试炼" && !zodiacRun.journal) startMarinTrial();
-        else nextZodiacAct();
+        nextZodiacAct();
       }
       return;
     }
@@ -3722,17 +3795,6 @@ function advanceZodiacEpisode(dt,elapsed) {
       playZodiacCue("fire");
     }
   } else if (episode.time>=readingTime) nextZodiacAct();
-}
-function startMarinTrial() {
-  zodiacRun.marinTrial=true;
-  selectCharacter("marin",true);
-  if (selectedCharacter!=="marin") { zodiacRun.marinTrial=false; nextZodiacAct(); return; }
-  reset();
-  wave=zodiacBossWave();
-  foes=[{x:425,y:110,face:-1,hp:45,maxHp:45,flash:0,strike:20,stun:0,dummy:true}];
-  screen("playing");
-  unlockZodiacGuest("marin");
-  showZodiacLines([["魔铃","先往前突进，再回身拉开距离。击破训练靶，就算出师。"]]);
 }
 function startSagittariusMemory() {
   rememberZodiacScene("sagittarius-memory");
@@ -3788,6 +3850,7 @@ function retryZodiacCheckpoint() {
   zodiacRun.geminiDimension=false;
   Object.assign(player,{ultimate:testingFighter()?0:checkpoint.charge,utilityItem:testingFighter()?null:checkpoint.item,bondCooldown:checkpoint.bondCooldown});
   zodiacBoss(checkpoint.phase==="return"?"saga":zodiacHouse(),checkpoint.phase);
+  if (bossScene) bossScene.duration=.65;
   screen("playing");
 }
 function advanceSagittariusMemory(dt,elapsed) {
@@ -3906,11 +3969,7 @@ function enterPlayerDefeat() {
     if (!zodiacRun.practice && zodiacHouse()==="milo" && !zodiacRun.scorpioRelief &&
         [zodiacRun.libraRescued,zodiacRun.libraRescuer].some(id=>id && !zodiacRun.dead.has(id))) {
       zodiacRun.scorpioRelief=true;
-      const pair=[zodiacRun.libraRescuer,zodiacRun.libraRescued].filter(id=>id && !zodiacRun.dead.has(id));
-      startZodiacEpisode(pair.map((id,i)=>[
-        i?"接过战斗":"赶到天蝎宫",presets[id].name,i?"你已经为我们争取到时间。米罗交给我们。":
-          "冰棺已经打开，伤势也稳住了。现在换我们来接这一战。","needle",null,id
-      ]),"rescue-swap");
+      startZodiacEpisode(scorpioReliefActs(zodiacRun),"rescue-swap");
       return;
     }
     if (!zodiacRun.practice) {
@@ -3924,6 +3983,7 @@ function enterPlayerDefeat() {
       zodiacRun.phoenixNext=true;
       zodiacRun.dead.delete("ikki");
       const variant=firstPhoenix?(selectedCharacter==="shun"?"lottery":"mountain"):null;
+      zodiacRun.phoenixVariant=variant;
       startZodiacEpisode(phoenixEntryActs(variant),"phoenix-entry");
       return;
     }
@@ -4588,11 +4648,11 @@ function advanceStaffMove(dt) {
 }
 function useStaffUtility() {
   if (!ariesActionAllowed("item")) return;
-  const bond=Boolean(zodiacRun && !ariesLessonActive());
+  const bond=Boolean(zodiacRun);
   const kind=bond ? zodiacRun.bondSkill || "dash" : player.utilityItem;
-  if (!canStartStaffMove() || !kind || bond && (player.bondCooldown>0 || testingFighter())) return;
+  if (!canStartStaffMove() || !kind || bond && (player.bondCooldown>0 && !trainingUnlimited() || testingFighter())) return;
   const utility=staffUtilities[kind];
-  if (bond) player.bondCooldown=bondCooldowns[kind];
+  if (bond) player.bondCooldown=trainingUnlimited()?0:bondCooldowns[kind];
   else player.utilityItem=null;
   playGameSound(kind==="dash"?"dash":"pickup","utility",.16);
   player.staffInput = null;
@@ -4632,7 +4692,7 @@ function useStaffUtility() {
   advanceAriesLesson("item");
 }
 function updateStaffPickups(oldX,oldY) {
-  if (zodiacRun && !ariesLessonActive()) return;
+  if (zodiacRun) return;
   if (player.utilityItem || !pickups.length) return;
   const dx = player.x-oldX, dy = (player.y-oldY)*1.45;
   const lengthSquared = dx*dx+dy*dy;
@@ -4643,16 +4703,15 @@ function updateStaffPickups(oldX,oldY) {
     pickups.splice(index,1);
     player.utilityItem = item.kind;
     playGameSound("pickup","utility",.16);
-    advanceAriesLesson("pickup");
     const utility = staffUtilities[item.kind];
     effects.push({type:"staff-notice",x:item.x,y:item.y,life:.65,max:.65,color:utility.color,text:"拾取 · "+utility.label});
     return;
   }
 }
-function dropStaffItem(foe, roll=Math.random, guaranteed=false) {
-  if (zodiacRun && !ariesLessonActive()) return;
+function dropStaffItem(foe, roll=Math.random) {
+  if (zodiacRun) return;
   if (foe.ariesDrill) return;
-  if (!guaranteed && roll() >= staffDropChance) return;
+  if (roll() >= staffDropChance) return;
   let ticket = roll()*100;
   for (const [kind,weight] of Object.entries(staffDropWeights)) {
     ticket -= weight;
@@ -4678,9 +4737,7 @@ function settleDefeatedFoes() {
   }
   if (secondCharacter()) {
     for (const foe of rewarded) dropStaffItem(foe);
-    const lastGuard=rewarded.findLast(foe=>foe.sanctuary && !foe.boss && !foe.ariesDrill);
-    if (lastGuard && zodiacHouse() && !zodiacRun.indoor && !foes.length && wave===zodiacWaveCount() &&
-        !testingFighter() && !player.utilityItem && !pickups.length) dropStaffItem(lastGuard,Math.random,true);
+
   }
 }
 function beginStaffInput(key,source="keyboard") {
@@ -4964,7 +5021,7 @@ function useUltimate() {
 }
 const ariesSkillKeys=["j","i"];
 const ariesComboKeys=["ij","il","jl"];
-const ariesRequiredActions=[...ariesComboKeys,"charge","ultimate","pickup","item"];
+const ariesRequiredActions=[...ariesComboKeys,"charge","ultimate","item"];
 function ariesLessonActive() {
   return zodiacHouse()==="mu" && Number.isInteger(zodiacRun.ariesLesson) && zodiacRun.ariesLesson<ariesRequiredActions.length;
 }
@@ -4986,16 +5043,14 @@ function ariesLessonHint() {
     "穆：换一股力量试试，出拳时别让它散掉。\n从二技能划到普攻，再松手。",
     "穆：技能命中会获得奥义点。用技能命中我，攒满四格。"+player.ultimate+"/4",
     "穆：四格已经攒满。点奥义，突破极限！",
-    "穆：走到地上的道具旁，就会自动拾取。",
-    "穆：现在点道具键，使用刚捡到的道具。"
+    "穆：记住同伴交给你的力量。点羁绊键，试一次你选好的羁绊技。释放之后，等它恢复便能再用。"
   ] : [
     "穆：先让小宇宙沿着拳锋流动。\n同时按 J＋I。",
     "穆：稳住气息，让两股力量汇在一起。\n同时按 I＋L。",
     "穆：换一股力量试试，出拳时别让它散掉。\n同时按 J＋L。",
     "穆：技能命中会获得奥义点。用技能命中我，攒满四格。"+player.ultimate+"/4",
     "穆：四格已经攒满。按空格，突破极限！",
-    "穆：走到地上的道具旁，就会自动拾取。",
-    "穆：按 K，使用刚捡到的道具。"
+    "穆：记住同伴交给你的力量。按 K，试一次你选好的羁绊技。释放之后，等它恢复便能再用。"
   ])[zodiacRun.ariesLesson];
 }
 function drawAriesTutorialPrompt() {
@@ -5004,8 +5059,8 @@ function drawAriesTutorialPrompt() {
   byId("tutorial-prompt").hidden=!active;
   if (!active) return;
   const step=zodiacRun.ariesLesson;
-  const titles=landscapeMode ? ["一技能 ↔ 普攻","一技能 ↔ 二技能","二技能 ↔ 普攻","命中穆 · 攒满四格","点击奥义 · 突破极限","靠近道具","点按道具键"] :
-    ["J＋I · 组合技","I＋L · 组合技","J＋L · 组合技","命中穆 · 攒满四格","空格 · 突破极限","靠近道具","K · 使用道具"];
+  const titles=landscapeMode ? ["一技能 ↔ 普攻","一技能 ↔ 二技能","二技能 ↔ 普攻","命中穆 · 攒满四格","点击奥义 · 突破极限","点按羁绊键"] :
+    ["J＋I · 组合技","I＋L · 组合技","J＋L · 组合技","命中穆 · 攒满四格","空格 · 突破极限","K · 释放羁绊技"];
   let title=titles[step], detail;
   if (!movement) detail=ariesLessonHint();
   else if (movement.wave===0) {
@@ -5042,10 +5097,6 @@ function advanceAriesLesson(action) {
     player.ultimate=0;
     zodiacRun.ariesLessonCharge=0;
     for (const skill of ariesSkillKeys) player.cooldown[skill]=0;
-  }
-  if (action==="ultimate") {
-    const direction=player.x<world.playerRight-65?1:-1;
-    pickups.push({kind:"refresh",x:player.x+direction*61,y:player.y});
   }
   if (zodiacRun.ariesLesson===ariesRequiredActions.length) {
     zodiacRun.ariesLessonFinish=.85;
@@ -5330,6 +5381,20 @@ function resolveEnemyStrike(foe,telegraph) {
     }
   }
   if (inRange) {
+    if (telegraph.training && player.dash?.retreat) return false;
+    if (telegraph.training && telegraph.name==="圣剑" && player.utilityArmor>0) {
+      effects.push({type:"staff-notice",x:player.x,y:player.y,life:.8,max:.8,color:"#c4ffe5",text:"天龙霸体 · 承住圣剑"});
+      return true;
+    }
+    if (telegraph.ranged && cancerPillars().some(([pillar,lane])=>Math.abs(lane-y)<20 &&
+        Math.abs(lane-player.y)<20 && (pillar-x)*face>12 && (player.x-pillar)*face>12)) {
+      effects.push({type:"staff-notice",x:player.x,y:player.y,life:.7,max:.7,color:"#ffe4b2",text:"石柱挡住了攻击"});
+      return false;
+    }
+    if (telegraph.training && telegraph.name==="白玫瑰" && !player.dodge) player.practiceWhiteRose ??= 6;
+    if (telegraph.training && telegraph.name==="封印五感") {
+      player.senseSeal=2.6; player.senseSealKey="j"; player.cooldown.i=3;
+    }
     const cover = telegraph.ranged ? terrainAt(player.x,player.y)?.rangedDamage ?? 1 : 1;
     const hpBefore = player.hp;
     const critical = underworldDuel?.caster === "foe" && underworldDuel.foe === foe;
@@ -5385,8 +5450,11 @@ function updateTrainingPartner(foe,dt) {
     foe.swing = .25;
     resolveEnemyStrike(foe,windup);
   } else if (foe.strike <= 0) {
-    foe.windup = {...drill,x:foe.x,y:foe.y,face:foe.face,left:drill.windup,damage:0};
+    foe.windup = {...drill,x:foe.x,y:foe.y,face:foe.face,left:drill.windup,duration:drill.windup,damage:0,training:true};
   }
+}
+function cancerPillars() {
+  return zodiacHouse()==="deathmask" && zodiacRun.indoor && !underworldDuel?[[485,95],[1070,130]]:[];
 }
 function taurusPillars() {
   return [[Math.round(world.width*.30),104],[Math.round(world.width*.71),132]];
@@ -5416,6 +5484,8 @@ function updateBoss(boss, dt) {
       boss.moving=false;
       boss.recovering=boss.counterWindow=boss.hornWindow=1.8;
       shakeOnImpact(9);
+      playZodiacCue("heavy");
+      boss.stun=.35;
       effects.push({type:"staff-notice",x:boss.x,y:boss.y,life:1.35,max:1.35,color:"#fff0bb",text:"巨角撞柱 · 从侧面反击"});
       return;
     }
@@ -5489,6 +5559,7 @@ function finishBossStrike(boss,telegraph) {
   boss.counterWindow=opening ? boss.recovering : 0;
   boss.strike=opening ? .28 : .14;
   if (opening && boss.character==="alde" && telegraph.move?.step) boss.hornWindow=boss.counterWindow;
+  if (opening) playGameSound("pickup","counter-window",.13,1.3);
   if (opening) effects.push({type:"staff-notice",x:boss.x,y:boss.y,life:.95,max:.95,color:"#c0ffe1",text:"露出破绽 · 现在反击"});
 }
 function hitCasios(casios,damage) {
@@ -5670,9 +5741,7 @@ function finishAriesIntroIfReady(oldX,oldY,dt) {
     wave=zodiacBossWave();
     zodiacRun.outdoorCleared=true;
     zodiacBoss("mu");
-    showZodiacLines([["穆","卫兵已经退了。放心，我效忠的是雅典娜。"],
-      ["贵鬼","穆先生，快看，他的圣衣裂了！"],
-      ["穆","圣衣交给我。雅典娜的时间不多了。趁我修补圣衣，你试着提升小宇宙。"]]);
+    showZodiacLines(muRepairLines);
   }
 }
 function movementRequested() {
@@ -5703,6 +5772,7 @@ function update(dt) {
       return;
     }
   }
+  if (player.practiceWhiteRose>0) player.practiceWhiteRose=Math.max(0,player.practiceWhiteRose-dt);
   const oldX = player.x, oldY = player.y;
   const foePositions = (swordFissures.length || zodiacHouse()==="shura" || selectedCharacter==="shura") && !underworldDuel ?
     foes.map(foe=>[foe,foe.x,foe.y]) : [];
@@ -5908,7 +5978,6 @@ function update(dt) {
   updateUnderworld(dt);
   answerGeminiProvocation();
   settleDefeatedFoes();
-  if (zodiacRun?.marinTrial && foes[0]?.hp<=0) { completeChallenge(); return; }
   spaceNpcUnits();
   for (const foe of foes) if (foe.seat) {
     Object.assign(foe,foe.seat,{moving:false,swing:0,reaction:null});
@@ -8445,11 +8514,26 @@ function drawBossArea({shape,x,y,face,range,width=25,wheel,name,move,art,left=0,
     ctx.beginPath();ctx.moveTo(x,center-startHeight);ctx.lineTo(end,center-endHeight);
     ctx.lineTo(end,center+endHeight);ctx.lineTo(x,center+startHeight);ctx.closePath();
     ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=border;ctx.lineWidth=2;ctx.stroke();
+    if (!active && name==="巨角冲") {
+      for(let at=27;at<Math.abs(end-x);at+=34) {
+        const px=x+face*at;
+        line(px-face*8,center-5,px,center,"#fff0c3",1.8);
+        line(px,center,px-face*8,center+5,"#fff0c3",1.8);
+      }
+    }
     if (!active && (name==="巨角冲" || swordCutsTerrain(art) || art==="blade")) {
       const sweep=1-clamp(left/duration,0,1);
       const tip=x+(end-x)*sweep;
       line(x,center,tip,center,art==="shock"?"#ffe0a6":"#f6fff5",2.6);
       ellipse(tip,center,4,2.5,art==="shock"?"#fff1ba":"#ffffff");
+      if (swordCutsTerrain(art)) {
+        const cut=planSwordFissure(art,x,y,face,range,true);
+        if (cut) {
+          const y=floor(cut.y);
+          line(cut.x-cut.wide,y,cut.x+cut.wide,y,"#fff0abc4",3);
+          ellipse(cut.x,y,8,4,"#ffe5a2");
+        }
+      }
     }
   } else {
     const verticalRadius = range*.82/1.45;
@@ -8754,14 +8838,15 @@ function zodiacSkillEffect(art,range,progress,color,radial=false) {
 }
 function drawZodiacStatus(foe) {
   if (foe.rescueGuard>0) ellipse(foe.x,floor(foe.y)-23,30,28,"#ffdca150");
-  if (foe.whiteRose>0) {
+  const roseTimer=foe.whiteRose || foe.practiceWhiteRose;
+  if (roseTimer>0) {
     const y=floor(foe.y)-134;
     ctx.save();
     ctx.font="bold 14px system-ui";
     ctx.textAlign="center";
     rect(foe.x-48,y-16,96,22,"#251b38ed");
     ctx.fillStyle="#fff5ed";
-    ctx.fillText("白玫瑰 "+Math.ceil(foe.whiteRose)+" 秒",foe.x,y);
+    ctx.fillText("白玫瑰 "+Math.ceil(roseTimer)+" 秒",foe.x,y);
     ctx.restore();
   }
   if (foe.crystalWall>0) {
@@ -8797,6 +8882,7 @@ function drawTerrain() {
     "#22151d","#c38560",1.5);
     line(cut.x-cut.wide*.69,y+3,cut.x-cut.wide*.32,y-5,"#a95752",1.1);
     line(cut.x+cut.wide*.2,y+5,cut.x+cut.wide*.74,y-4,"#a95752",1.1);
+    for (const side of [-1,1]) line(cut.x-cut.wide*.57,y+side*(spread+4),cut.x+cut.wide*.64,y+side*(spread+4),"#f7c887",1.3);
   }
   if (isTrainingBattle() || zodiacRun) return;
   const terrain = mapTerrain[selectedMap];
@@ -9095,6 +9181,60 @@ function drawChildhoodFighter(id,x,y,face,reach=0,sore=false,wrapped=false) {
   }
   ctx.restore();
 }
+function drawMentorFigure(x,y,face,chainTeacher) {
+  const dark=chainTeacher?"#172b52":"#422637";
+  const armor=chainTeacher?"#497ea6":"#7a984c";
+  const skin="#c68b69", boot=chainTeacher?"#304d7a":"#3b4e82";
+  ctx.save();
+  ctx.translate(x,y); ctx.scale(face*1.12,1.12);
+  ellipse(0,1,22,5,"#19162486");
+  for (const side of [-1,1]) {
+    line(side*7,-43,side*10,-19,dark,12);
+    line(side*8,-42,side*11,-20,armor,9);
+    line(side*11,-22,side*12,-4,boot,8);
+    line(side*12,-3,side*12+5,-2,boot,7);
+    line(side*13,-70,side*26,-57,chainTeacher?dark:skin,10);
+    line(side*25,-57,side*13,-51,armor,8);
+    if (chainTeacher) {
+      zodiacPlate([[side*9,-77],[side*25,-80],[side*29,-71],[side*21,-65],[side*11,-68]],armor);
+      line(side*11,-33,side*13,-20,"#b9d7e6",1.3);
+    }
+  }
+  zodiacPoly([[-16,-75],[16,-75],[18,-64],[11,-47],[8,-39],[-8,-39],[-13,-52],[-19,-66]],chainTeacher?armor:skin,dark,1.5);
+  if (chainTeacher) line(-15,-47,15,-47,"#a5c7d9",5);
+  if (chainTeacher) {
+    zodiacPlate([[-12,-71],[12,-71],[11,-61],[0,-55],[-10,-60]],"#80a8c2");
+    zodiacPoly([[-12,-84],[-16,-97],[-7,-107],[6,-109],[15,-101],[17,-86],[12,-78],[8,-85],[-5,-79]],"#bd874a",dark,1);
+    ellipse(1,-91,9,10,"#e7b48f");
+    zodiacPlate([[-12,-99],[-7,-111],[1,-100],[11,-109],[13,-99],[6,-93],[1,-96],[-7,-93]],armor);
+    line(-3,-91,5,-92,dark,1.25);
+  } else {
+    zodiacPoly([[-15,-49],[15,-49],[16,-31],[17,-9],[8,-8],[5,-26],[0,-34],[-5,-26],[-8,-8],[-17,-9],[-16,-31]],"#34542e",dark,1.3);
+    for (const side of [-1,1]) {
+      zodiacPoly([[side*3,-45],[side*13,-46],[side*13,-28],[side*15,-15],[side*10,-13],[side*7,-28]],armor,null);
+      line(side*8,-32,side*13,-26,"#9cb368",1.1);
+      zodiacPoly([[side*7,-22],[side*16,-23],[side*17,-5],[side*20,-2],[side*19,1],[side*6,1]],boot,"#192c55",1.2);
+      line(side*7,-21,side*16,-12,"#8194bc",1.6);
+      line(side*16,-20,side*8,-10,"#8194bc",1.4);
+      line(side*5,-64,side*13,-66,"#9f6158",1.2);
+      line(side*2,-57,side*8,-55,"#9f6158",1);
+    }
+    zodiacPoly([[-15,-49],[15,-49],[15,-43],[-15,-43]],"#a8bd6b",dark,1);
+    line(-12,-47,11,-47,"#d4d985",1.2);
+    zodiacPoly([[-16,-84],[-19,-96],[-11,-104],[-15,-112],[-1,-110],[4,-115],[17,-106],[20,-95],[15,-83]],"#dedee8","#696878",1.25);
+    zodiacPoly([[-13,-100],[-5,-104],[4,-102],[13,-100],[12,-85],[6,-79],[-7,-80],[-13,-86]],"#982e35",dark,1.25);
+    for (const side of [-1,1]) {
+      ellipse(side*5,-95,3.1,3.7,"#eab65b");
+      ellipse(side*5,-95,1.6,2.1,"#292635");
+    }
+    zodiacPoly([[-8,-90],[-3,-87],[3,-87],[8,-90],[7,-82],[-7,-82]],"#f2e5c8",dark,.85);
+    for (const x of [-4,0,4]) line(x,-87,x,-83,"#694948",.7);
+    line(-10,-99,-13,-91,"#f09b54",1.2);
+    line(10,-99,13,-91,"#f09b54",1.2);
+    line(-9,-106,8,-110,"#faf2e3",1.2);
+  }
+  ctx.restore();
+}
 function drawZodiacEpisode() {
   const id=zodiacHouse(), episode=zodiacRun.episode;
   const [title,speaker,speech,prop,task,guestOverride]=currentZodiacAct();
@@ -9108,18 +9248,75 @@ function drawZodiacEpisode() {
   const revealing=episode.resumePhase==="return";
   const waking=episode.resumePhase==="awakening";
   const libraVision=id==="dohko" && episode.resumePhase==="boss";
-  if (["marin-boulder","marin-sore","marin-bandage","marin-break","phoenix-lottery","phoenix-mountain","camus-glacier"].includes(prop)) {
+  if (prop.startsWith("rose-chain-")) {
+    drawPalaceInterior("aphro",0);
+    const spread=prop==="rose-chain-after"?clamp(time/1.35,0,1):0;
+    rect(0,0,canvas.width,460,"#1e152a7d");
+    const x=canvas.width*.44,y=239;
+    for(let i=0;i<11;i++) {
+      const chainY=y-i*.8+Math.sin(i*.24)*spread*51;
+      ellipse(x+i*20,chainY,12,4.3,i%2?"#a68eb0":"#dcc0db");
+      ellipse(x+i*20,chainY,8.5,2.2,"#34223b");
+    }
+    zodiacRose(x+112,y-14+spread*59,8,time*.3,"#d94e73");
+    return;
+  }
+  if (prop==="pisces-recognition") {
+    sanctuaryBackdrop();
+    const approach=clamp(time/1.8,0,1);
+    const shunX=343+approach*61;
+    actor({character:"shun",x:shunX,y:110,face:1,moving:approach<1},false,time);
+    const petalX=505-46*approach,petalY=ground-61+approach*59;
+    ellipse(petalX,petalY,4.2,2.2,"#ee7c8b");
+    for (let i=0;i<6;i++) zodiacRose(480+i*13,ground-7-i%3*9,5+i%2, i*.6,"#d84264");
+    if (approach===1) {
+      line(shunX+19,ground-47,474,ground-12,"#ded1e1",1.4);
+      cinemaHalo(486,ground-18,26,"#d36c9155");
+    }
+    cinemaCaption(title,speaker==="旁白"?speech:speaker+"："+speech);
+    return;
+  }
+  if (prop==="andromeda-mentor" || prop==="phoenix-mentor") {
+    const island=prop==="andromeda-mentor";
+    rect(0,0,canvas.width,460,island?"#496b85":"#3e2942");
+    zodiacPoly([[0,284],[120,189],[257,257],[423,124],[584,225],[732,127],[960,262],[960,460],[0,460]],island?"#365669":"#4d3b52",null);
+    rect(0,ground,canvas.width,460-ground,island?"#6c7f87":"#775650");
+    for (let i=0;i<7;i++) line(0,ground+i*16,canvas.width,ground+i*16,island?"#9ba2a8":"#523a40",1);
+    drawMentorFigure(299,ground,1,island);
+    if (island) {
+      drawChildhoodFighter("shun",474,ground,1);
+      rect(641,ground-49,14,49,"#503b3c");
+      const slack=title.includes("松开")?clamp(time*.6,0,1):title.includes("分寸")?1:0;
+      for (let i=0;i<17;i++) {
+        const along=i/16;
+        const x=494+along*153,y=ground-38+Math.sin(along*Math.PI)*slack*26;
+        ellipse(x,y,3.6,i%2?1.8:3,i%2?"#c7c5dd":"#9aa9c5");
+      }
+    } else {
+      const striking=title.includes("裂开");
+      drawChildhoodFighter("ikki",525,ground,-1,striking?clamp((time-1.2)/.6,0,1):0);
+      if (striking && time>1.8) {
+        const reach=clamp((time-1.8)/.7,0,1);
+        line(520,ground,520-70*reach,ground+18*reach,"#312435",3);
+        cinemaHalo(490,ground-17,37*(1-reach),"#f58b6588");
+      }
+    }
+    cinemaCaption(title,speaker+"："+speech);
+    return;
+  }
+  if (["marin-boulder","marin-sore","marin-bandage","marin-break","marin-seika","phoenix-lottery","phoenix-mountain","camus-glacier"].includes(prop)) {
     const paint=(character,px,face,extra={})=>actor({character,x:px,y:110,face,...extra},false,time);
     if (prop.startsWith("marin-")) {
       drawSanctuaryMemoryDay();
-      const hit=prop==="marin-break" && time>=2;
+      const hit=prop==="marin-seika" || prop==="marin-break" && time>=2;
+      const debrisTime=prop==="marin-seika"?1.5:time-2;
       paint("marin",prop==="marin-bandage"?423:295,1,{swing:prop==="marin-bandage"?.12:0});
       const punch=prop==="marin-break"?clamp((time-1.65)/.35,0,1)*(1-clamp((time-2.08)/.3,0,1)):0;
-      drawChildhoodFighter("seiya",prop==="marin-sore"?449:461+8*punch,ground,1,punch,["marin-sore","marin-bandage"].includes(prop),["marin-bandage","marin-break"].includes(prop));
+      drawChildhoodFighter("seiya",prop==="marin-sore"?449:461+8*punch,ground,1,punch,["marin-sore","marin-bandage"].includes(prop),["marin-bandage","marin-break","marin-seika"].includes(prop));
       if (!hit) zodiacPoly([[497,ground],[501,ground-51],[528,ground-70],[563,ground-53],[572,ground]],"#827b7d","#5a5360",2);
       else for(let i=0;i<9;i++) {
-        const px=532+Math.cos(i*2.4)*Math.min(time-2,1.3)*48;
-        const py=ground-8-(i%4)*8*Math.max(0,1-(time-2)/1.5);
+        const px=532+Math.cos(i*2.4)*Math.min(debrisTime,1.3)*48;
+        const py=ground-8-(i%4)*8*Math.max(0,1-debrisTime/1.5);
         rect(px,py,7+i%3*3,6,"#827b7d");
       }
     } else if (prop==="phoenix-lottery") {
@@ -9195,6 +9392,7 @@ function drawZodiacEpisode() {
   if (transfer && episode.index===0) drawGeminiDimension();
   else if (transfer) drawUnknownPalace();
   else if (returning && returnTime<.33) sanctuaryBackdrop(0,true);
+  else if (prop==="dialogue" && !zodiacRun.indoor) sanctuaryBackdrop();
   else if (guestOverride==="marin" && prop!=="eagle-rescue" || guestOverride==="shaina") drawSanctuaryMemoryDay();
   else if (freezing || guestOverride==="saori" || revealing && episode.index>1 || id==="pope" && !episode.resumePhase) sanctuaryBackdrop();
   else drawPalaceInterior(id,0);
@@ -9258,7 +9456,9 @@ function drawZodiacEpisode() {
   if (guestOverride==="saori") {
     drawSaori(432,ground,1.85);
     actor({character:"",x:668,y:110,face:-1,sanctuary:true,soldier:"quick",fallen:true},false,time);
-  } else actor({character:lead,x,y,face:episode.face ?? 1,moving:episode.moving,swing:prop==="libra-path" && episode.arrival!=null && time-episode.arrival<.65?.22:0,fallen:["rescue-swap","phoenix-entry","marin-entry"].includes(episode.resumePhase)},false,time);
+  } else actor({character:lead,x:revealing && episode.index===1?x-158*clamp((time-.3)/1.75,0,1):x,y,
+    face:revealing && episode.index===1?-1:episode.face ?? 1,
+    moving:episode.moving || revealing && episode.index===1 && time>.3 && time<2.05,swing:prop==="libra-path" && episode.arrival!=null && time-episode.arrival<.65?.22:0,fallen:["rescue-swap","phoenix-entry","marin-entry"].includes(episode.resumePhase)},false,time);
   const guest=guestOverride || (freezing?"camus":revealing?(episode.index?"saga":"pope"):
     ["pope","saga","deathmask"].includes(id)?null:id);
   if (libraVision && discovery) {
@@ -9319,7 +9519,9 @@ function drawZodiacEpisode() {
   const name=scriptSpeaker==="闯宫者" ? presets[selectedCharacter].name : scriptSpeaker;
   const lineText=typeof speech==="function" ? speech(zodiacRun) : speech;
   const help=task ? " · "+(episode.arrival!=null?"已到达":task+"（WASD / 摇杆）") : "";
-  cinemaCaption("第 "+(episode.index+1)+" 幕 · "+title+help,name+"："+lineText);
+  if (lineText!=null && !(returning && returnTime>=.33)) {
+    cinemaCaption("第 "+(episode.index+1)+" 幕 · "+title+help,name+"："+lineText);
+  }
 }
 const zodiacFireHours = [11,10,9,8,7,6,5,4,3,2,1,12];
 function zodiacFireCount() {
@@ -9896,8 +10098,7 @@ function drawZodiacCutscene() {
     const step=clamp((t-100.5)/1.25,0,1);
     actor({x:234+step*160,y:110,face:1,sanctuary:true,soldier:"quick",moving:step<1},false,t);
     for (const x of [548,654,760]) actor({x,y:110,face:-1,sanctuary:true,soldier:"quick"},false,t);
-    cinemaCaption("教皇厅外 · 消息传下石阶",step<1?
-      "卫兵走出教皇厅，朝守在台阶上的同伴跑去。":
+    if (step===1) cinemaCaption("教皇厅外 · 消息传下石阶",
       "卫兵：山路解封了！纱织小姐就是真正的雅典娜。把消息传到山脚，让所有人都听见！");
     return;
   }
@@ -9916,21 +10117,101 @@ function drawZodiacCutscene() {
     zodiacRun.geminiOutcome==="combat" && rescued ? presets[rescued].name+"：冰棺合上的时候，我以为你们会丢下我。可你们回来了。":null) : null;
   cinemaCaption(routeWitness?"黎明 · 一路走来的选择":title,routeWitness || lionWitness || (t>=114?farewell:caption.replace(/^闯宫者：/,speaker+"：")));
 }
+function drawDeepSeaPrison(t,pose) {
+  const w=canvas.width, ground=floor(110);
+  const rise=clamp((t-2.8)/3.2,0,1), ebb=clamp((t-6.4)/2.2,0,1);
+  const waterY=ground-7-rise*94+ebb*86;
+  const cavern=ctx.createLinearGradient(0,0,0,460);
+  cavern.addColorStop(0,"#080e1d");
+  cavern.addColorStop(.58,"#11283c");
+  cavern.addColorStop(1,"#102035");
+  rect(0,0,w,460,cavern);
+  zodiacPoly([[0,0],[w,0],[w,95],[854,70],[761,90],[667,52],[520,75],[377,56],[275,96],[126,69],[0,128]],"#0b1524",null);
+  zodiacPoly([[0,113],[136,75],[192,141],[151,239],[206,315],[122,414],[0,460]],"#152334","#253a4b",2);
+  zodiacPoly([[w,67],[851,77],[802,137],[822,231],[783,302],[886,420],[w,438]],"#1a2a3a","#314452",2);
+
+  const chamber=ctx.createLinearGradient(0,123,0,ground);
+  chamber.addColorStop(0,"#071321");
+  chamber.addColorStop(1,"#184350");
+  rect(500,103,255,ground-103,chamber);
+  for (let row=0;row<7;row++) {
+    const y=112+row*31;
+    line(505,y,749,y+3,"#34505a",1);
+    for(let x=517+(row%2)*19;x<749;x+=49) line(x,y,x-7,y+28,"#0b2331",1);
+  }
+  zodiacPoly([[0,ground],[413,ground],[510,ground-15],[756,ground-15],[w,ground+26],[w,460],[0,460]],"#263c4a",null);
+  for (let i=0;i<5;i++) line(0,ground+i*19,489-i*27,ground+i*19,"#354c59",1.2);
+  for (const [x,y] of [[534,105],[583,90],[676,91],[736,106]]) {
+    line(x,y,x+12,y+27,"#667d83",1.2);
+  }
+  const shaft=ctx.createLinearGradient(0,58,0,ground);
+  shaft.addColorStop(0,"#7edee478");
+  shaft.addColorStop(1,"#7edee400");
+  zodiacPoly([[696,59],[725,60],[808,ground],[584,ground]],shaft,null);
+
+  if (t<6.7) pose("saga",636,-1,{corrupted:true});
+  if (t<8.7) pose("saga",364,1);
+  else {
+    cinemaHalo(364,ground-81,62,"#6a4f9175");
+    pose("saga",364,1);
+  }
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(481,128,298,ground-111);
+  ctx.clip();
+  const tide=ctx.createLinearGradient(0,waterY,0,ground+22);
+  tide.addColorStop(0,"#4c9aa4b5");
+  tide.addColorStop(1,"#1a485dce");
+  ctx.beginPath();
+  ctx.moveTo(481,ground+22);
+  for (let x=481;x<=789;x+=8) ctx.lineTo(x,waterY+Math.sin(x*.073+t*3)*3);
+  ctx.lineTo(789,ground+22);
+  ctx.closePath();
+  ctx.fillStyle=tide;ctx.fill();
+  for(let i=0;i<11;i++) {
+    const x=491+(i*39+t*18)%280, y=waterY+(i*17)%Math.max(8,ground-waterY+14);
+    line(x,y,x+10+i%4*5,y-1,"#9ed2d275",1.35);
+  }
+  ctx.restore();
+
+  for(const x of [492,758]) {
+    zodiacPoly([[x-13,ground+12],[x+17,ground+12],[x+15,110],[x+8,92],[x-10,94]],"#3b505a","#172633",2);
+    for(let row=0;row<6;row++) line(x-10,119+row*40,x+13,117+row*40,"#233746",1.6);
+    line(x-8,104,x-9,ground+8,"#697c7f",1.5);
+  }
+  zodiacPoly([[488,115],[501,80],[551,58],[699,58],[754,82],[774,115],[750,124],[730,103],[688,89],[558,89],[518,106],[510,124]],
+    "#455760","#1c2b36",2);
+  for(const x of [516,551,586,621,656,691,726,749]) {
+    line(x,105,x-2,ground+2,"#1a2733",8);
+    line(x-2,106,x-4,ground+1,"#64777b",1.65);
+    if (x===586 || x===726) line(x,230,x-1,249,"#9b6a4d",2);
+  }
+  for(const y of [137,281]) {
+    line(507,y,752,y,"#23323c",7);
+    line(507,y-2,752,y-2,"#748183",1.25);
+    for(const x of [521,586,656,726]) ellipse(x,y,2.1,2.1,"#9b8974");
+  }
+  const lockX=620;
+  rect(lockX-7,216,15,16,"#74564d");
+  ellipse(lockX,224,2,2.7,"#241f26");
+  if (t>=8.7) {
+    for (let i=0;i<7;i++) {
+      const x=640+i*9,y=ground-10+Math.sin(i*.9)*5;
+      ellipse(x,y,5,2.5,"#879da0");
+      ellipse(x,y,2.9,1.25,"#24424c");
+    }
+  }
+  for(let i=0;i<13;i++) {
+    const x=82+(i*73)%770, y=92+(i*57+t*(5+i%3))%255;
+    ellipse(x,y,1+i%2*.5,1,"#8ed0d23a");
+  }
+}
 function drawSagaConfessionMemory(t) {
   const ground=floor(110);
   const pose=(character,x,face,extra={})=>actor({character,x,y:110,face,...extra},false,t);
   if (t<16) {
-    rect(0,0,canvas.width,460,"#111d32");
-    const swell=24*Math.sin(t*.7);
-    rect(0,ground-26+swell,canvas.width,150,"#244a65");
-    for (const x of [562,600,638,676,714]) line(x,96,x,ground,"#788aa1",6);
-    line(542,96,737,96,"#93a1b4",6);
-    ctx.save();
-    ctx.globalAlpha=1-clamp((t-5)/4,0,1);
-    pose("saga",650,-1,{corrupted:true});
-    ctx.restore();
-    pose("saga",353,1);
-    if (t>=9) cinemaHalo(350,ground-92,64,"#aa53c084");
+    drawDeepSeaPrison(t,pose);
     cinemaCaption("往事第一幕 · 深海牢笼",t<7.5?
       "撒加：我把双胞胎弟弟加隆关进了深海牢笼。他一心要夺取圣域。我当时想，只要关住他，一切就能结束。":
       "撒加：可潮水退去，他失踪了。我以为是我害死了他。那份罪疚撕裂了我。从那以后，我心里有了另一个声音。");
@@ -10233,12 +10514,13 @@ function sceneTimeline() {
   }
   if (state==="zodiac-episode") {
     const [title,,,prop]=currentZodiacAct() || [];
+    if (prop==="andromeda-mentor" || prop==="phoenix-mentor") return prop;
     if (prop==="lushan-waterfall") return "lushan-memory";
     if (prop.startsWith("marin-")) return "marin-training";
     if (["phoenix-lottery","phoenix-mountain","camus-glacier"].includes(prop)) return prop;
     if (prop?.startsWith("lion-")) return "lion-memory";
     if (prop?.startsWith("casios-") && prop!=="casios-farewell") return "casios-memory";
-    if (title?.includes("回忆") || ["圣域旧训练场","像姐姐那样","师徒试炼"].includes(title)) return "guest-memory";
+    if (title?.includes("回忆")) return "guest-memory";
   }
   return "present";
 }
@@ -10348,7 +10630,8 @@ function drawScene() {
       zodiacRose(field.x+Math.cos(phase)*field.radius*(.25+i*.05),y+Math.sin(phase)*13,5,phase,"#d83258");
     }
   }
-  if (zodiacHouse()==="alde" && zodiacRun.indoor) for (const [x,y] of taurusPillars()) {
+  const coverPillars=zodiacHouse()==="alde" && zodiacRun.indoor?taurusPillars():cancerPillars();
+  for (const [x,y] of coverPillars) {
     const base=floor(y);
     palaceColumn(x,base-87,base,"#9e837a","#634c5c");
     ellipse(x,base,24,6,"#e8b27b65");
@@ -10642,10 +10925,12 @@ function drawScene() {
   comboHint.textContent = staffHint;
   comboHint.hidden = !staffHint;
   const itemStatus = byId("staff-item");
-  const bondKind=zodiacRun && !ariesLessonActive() && !testingFighter()?zodiacRun.bondSkill || "dash":null;
+  const bondKind=zodiacRun && !testingFighter()?zodiacRun.bondSkill || "dash":null;
   const heldItem=secondCharacter()?staffUtilities[bondKind || player.utilityItem]:null;
   const bondBoss=foes.find(foe=>foe.boss && foe.hp>0);
   const bondHint=player.bondCooldown>0 || !bondKind ? "" :
+    isTrainingBattle() && trainingPartner==="white-rose" && bondKind==="dash"?" · 预警出现后横移":
+    isTrainingBattle() && trainingPartner==="excalibur" && bondKind==="armor"?" · 蓄势时释放霸体":
     bondKind==="dash" && bondBoss?.windup?.move?.whiteRose?" · 离开白玫瑰射线":
     bondKind==="refresh" && player.senseSeal>0?" · 刷新仍可用的技能":
     bondKind==="armor" && bondBoss?.character==="shura" && bondBoss.windup?" · 霸体抢回安全位置":
@@ -10678,10 +10963,6 @@ function drawScene() {
   }
   const wheel = activeVirgoRealm();
   const revival = player.phoenixRevival || 0;
-  const outdoorSupply=Boolean(zodiacRun && ariesLessonActive() && !zodiacRun.indoor && !testingFighter());
-  const supplyHint=outdoorSupply && !heldItem && pickups.length ?
-    "靠近地上的道具自动拾取，可留到宫内用。" :
-    outdoorSupply && foes.some(foe=>foe.sanctuary && !foe.ariesDrill) ? "击败卫兵有机会获得一次性 K 道具。" : "";
   const outdoorLesson=!geminiOutdoor() && !zodiacRun?.indoor && !zodiacRun?.outdoorCleared ?
     (zodiacHouse()==="dohko" && !zodiacRun.frozenFighter ? "击败枪兵，再进宫接受童虎的考验。" : zodiacApproach[zodiacHouse()]?.drill) : "";
   const needles=zodiacHouse()==="milo" && zodiacRun?.indoor;
@@ -10693,14 +10974,14 @@ function drawScene() {
     byId("tutorial-action").textContent="走向雅典娜神像 · 取得神盾";
     byId("tutorial-detail").textContent="同伴守住大殿。把盾带给山脚下的纱织。";
   }
-  terrainStatus.hidden = !outdoorLesson && !supplyHint && !needles && !plantedRose && !underworldDuel && !wheel && !revival && !terrain && !roseSlow && !rosePoison && !relic && !aquariusFrost();
+  terrainStatus.hidden = !outdoorLesson && !needles && !plantedRose && !underworldDuel && !wheel && !revival && !terrain && !roseSlow && !rosePoison && !relic && !aquariusFrost();
   terrainStatus.textContent = needles ? (needleCount>=12?"危险 · ":"")+"猩红毒针 "+needleCount+"/15 · 可引爆印记 "+(player.scarletMarks || 0) :
-    underworldDuel ? "黄泉比良坂 · "+Math.ceil(underworldDuel.left*10)/10+" 秒 · 巨蟹必定暴击，对手无法暴击" :
+    underworldDuel ? "黄泉比良坂 · "+Math.ceil(underworldDuel.left*10)/10+" 秒 · 无掩体，留位移躲积尸气" :
     wheel ? "天舞宝轮 · "+(virgoBossRealm()?"沙加二阶段":Math.ceil(wheel)+" 秒")+" · 沙加技能冷却减半" :
     revival ? "凤凰涅槃 · "+Math.ceil(revival)+" 秒 · 致命伤时满血复活" : rosePoison ? "魔宫玫瑰 · 中毒 "+Math.ceil(player.rosePoison*10)/10+" 秒" :
     plantedRose ? "红玫瑰花地 · 离开亮边可停止地形伤害" :
     roseSlow ? "魔宫玫瑰 · 减速并持续掉血" : relic ? relic.title+" · "+relic.note :
-    (outdoorSupply && !heldItem && pickups.length ? supplyHint : outdoorLesson || supplyHint) ||
+    outdoorLesson ||
     (aquariusFrost() ? "水瓶宫冻气 · 移动 −8% · 冷却 +15%" : terrain ? terrain.name+" · "+terrain.description : "");
   byId("boss-hud").hidden = !boss || zodiacHouse()==="mu" && !zodiacRun.ariesDuel;
   if (boss) {
@@ -10739,12 +11020,14 @@ function drawScene() {
       button.classList.toggle("ultimate-ready",false);
       if (compact) {
         const tag = button.querySelector(".tap-kind");
+        const caption=button.querySelector("b");
+        if (caption) caption.textContent=zodiacRun?"羁绊":"道具";
         if (tag) tag.textContent = heldItem?.label || "";
         compact.textContent = readiness;
       } else {
-        button.querySelector("span").textContent = heldItem?.name || "道具";
+        button.querySelector("span").textContent = heldItem?.name || (zodiacRun?"羁绊技":"道具");
       }
-      button.setAttribute("aria-label",heldItem?.name || "道具，待拾取");
+      button.setAttribute("aria-label",heldItem?.name || (zodiacRun?"羁绊技":"道具，待拾取"));
     } else if (key === "o" || key === "space") {
       button.classList.toggle("ultimate-ready",ready);
       button.toggleAttribute("data-cooling",!ready);
@@ -10807,7 +11090,7 @@ function frame(now) {
     zodiacRun.storyTime += dt;
   } else if (state === "zodiac-cutscene") {
     const scene = zodiacRun.cutscene;
-    if (scene.kind==="dawn" && !zodiacRun.journal && !scene.dispatch && scene.elapsed<151 && scene.elapsed+elapsed>=151) {
+    if (scene.kind==="dawn" && (!zodiacRun.journal || zodiacRun.preview) && !scene.dispatch && scene.elapsed<=151 && scene.elapsed+elapsed>=151) {
       scene.elapsed=151;
       scene.dispatch={active:true,x:573,face:1,moving:false};
       syncTouchControls();
@@ -11023,10 +11306,60 @@ function updateCinemaNavigator() {
     total=5;
     canGoBack=Boolean(zodiacRun.memory.history?.length);
   }
+  updateCinemaChapterPicker(timeline,index,total);
   const label=total?"第 "+(index+1)+" / "+total+" 幕":"";
   if(counter.textContent!==label) counter.textContent=label;
   back.disabled=!canGoBack;
 }
+const dawnChapterNames={0:"举起神盾",4:"光照山脚",8:"雅典娜醒来",12:"山脚的伤员",18:"黄金圣斗士苏醒",
+  38:"撒加自述",44:"深海牢笼",60:"老教皇遇刺",75:"追杀的命令",90:"封山令",100:"当年的孩子",118:"黄金箭",
+  131:"放下权杖",146:"神像下告别",151:"传令台",152.5:"厅外传话",155:"山道传令",156:"修罗道歉",166:"黎明告别"};
+const memoryChapters=[["rescue","带走雅典娜"],["escape","教皇追击"],["inscribe","刻下遗言"],["discovery","山道上的游客"],["handover","临终托付"]];
+function updateCinemaChapterPicker(timeline,index,total) {
+  const select=byId("cinema-chapter");
+  select.hidden=!zodiacRun?.preview || !total;
+  if (select.hidden) { select.chapterKey=null; return; }
+  let names;
+  if (state==="zodiac-episode") names=zodiacRun.episode.acts.map(act=>act[0]);
+  else if (state==="zodiac-memory") names=memoryChapters.map(([,name])=>name);
+  else if (state==="zodiac-intro") names=[...zodiacPrologue.map(([,title])=>title),"圣域伏击","黄金箭","十二团火"];
+  else names=timeline.beats.map((beat,i)=>zodiacRun.cutscene.kind==="dawn"?dawnChapterNames[beat] || "第 "+(i+1)+" 幕":"第 "+(i+1)+" 幕");
+  const key=JSON.stringify(names);
+  if (select.chapterKey!==key) {
+    select.chapterKey=key;
+    select.textContent="";
+    names.forEach((name,i)=>{
+      const option=document.createElement("option");
+      option.value=String(i);
+      option.textContent=name;
+      select.append(option);
+    });
+  }
+  select.value=String(index);
+}
+byId("cinema-chapter").onchange=event=>{
+  if (!zodiacRun?.preview) return;
+  const index=Number(event.target.value), timeline=cinemaTimeline();
+  if (timeline) {
+    const at=timeline.beats[index];
+    if (at==null) return;
+    if (state==="zodiac-intro") zodiacRun.intro=at;
+    else {
+      zodiacRun.cutscene.elapsed=at;
+      delete zodiacRun.cutscene.dispatch;
+    }
+  } else if (state==="zodiac-episode" && zodiacRun.episode.acts[index]) {
+    zodiacRun.episode.index=index;
+    resetZodiacAct();
+  } else if (state==="zodiac-memory" && memoryChapters[index]) {
+    startSagittariusMemory();
+    if (index>=2) zodiacRun.memory.scars=sagittariusArmorLoss.length;
+    if (index>0) changeSagittariusAct(zodiacRun.memory,memoryChapters[index][0],index===1?105:canvas.width*(index===2?.24:.68));
+  }
+  zodiacRun.musicSeek=true;
+  syncTouchControls();
+  draw();
+};
 function stepCinemaBack() {
   const timeline=cinemaTimeline();
   if (timeline) {
@@ -11161,11 +11494,15 @@ const zodiacProgressKey="zodiac-campaign-progress";
 const zodiacCarryKeys=["frozenFighter","libraReserve","bondSkill","phoenixJoined","scorpioRelief","lionSacrifice","casiosSacrifice","lionRescued","libraRescued","libraRescuer","returnedFighterSpoke",
   "aiolosRemembrance","geminiOutcome"];
 const zodiacJournalKey="zodiac-story-journal";
+const muRepairLines=[["穆","卫兵已经退了。放心，我效忠的是雅典娜。"],
+      ["贵鬼","穆先生，快看，他的圣衣裂了！"],
+      ["穆","圣衣交给我。雅典娜的时间不多了。趁我修补圣衣，你试着提升小宇宙。"]];
 const zodiacJournalTitles={
-  intro:"黄金箭与火钟",farewell:"战后剧情","taurus-horn":"击断金牛之角","libra-freeze":"卡妙的冰棺",
+  intro:"黄金箭与火钟",entry:"入宫剧情",farewell:"战后剧情","taurus-horn":"击断金牛之角","libra-freeze":"卡妙的冰棺",
   "gemini-transfer":"异次元之后","libra-rescue":"切开冰棺","lion-rescue":"卡西欧士挡下最后一击",
   "sagittarius-memory":"艾俄洛斯的回忆",inscription:"射手宫遗言",awakening:"沙加睁眼",
-  return:"教皇揭面",boss:"守宫者现身",dawn:"神盾与黎明"
+  return:"教皇揭面",boss:"守宫者现身",dawn:"神盾与黎明",
+  "marin-entry":"魔铃救援","phoenix-entry":"一辉救援","rescue-swap":"天蝎宫 · 同伴接战"
 };
 let zodiacJournal=[];
 function readZodiacJournal() {
@@ -11178,7 +11515,7 @@ function readZodiacJournal() {
 function rememberZodiacScene(kind) {
   if (!zodiacRun || zodiacRun.practice || zodiacRun.journal || !zodiacJournalTitles[kind]) return;
   const story={};
-  for (const flag of [...zodiacCarryKeys,"frozenFighter","taurusHorn","peacefulGemini","cancerVoice"]) {
+  for (const flag of [...zodiacCarryKeys,"frozenFighter","taurusHorn","peacefulGemini","cancerVoice","phoenixVariant"]) {
     if (zodiacRun[flag]) story[flag]=zodiacRun[flag];
   }
   const entry={kind,stage:zodiacRun.stage,hero:selectedCharacter,story,dead:[...zodiacRun.dead]};
@@ -11200,13 +11537,19 @@ function zodiacPreviewEntries() {
     kind,stage:zodiacStages.indexOf(house),hero,story,title,dead:[]
   });
   const interludes=Object.keys(zodiacInterludes).map(key=>{
-    const [house,kind]=key.split(":");
-    return entry(house,kind,house==="dohko" && kind==="boss"?"shiryu":"seiya",
-      ["libra-freeze","gemini-transfer","boss"].includes(kind) && (house==="saga" || house==="dohko")?{frozenFighter:"hyoga"}:{},
-      house==="dohko" && kind==="boss"?"童虎幻影 · 由老年至青年":null);
+    const [house,kind,variant]=key.split(":");
+    if (house==="dohko" && kind==="boss") return variant?
+      entry(house,kind,"shiryu",{geminiOutcome:"peace"},"童虎幻影 · 无冰棺的试炼"):
+      entry(house,kind,"shiryu",{frozenFighter:"hyoga"},"童虎幻影 · 殿中的冰棺");
+    const frozen=["libra-freeze","gemini-transfer"].includes(kind);
+    return entry(house,kind,frozen?"hyoga":"seiya",frozen?{frozenFighter:"hyoga"}:{});
+
   });
   return [
     entry("mu","intro"),
+    entry("aphro","entry","shun",{},"入宫 · 瞬认出玫瑰"),
+    entry("aphro","andromeda-mentor","shun",{},"师徒回忆 · 瞬与亚路比奥尼"),
+    entry("mu","phoenix-mentor","ikki",{},"师徒回忆 · 一辉与古鲁迪"),
     entry("mu","marin-entry","seiya",{},"魔铃救援 · 星矢碎石训练"),
     entry("mu","phoenix-entry","shun",{phoenixVariant:"lottery"},"一辉救援 · 替瞬前往死亡皇后岛"),
     entry("mu","phoenix-entry","seiya",{phoenixVariant:"mountain"},"一辉救援 · 四小强山中合战"),
@@ -11221,6 +11564,10 @@ function zodiacPreviewEntries() {
     entry("aiolos","sagittarius-memory","seiya",{memoryStart:"discovery"},"回忆 · 山道上的游客"),
     entry("aiolos","sagittarius-memory","seiya",{memoryStart:"handover"},"回忆 · 托付城户光政"),
     entry("aiolos","inscription"),
+    entry("camus","boss","hyoga",{},"卡妙 · 水瓶宫的挑战"),
+    entry("milo","rescue-swap","seiya",{libraRescued:"hyoga",libraRescuer:"shiryu"},"天蝎宫 · 同伴回来接战"),
+    entry("dohko","farewell","shiryu",{geminiOutcome:"peace"},"战后 · 五老峰与天秤之剑开路"),
+    entry("alde","farewell","seiya",{taurusHorn:true},"战后 · 断角放行"),
     entry("camus","boss","hyoga",{libraRescued:"hyoga",libraRescuer:"shiryu"},"卡妙 · 破棺之后"),
     ...Object.keys(zodiacEpisodes).map(house=>entry(house,"farewell",{
       deathmask:"shiryu",shaka:"ikki",dohko:"shiryu",milo:"hyoga",camus:"hyoga",aphro:"shun"
@@ -11230,6 +11577,11 @@ function zodiacPreviewEntries() {
     }[house])),
     entry("saga","farewell","shun",{peacefulGemini:true},"战后 · 和平通过"),
     entry("shura","farewell","shiryu",{},"战后 · 紫龙与修罗"),
+    entry("shura","farewell","seiya",{lionSacrifice:"shiryu"},"战后 · 紫龙的旧影与带回五老峰的话"),
+    ...zodiacStages.filter(house=>house!=="mu").map(house=>entry(house,"live-entry","seiya",{},"入宫对话")),
+    ...zodiacStages.filter(house=>!["mu","dohko","camus"].includes(house)).map(house=>entry(house,"live-boss",house==="aphro"?"shun":"seiya",{},house==="aphro"?"交战前对话 · 瞬质问阿布罗狄":"交战前对话")),
+    entry("mu","live-mu","seiya",{},"穆与贵鬼 · 修补圣衣"),
+    entry("aiolia","live-lion-revival","seiya",{},"狮子宫 · 教皇的低语"),
     entry("pope","dawn","seiya",{geminiOutcome:"peace",casiosSacrifice:true,lionRescued:"seiya"},"神盾与黎明 · 双子宫和平路线"),
     entry("pope","dawn","seiya",{geminiOutcome:"combat",casiosSacrifice:true,lionRescued:"seiya",libraRescued:"hyoga",libraRescuer:"shiryu"},"神盾与黎明 · 天秤宫救援路线")
   ].sort((a,b)=>a.stage-b.stage);
@@ -11271,11 +11623,24 @@ function replayZodiacJournal(entry,preview=false) {
   }
   else if (Object.hasOwn(zodiacCutsceneLengths,kind)) startZodiacCutscene(kind);
   else if (kind==="farewell") startZodiacEpisode();
+  else if (kind==="entry" && zodiacHouse()==="aphro") {
+    zodiacRun.indoor=false;
+    startZodiacEpisode(piscesArrivalActs,kind);
+  }
+  else if (kind==="andromeda-mentor") startZodiacEpisode(andromedaMentorActs,kind);
+  else if (kind==="phoenix-mentor") startZodiacEpisode(phoenixMentorActs,kind);
   else if (kind==="marin-entry") startZodiacEpisode(marinEntryActs(),kind);
   else if (kind==="phoenix-entry") startZodiacEpisode(phoenixEntryActs(story.phoenixVariant),kind);
+  else if (kind==="rescue-swap") startZodiacEpisode(scorpioReliefActs(zodiacRun),kind);
+  else if (kind.startsWith("live-")) {
+    zodiacRun.dialogue=kind.slice(5);
+    if (kind==="live-entry") zodiacRun.indoor=false;
+    const lines=kind==="live-mu"?muRepairLines:zodiacDialoguePages().flat();
+    startZodiacEpisode(lines.map(([speaker,line])=>[entry.title||"剧情对话",speaker,line,"dialogue"]),kind);
+  }
   else {
     const house=zodiacHouse();
-    const acts=house==="camus" && kind==="boss" ? camusReckoningActs() : zodiacInterludes[house+":"+kind];
+    const acts=house==="camus" && kind==="boss" ? camusReckoningActs() : zodiacInterludes[house+":"+kind+(house==="dohko" && kind==="boss" && !story.frozenFighter?":trial":"")];
     if (acts) startZodiacEpisode(acts,kind);
     else finishJournalPlayback();
   }
@@ -11420,6 +11785,16 @@ function drawZodiacMap(replay) {
     button.onclick=()=>chooseZodiacPalace(index);
     field.append(button);
   }
+  const progress=readZodiacProgress(), story=progress?.story || {};
+  const frozen=story.frozenFighter, fallen=new Set(progress?.dead || []);
+  const away=current===zodiacStages.indexOf("milo") && !story.scorpioRelief?[story.libraRescued,story.libraRescuer].filter(Boolean):[];
+  const names=list=>list.map(id=>presets[id]?.name).filter(Boolean).join("、");
+  const available=[...zodiacBronze.filter(id=>id!=="ikki" || story.phoenixJoined || zodiacGuestUnlocks.has(id)),
+    ...(zodiacGuestUnlocks.has("marin")?["marin"]:[]),...(zodiacUnlocked?zodiacGold:[])].filter(id=>!fallen.has(id) && id!==frozen && !away.includes(id));
+  const roster=byId("zodiac-map-roster");
+  roster.hidden=replay;
+  roster.textContent=["可出战："+(names(available)||"无"),frozen?"冰封："+names([frozen]):"",away.length?"暂离："+names(away):"",
+    fallen.size?"已阵亡："+names([...fallen]):"","羁绊技："+staffUtilities[story.bondSkill || "dash"].name].filter(Boolean).join(" ｜ ");
   byId("zodiac-map-message").textContent=replay?"选择宫殿，直接进入选人。":
     "选择"+zodiacRoster[zodiacStages[current]][1]+(current?"继续闯关。":"开始闯关。")+" 每宫结束后自动保存。";
 }
@@ -11484,6 +11859,11 @@ byId("training-partner").onchange = event => {
 };
 byId("pause").onclick=pause;
 byId("zodiac-checkpoint").onclick=retryZodiacCheckpoint;
+byId("training-reset").onclick=()=>{
+  if (state!=="paused" || !isTrainingBattle()) return;
+  reset();
+  screen("playing");
+};
 byId("return-to-setup").onclick = () => {
   if (zodiacRun?.replay) { returnToZodiacStagePicker(); return; }
   if (zodiacRun?.practice && state === "paused") {
@@ -11603,6 +11983,11 @@ window.addEventListener("keydown",event=>{
     return;
   }
   if(event.ctrlKey||event.altKey||event.metaKey) return;
+  if (["zodiac-ready","zodiac-swap"].includes(state) && zodiacRun?.pickerStep==="bond" && /^Digit[1-5]$/.test(event.code)) {
+    event.preventDefault();
+    byId("bond-"+Object.keys(bondCooldowns)[Number(event.code.at(-1))-1]).onclick();
+    return;
+  }
   if(event.target?.closest?.("input, textarea, select, [contenteditable=true]")) return;
   if (isZodiacStory() && event.code==="Space") {
     event.preventDefault();
