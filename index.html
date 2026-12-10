@@ -519,7 +519,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
   <label><input id="music-sfx-mute" type="checkbox"> 音效静音</label>
   
 </details>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.159</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.161</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="arena" id="game-arena" tabindex="-1">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <path id="zodiac-sign-0" d="M-9-3C-13-14 0-14 0 9C0-14 13-14 9-3"/>
@@ -605,7 +605,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
     <span id="wave">波次 1 / 3 · 剩余 3</span>
     <span id="terrain-status" hidden></span>
     <span id="coords">X 160　Y 110</span>
-    <span class="build-version arena-version" data-build-version>v1.1.159</span>
+    <span class="build-version arena-version" data-build-version>v1.1.161</span>
     <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
   </div>
 </div>
@@ -1076,8 +1076,8 @@ function appendFighterDescription(button,id) {
   button.append(description);
 }
 const zodiacStages = [...zodiacGold,"pope"];
-const zodiacBossHealth = {mu:252,alde:322,saga:326,deathmask:350,aiolia:384,shaka:352,dohko:404,milo:374,
-  aiolos:430,shura:412,camus:426,aphro:448,pope:432,shakaAwakened:330};
+const zodiacBossHealth = {mu:252,alde:322,saga:300,deathmask:315,aiolia:390,shaka:315,dohko:365,milo:370,
+  aiolos:410,shura:396,camus:470,aphro:408,pope:455,popeCorrupted:560,shakaAwakened:430};
 const zodiacEmblems = ["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓","♊"];
 const athenaStatueX = 702;
 const geminiWestExtension = 960;
@@ -2064,20 +2064,23 @@ function zodiacSelectable() {
 }
 const positioningBossPatterns = {
   alde:[
-    ["巨角冲","lane",235,25,false,21,false,"shock",{step:78}],
-    ["巨型号角","lane",280,22,false,26,false,"shock"]
+    ["巨角冲","lane",235,21,false,21,false,"shock",{step:78}],
+    ["巨型号角","lane",280,18,false,26,false,"shock"]
   ],
   shura:[
     ["圣剑裂地","lane",260,24,false,18,false,"sword"],
-    ["弧步横断","fan",245,24,false,45,false,"sword-arc"]
+    ["弧步横断","fan",245,25,false,45,false,"sword-arc"]
   ]
 };
 const zodiacBossPressure = {
-  saga:{damage:[16,19,22],interval:[.60,.43]},
-  deathmask:{damage:[19,20,21],speed:[136,144],interval:[.62,.45]},
-  aphro:{interval:[.84,.63]},
-  aiolia:{damage:[19,23,27],range:[240,400,420],speed:[140,160],interval:[.50,.38]},
-  aiolos:{damage:[18,21,24,27,27,31],interval:[.61,.45],standoff:112,retreatSpeed:122,fanReach:345}
+  saga:{damage:[15,18,21],interval:[.66,.50]},
+  deathmask:{damage:[17,18,20],speed:[125,138],interval:[.72,.53]},
+  aphro:{interval:[.88,.67]},
+  dohko:{interval:[.76,.56]},
+  milo:{interval:[.74,.54]},
+  camus:{damage:[24,19,34],interval:[.54,.40]},
+  aiolia:{damage:[19,24,28],range:[240,400,420],speed:[140,160],interval:[.50,.38]},
+  aiolos:{damage:[18,20,22,25,25,29],interval:[.66,.48],standoff:112,retreatSpeed:122,fanReach:345}
 };
 function zodiacBoss(id,phase="initial") {
   zodiacRun.indoor = true;
@@ -2093,18 +2096,18 @@ function zodiacBoss(id,phase="initial") {
     ["milo","aiolos","shura","aphro"].includes(id) ? [kit.first,kit.second,...kit.chords,ultimateSkills[id]] :
       [kit.first,kit.second,ultimateSkills[id]];
   const patterns = id==="pope" && !afterTransformation ? [
-    ["敕令 · 幻影封路","target",91,17,true,24,false,"galaxy",{papalDecoy:true}],
-    ["敕令 · 夹击","cross",210,21,true,24,false,"mind",{papalDecoy:true}],
-    ["镜座审判","annulus",163,24,false,55,false,"galaxy"]
-  ] : id==="pope" && afterTransformation ? [
-    ["银河星爆","fan",368,26,true,63,false,"galaxy"],
-    ["异次元拳","lane",282,30,true,28,false,"galaxy"],
-    ["双子震爆","ring",142,29,false,28,false,"galaxy"]
+    ["敕令 · 幻影封路","target",105,21,true,24,false,"galaxy",{papalDecoy:true}],
+    ["敕令 · 夹击","cross",225,24,true,24,false,"mind",{papalDecoy:true}],
+    ["镜座审判","annulus",176,27,false,55,false,"galaxy"]
+  ] : afterTransformation ? [
+    ["银河星爆","fan",390,29,true,63,false,"galaxy"],
+    ["异次元拳","lane",300,32,true,28,false,"galaxy"],
+    ["双子震爆","ring",150,30,false,28,false,"galaxy"]
   ] : awakened ? [
-    ["封印五感","target",96,20,false,undefined,true,"wheel"],
-    ["六道轮回 · 裂线","cross",225,23,false,22,false,"wheel"],
-    ["莲华障 · 空轮","annulus",172,24,false,64,false,"wheel"],
-    ["法界天光","lane",390,22,true,35,false,"stars"]
+    ["封印五感","target",106,27,false,undefined,true,"wheel"],
+    ["六道轮回 · 裂线","cross",235,29,false,22,false,"wheel"],
+    ["莲华障 · 空轮","annulus",180,30,false,64,false,"wheel"],
+    ["法界天光","lane",405,28,true,35,false,"stars"]
   ] : positioningBossPatterns[id] || attacks.map((move,index)=>[
     move.name,move.radial || move.guard || move.result==="grab" ? "ring" :
       move.field || move.blink || move.zodiacWall || move.zodiacDecoy ? "target" : move.fan ? "fan" : "lane",
@@ -2121,7 +2124,8 @@ function zodiacBoss(id,phase="initial") {
       pattern[8]={...pattern[8],bossWindup:1.05};
     }
     if (id==="aphro" && pattern[8]?.poison) pattern[8]={...pattern[8],poison:pattern[8].poison*.65};
-    if (id==="milo" && pattern[8]?.poison) pattern[8]={...pattern[8],poison:pattern[8].poison*.42};
+    if (id==="milo" && pattern[8]?.poison) pattern[8]={...pattern[8],poison:pattern[8].poison*.36};
+    if (id==="camus" && index===0) pattern[8]={...pattern[8],freezeThreshold:1};
     if (id==="aphro" && pattern[8]?.whiteRose) {
       pattern[1]="lane";pattern[2]=285;pattern[4]=true;pattern[5]=21;
       pattern[8]={...pattern[8],bossWindup:1.20};
@@ -2132,7 +2136,7 @@ function zodiacBoss(id,phase="initial") {
     }
   }
   if (id==="aiolia") patterns.push(["狮牙震退","ring",110,17,false,25,false,"lightning",{bossPush:46,bossWindup:.84,bossMinInterval:.50}]);
-  const maxHp = afterTransformation ? 516 : awakened ? zodiacBossHealth.shakaAwakened : zodiacBossHealth[id];
+  const maxHp = afterTransformation ? zodiacBossHealth.popeCorrupted : awakened ? zodiacBossHealth.shakaAwakened : zodiacBossHealth[id];
   const mirrors = id === "saga" && zodiacHouse() === "saga" && !afterTransformation;
   const x = clamp(mirrors ? world.width*.5 : phase==="boss" && zodiacRun.bossEntranceX ? zodiacRun.bossEntranceX : id==="mu"?player.x+65:player.x+(player.x>world.width*.75?-225:225),20,world.enemyRight);
   zodiacRun.bossEntranceX=null;
@@ -2157,8 +2161,8 @@ function zodiacBoss(id,phase="initial") {
   }
 }
 function prepareAriesDuel(mu) {
-  mu.hp=mu.maxHp=128;
-  mu.patterns=[["星屑掌","lane",172,8,true,20,false,"stars"],["星光回震","ring",83,7,false,20,false,"stars"]];
+  mu.hp=mu.maxHp=118;
+  mu.patterns=[["星屑掌","lane",172,7,true,20,false,"stars"],["星光回震","ring",83,6,false,20,false,"stars"]];
   mu.strike=1.4;
 }
 function answerGeminiProvocation() {
@@ -5420,7 +5424,7 @@ function hit(foe, damage, direction, color, strength = 3, charge = false, key = 
     (underworldDuel?.caster === "player" || perfect || Math.random() < criticalChance);
   const braced = foe.positioningDuel && (foe.windup || foe.bullCharge);
   if (braced) damageOnly = true;
-  const vulnerability = braced ? .45 : foe.exposed > 0 || foe.counterWindow>0 ? 1.5 : 1;
+  const vulnerability = braced ? .45 : foe.exposed > 0 || foe.counterWindow>0 ? 1.5 : foe.awakened && foe.windup ? .75 : 1;
   damage = Math.round(damage * vulnerability * (critical ? criticalMultiplier : 1));
   foe.hp -= damage;
   stressHeavyImpact(key,damageOnly);
@@ -6807,9 +6811,9 @@ function resolveEnemyStrike(foe,telegraph) {
       }
     }
     if (telegraph.wheel && foe.awakened && player.hp<hpBefore && player.hp>0 && !(player.senseSealImmunity>0)) {
-      player.senseSeal = 1.25;
+      player.senseSeal = 1.60;
       player.senseSealKey = Math.random()<.5?"j":"i";
-      player.senseSealImmunity = 5.75;
+      player.senseSealImmunity = 4.80;
       effects.push({type:"staff-notice",x:player.x,y:player.y,life:.85,max:.85,color:"#ffe1a5",text:"封印五感 · "+sealedSkillName()});
     }
   }
@@ -6943,7 +6947,8 @@ function finishBossStrike(boss,telegraph) {
   boss.swing = boss.seat?0:.25;
   boss.strike = boss.zodiacBoss ? (boss.hp < boss.maxHp/2 ? .48 : .69) : boss.hp < boss.maxHp/2 ? .55 : .85;
   if (boss.zodiacBoss && !boss.corrupted && zodiacBossPressure[boss.character]) boss.strike=zodiacBossPressure[boss.character].interval[Number(boss.hp<boss.maxHp/2)];
-  if (boss.awakened && zodiacRun.wheelRealm > 0) boss.strike *= .5;
+  if (boss.corrupted) boss.strike=boss.hp<boss.maxHp/2?.38:.52;
+  if (boss.awakened && zodiacRun.wheelRealm > 0) boss.strike *= .58;
   const hpBefore=player.hp;
   const caughtPlayer=resolveEnemyStrike(boss,telegraph);
   if (telegraph.move?.bossMinInterval) boss.strike=Math.max(boss.strike,telegraph.move.bossMinInterval);
