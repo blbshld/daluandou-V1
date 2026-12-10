@@ -519,7 +519,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
   <label><input id="music-sfx-mute" type="checkbox"> 音效静音</label>
   
 </details>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.128</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.140</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="arena" id="game-arena" tabindex="-1">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <path id="zodiac-sign-0" d="M-9-3C-13-14 0-14 0 9C0-14 13-14 9-3"/>
@@ -605,7 +605,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
     <span id="wave">波次 1 / 3 · 剩余 3</span>
     <span id="terrain-status" hidden></span>
     <span id="coords">X 160　Y 110</span>
-    <span class="build-version arena-version" data-build-version>v1.1.128</span>
+    <span class="build-version arena-version" data-build-version>v1.1.140</span>
     <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
   </div>
 </div>
@@ -1108,7 +1108,7 @@ const zodiacStories = {
     ["迪斯马斯克","你们要跟我谈正义？站到黄泉比良坂的边上再说，看那时候还有谁能救你。"]],
   aiolia:[["卡西欧士","艾欧里亚被教皇控制了。宫外的卫兵交给我，你趁他们离开去找艾欧里亚。"],["闯宫者","好。你引开卫兵后就撤，我去宫里唤醒他。"],
     ["艾欧里亚","教皇的命令……闯宫者，留下！"]],
-  shaka:[["闯宫者","他甚至没有睁开眼睛。"],["宫中回声","殿内这么安静，连火把的声音都快听不见了。"],
+  shaka:[["闯宫者","前面就是处女宫。"],["旁白","走近石阶，风里飘来一阵花香。"],
     ["沙加","若五感全被夺去，你还凭什么站起来？把你的答案带到我面前。"]],
   dohko:[["闯宫者","冰里有人。要用蛮力敲开，连里面的人也会受伤。"],["童虎的传音","天秤圣衣已经到了。挑对兵器，一击就够。"],
     ["童虎的幻影","先让我看看你能不能驾驭它。握紧武器的时候，也得知道何时该收手。"]],
@@ -1146,9 +1146,9 @@ const zodiacChapters = {
   aiolia:{
     arrival:[["旁白","卡西欧士奔向侧廊，卫兵转身举起武器。"],["卡西欧士","就是现在！穿过宫门，别让教皇再控制他。"]],
     encounter:[["闯宫者","你在树林里答应去质问教皇。艾欧里亚，你不是我们的同伴吗？"],["艾欧里亚","这是教皇的命令。擅闯狮子宫的人都是敌人。留下，或者接招。"],["旁白","他只停了一瞬，便又抬起拳头。金色拳光照亮已经空无一人的宫门。"]],
-    farewell:[["艾欧里亚","我终于听见了你们的声音。下一宫的人一直闭着眼，别等他主动睁开。"],["旁白","拳光熄灭。狮子宫里只剩下风。"]]},
+    farewell:[["艾欧里亚","去吧。下一宫守着的是沙加，他是最接近神的男人。就算他闭着眼，你们也别大意。"],["旁白","拳光熄灭。狮子宫里只剩下风。"]]},
   shaka:{
-    arrival:[["旁白","处女宫没有脚步回声。莲灯在石阶两旁燃着，空气像被一层金色的薄纱拦住。"],["闯宫者","艾欧里亚说，要趁沙加睁眼之前结束。现在门里一点声音也没有。"]],
+    arrival:[["旁白","处女宫外的石阶上落着几片花瓣，风从长廊深处吹来。"]],
     encounter:[["沙加","我闭着眼，是为了把力量留在体内。你察觉不到它，只说明你还太习惯依靠眼睛。"],["闯宫者","就算眼前只剩一片黑，山下还有人在等我。"],["旁白","沙加从莲座上起身，眼帘仍然垂着。整个宫殿像在他走下台阶时吸了一口气。"]],
     farewell:[["旁白","轮盘的光一层层消散。宫门外传来风声，脚下的石阶也重新有了触感。"],["沙加","即使感官被剥夺，你仍一次次找回了方向。去吧。记住你靠什么走到了这里。"]]},
   dohko:{
@@ -1957,7 +1957,7 @@ function planSwordFissure(art,x,y,face,reach,preview=false) {
 }
 function splitSwordTerrain(art,x,y,face,reach) {
   const cut=planSwordFissure(art,x,y,face,reach);
-  if (cut) swordFissures.push(cut);
+  if (cut) swordFissures.push({...cut,revealAt:animationTime+.075});
   return Boolean(cut);
 }
 function onSwordFissure(x,y) {
@@ -2102,7 +2102,7 @@ function zodiacBoss(id,phase="initial") {
   ]);
   const maxHp = afterTransformation ? 516 : awakened ? 308 : zodiacBossHealth[id];
   const mirrors = id === "saga" && zodiacHouse() === "saga" && !afterTransformation;
-  const x = clamp(phase==="boss" && zodiacRun.bossEntranceX ? zodiacRun.bossEntranceX : id==="mu"?player.x+65:player.x+(player.x>world.width*.75?-225:225),20,world.enemyRight);
+  const x = clamp(mirrors ? world.width*.5 : phase==="boss" && zodiacRun.bossEntranceX ? zodiacRun.bossEntranceX : id==="mu"?player.x+65:player.x+(player.x>world.width*.75?-225:225),20,world.enemyRight);
   zodiacRun.bossEntranceX=null;
   const y = mirrors ? player.y : 110;
   if (id==="deathmask") patterns.at(-1)[1]="ring";
@@ -2116,7 +2116,7 @@ function zodiacBoss(id,phase="initial") {
     foes[0].passiveMirror = true;
     foes[0].face = Math.sign(player.x-x) || 1;
   }
-  bossScene = {x,y,elapsed:0,duration:awakened?1.9:bossSceneDuration,entrance:!mirrors,nonBlocking:mirrors,title,awakening:awakened,
+  bossScene = mirrors?null:{x,y,elapsed:0,duration:awakened?1.9:bossSceneDuration,entrance:true,title,awakening:awakened,
     kicker:afterTransformation ? "教皇再起 · 双子座" : awakened ? "天舞宝轮" : house,color};
 
   if (id==="mu" && !zodiacRun.ariesDuel) {
@@ -2138,12 +2138,45 @@ function answerGeminiProvocation() {
   foes=[-1,1].map((side,index)=>({...mirror,passiveMirror:false,provoked:false,illusion:index!==real,
     mirrorSide:side,x:x+side*166,y:clamp(player.y+side*21,world.back,world.front),face:-side,strike:.53+index*.31}));
   zodiacRun.mirrorTime=1.8+Math.random()*1.7;
-  zodiacRun.geminiDimension = true;
   zodiacRun.geminiDuel=true;
+  zodiacRun.geminiDimension=false;
+  zodiacRun.geminiGateReady=false;
+  zodiacRun.geminiGate=null;
   const active=foes[real];
   bossScene={x:active.x,y:active.y,elapsed:0,duration:bossSceneDuration,entrance:true,
-    title:"双子座幻影",kicker:"异次元空间",color:"#ecd8ff"};
-  effects.push({type:"staff-notice",x,y:player.y,life:1.4,max:1.4,color:"#ecd8ff",text:"异次元空间 · 果然，惹是生非者自会先出手。"});
+    title:"双子座幻影",kicker:"双子宫",color:"#ecd8ff"};
+}
+
+function advanceGeminiDuel(dt) {
+  if (!zodiacRun?.geminiDuel || zodiacRun.geminiDimension || foes.length!==2 || player.hp<=0) return;
+  const active=foes.find(foe=>!foe.illusion), next=foes.find(foe=>foe.illusion);
+  if (!active || !next) return;
+  if (zodiacRun.geminiGateReady) {
+    const duration=.78;
+    if (zodiacRun.geminiGate==null) {
+      zodiacRun.geminiGate=duration;
+      playZodiacCue("danger");
+    } else zodiacRun.geminiGate-=dt;
+    if (zodiacRun.geminiGate>0) {
+      active.windup={name:"异次元门",shape:"target",x:player.x,y:player.y,face:active.face,
+        range:78,art:"portal",left:zodiacRun.geminiGate,duration};
+      return;
+    }
+    zodiacRun.geminiGateReady=false;
+    zodiacRun.geminiDimension=true;
+    Object.assign(active,{mirrorSide:0,windup:null,strike:1.05,swing:0,moving:false});
+    foes=[active];
+    shots=[];barrels=[];
+    bossScene={x:active.x,y:active.y,elapsed:0,duration:bossSceneDuration,entrance:true,
+      title:"双子座幻影",kicker:"异次元空间",color:"#ecd8ff"};
+    return;
+  }
+  zodiacRun.mirrorTime-=dt;
+  if (zodiacRun.mirrorTime>0 || active.windup || active.reaction) return;
+  zodiacRun.mirrorTime=2.2+Math.random()*1.2;
+  Object.assign(next,{hp:active.hp,illusion:false,sigil:active.sigil,poison:active.poison,
+    frozen:active.frozen,windup:null,strike:.64});
+  Object.assign(active,{illusion:true,sigil:null,poison:null,frozen:0,strike:.64,swing:0});
 }
 function quietGeminiExit() {
   return zodiacHouse() === "saga" && zodiacRun.indoor && !underworldDuel &&
@@ -2282,17 +2315,20 @@ function zodiacVistaScene(id) {
     default: return ["",""];
   }
 }
+let zodiacVistaMaterialSet=0;
 function shadeZodiacVista(markup) {
-  const materials=new Map();
-  const shapes=markup.replace(/(<(?:path|ellipse)\b[^>]*?\bfill=")(#[0-9a-f]{6})"/gi,(whole,prefix,color)=>{
-    if (!materials.has(color)) materials.set(color,"zodiac-material-"+materials.size);
+  const materials=new Map(), set=++zodiacVistaMaterialSet;
+  const shapes=markup.replace(/(<(?:path|ellipse|rect)\b[^>]*?\bfill=")(#[0-9a-f]{6})"/gi,(whole,prefix,color)=>{
+    if (!materials.has(color)) materials.set(color,"zodiac-material-"+set+"-"+materials.size);
     return prefix+'url(#'+materials.get(color)+')"';
   });
-  const definitions=[...materials].map(([color,id])=>
-    '<linearGradient id="'+id+'" x1="0" y1="0" x2=".88" y2="1">'+
-    '<stop stop-color="'+color+'"/><stop offset=".36" stop-color="'+color+'"/>'+
-    '<stop offset="1" stop-color="'+color+'" stop-opacity=".68"/></linearGradient>'
-  ).join("");
+  const definitions=[...materials].map(([color,id])=>{
+    const lift=mixSky(color.slice(1),"f4ddbc",.19);
+    const shade=mixSky(color.slice(1),"211a38",.31);
+    return '<linearGradient id="'+id+'" x1="100%" y1="0%" x2="19%" y2="100%">'+
+      '<stop stop-color="'+lift+'"/><stop offset=".43" stop-color="'+color+'"/>'+
+      '<stop offset="1" stop-color="'+shade+'"/></linearGradient>';
+  }).join("");
   return '<defs>'+definitions+'</defs>'+shapes;
 }
 function zodiacVistaSurfaceDetail(id) {
@@ -2641,6 +2677,14 @@ function recordZodiacDeployment(id) {
   zodiacRun.deployments.set(id,used);
 }
 const palaceThreshold = () => world.playerRight-124;
+function virgoGardenLines() {
+  const present=id=>!zodiacRun.dead.has(id) && zodiacRun.frozenFighter!==id;
+  const lines=[];
+  if (present("seiya")) lines.push(["星矢","这片花园……宫殿里怎么会有蓝天，还有这么多花？"]);
+  if (present("shiryu")) lines.push(["紫龙","老师曾说过，极乐净土也是这样安静。难道我们已经走进了沙加的极乐净土？"]);
+  if (!lines.length) lines.push(["闯宫者","石阶走到尽头，竟是这么一片花园。这里难道就是极乐净土？"]);
+  return lines;
+}
 function enterZodiacPalace() {
   if (state!=="playing" || !zodiacRun || zodiacRun.indoor) return;
   const west = zodiacHouse()==="saga" && zodiacRun.geminiRoute==="west";
@@ -2665,6 +2709,7 @@ function enterZodiacPalace() {
     const character=zodiacHouse();
     zodiacRun.bossApproach={character,x:Math.round(width*.57),y:character==="aiolos"?world.front-12:110};
     screen("playing");
+    if (character==="shaka") showZodiacLines(virgoGardenLines());
   }
 }
 function openZodiacDialogue(phase) {
@@ -2815,8 +2860,7 @@ function zodiacDialoguePages() {
         ["闯宫者",presets[zodiacRun.lionSacrifice].name+"留在了狮子宫。等救出雅典娜，我们会回来接他。"],
         ...chapter.arrival
       ]];
-      if (id==="shaka") return [lines.slice(0,2),[
-        chapter.arrival[0],["闯宫者","太安静了。先看清莲座周围，再靠近他。"]]];
+      if (id==="shaka") return [lines.slice(0,2),chapter.arrival];
       if (id==="deathmask" && zodiacRun.geminiOutcome) return [lines.slice(0,2),[
         ["闯宫者",zodiacRun.geminiOutcome==="peace"?"刚才没有朝幻影出拳，我们省下了力气。这里得先看清再动手。":
           "刚才的幻影可以被打破，墙上这些脸却在看着我们。小心，别把两件事混为一谈。"],
@@ -2875,7 +2919,8 @@ function zodiacDialoguePages() {
 }
 const lionBrotherMemory=[
   ["旁白","艾欧里亚从碎石间拾起一片刻着射手座纹样的旧甲片。"],
-  ["艾欧里亚","他们说我哥哥是叛徒。可到最后，他连弓都没对着自己人举起来。"]
+  ["艾欧里亚","他们说我哥哥是叛徒。可到最后，他连弓都没对着自己人举起来。"],
+  zodiacChapters.aiolia.farewell[0]
 ];
 function continueZodiacDialogue(skip=false) {
   const phase = zodiacRun.dialogue;
@@ -6514,6 +6559,8 @@ function hurtPlayer(attacker, damage, reaction = null, power = "skill") {
   if (player.flash) return;
   if (damage>0) playGameSound("hurt","impact",.065);
   player.hp = Math.max(0,player.hp-damage);
+  if (damage>0 && attacker.mirrorSide && !attacker.illusion && zodiacRun?.geminiDuel &&
+      !zodiacRun.geminiDimension && player.hp>0 && player.hp<=50) zodiacRun.geminiGateReady=true;
   if (zodiacRun && damage>0) zodiacRun.stageHits=(zodiacRun.stageHits || 0)+1;
   if (player.hp === 0) player.deathCharge = player.ultimate;
   player.flash = .46;
@@ -6536,10 +6583,7 @@ function hurtPlayer(attacker, damage, reaction = null, power = "skill") {
 }
 function resolveEnemyStrike(foe,telegraph) {
   foe.strikeArt=telegraph.art;
-  if (foe.illusion) {
-    effects.push({...telegraph,type:"boss-strike",life:.23,max:.23,color:"#aa8cd6"});
-    return;
-  }
+  if (foe.illusion) return;
   if (foe.sigil?.trap && zodiacRun) {
     const trap = foe.sigil;
     foe.sigil = null;
@@ -6679,7 +6723,7 @@ function taurusPillars() {
   return [[Math.round(world.width*.30),104],[Math.round(world.width*.71),132]];
 }
 function updateBoss(boss, dt) {
-  if (boss.passiveMirror) return;
+  if (boss.passiveMirror || boss.illusion || boss.mirrorSide && zodiacRun.geminiGateReady) return;
   boss.hornWindow=Math.max(0,(boss.hornWindow || 0)-dt);
   if (boss.recovering>0) {
     boss.recovering=Math.max(0,boss.recovering-dt);
@@ -7109,7 +7153,7 @@ function update(dt) {
     shot.y += travelTime * (shot.drift || 0);
     shot.life -= travelTime;
     const targets = foes.filter(foe => {
-      if (foe.hp <= 0 || shot.hitFoes.has(foe) || Math.abs(foe.x-clamp(foe.x,Math.min(oldX,shot.x),Math.max(oldX,shot.x))) > 16) return false;
+      if (foe.illusion || foe.hp <= 0 || shot.hitFoes.has(foe) || Math.abs(foe.x-clamp(foe.x,Math.min(oldX,shot.x),Math.max(oldX,shot.x))) > 16) return false;
       const along = clamp((foe.x-oldX)/(shot.x-oldX || 1),0,1);
       return Math.abs(foe.y-(oldY+(shot.y-oldY)*along)) < shot.width;
     }).sort((first,second) => (first.x-second.x)*shot.face);
@@ -7208,27 +7252,7 @@ function update(dt) {
   }
   if (player.dash || player.staffMove || player.reaction) stopAtSwordFissure(player,oldX,oldY);
   for (const [foe,x,y] of foePositions) stopAtSwordFissure(foe,x,y);
-  if (zodiacHouse() === "saga" && foes.length === 2 && foes.every(foe=>foe.boss)) {
-    zodiacRun.mirrorTime -= dt;
-    if (zodiacRun.mirrorTime <= 0) {
-      zodiacRun.mirrorTime = 1.8+Math.random()*1.7;
-      const active = foes.find(foe=>!foe.illusion);
-      const next = foes[Math.random()<.5?0:1];
-      if (next !== active) {
-        next.hp = active.hp;
-        next.illusion = false;
-        next.sigil = active.sigil;
-        next.poison = active.poison;
-        next.frozen = active.frozen;
-        next.windup = active.windup = null;
-        next.strike = active.strike = .55;
-        active.illusion = true;
-        active.sigil = null;
-        active.poison = null;
-        active.frozen = 0;
-      }
-    }
-  }
+  advanceGeminiDuel(dt);
   if (zodiacRun?.casiosEscort) {
     const casios=zodiacRun.casiosEscort;
     casios.flash=Math.max(0,(casios.flash || 0)-dt);
@@ -7328,19 +7352,66 @@ function ellipse(x,y,rx,ry,color) {
   ctx.beginPath(); ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);
   ctx.fillStyle=color; ctx.fill();
 }
+function drawLandscapeTree(x,y,height,foliage,bark,lean=0) {
+  ctx.save();ctx.translate(x,y);ctx.scale(height/72,height/72);
+  const trunk=ctx.createLinearGradient(-8,0,7,0);
+  trunk.addColorStop(0,bark[1]);trunk.addColorStop(.48,bark[0]);trunk.addColorStop(1,bark[1]);
+  ellipse(8,0,26,4,"#1c222b5c");
+  zodiacPoly([[-8,0],[-4,-12],[-4,-36],[lean-3,-58],[lean+2,-58],[3,-34],[5,-10],[11,0],[1,-3]],trunk,null);
+  line(-4,-7,-2,-28,"#dac8a34a",.8);
+  line(2,-12,0,-29,bark[1],1.2);
+  for(const [branchX,branchY] of [[-18,-38],[15,-46],[lean,-61]]) {
+    line(0,-27,branchX,branchY,bark[1],2.8);
+  }
+  for(const [cx,cy,rx,ry] of [[-13,-40,16,12],[15,-45,17,13],[lean-2,-56,16,14],[9,-58,13,14],[0,-41,19,13]]) {
+    const canopy=ctx.createLinearGradient(cx+rx,cy-ry,cx-rx,cy+ry);
+    canopy.addColorStop(0,foliage[0]);canopy.addColorStop(.5,foliage[1]);canopy.addColorStop(1,foliage[2]);
+    ctx.beginPath();
+    ctx.moveTo(cx-rx,cy+ry*.19);
+    ctx.quadraticCurveTo(cx-rx*.95,cy-ry*.55,cx-rx*.36,cy-ry*.75);
+    ctx.quadraticCurveTo(cx+rx*.05,cy-ry*1.18,cx+rx*.34,cy-ry*.64);
+    ctx.quadraticCurveTo(cx+rx*.9,cy-ry*.57,cx+rx,cy+ry*.06);
+    ctx.quadraticCurveTo(cx+rx*.95,cy+ry*.72,cx+rx*.36,cy+ry*.78);
+    ctx.quadraticCurveTo(cx-rx*.52,cy+ry,cx-rx,cy+ry*.19);
+    ctx.fillStyle=canopy;ctx.fill();
+    for(let i=0;i<5;i++) {
+      const dx=(i*13%19-9)*rx/15, dy=(i*17%13-8)*ry/15;
+      line(cx+dx,cy+dy,cx+dx+3,cy+dy-1.5,i%2?"#efe2ac45":foliage[2],.75);
+    }
+  }
+  ctx.restore();
+}
+
+function drawScenicFacade(x,top,width,base,depth,colors) {
+  const [light,mid,dark]=colors;
+  const face=ctx.createLinearGradient(x+width,top,x,base);
+  face.addColorStop(0,light);face.addColorStop(.52,mid);face.addColorStop(1,dark);
+  zodiacPoly([[x+width,top],[x+width+depth,top+depth*.47],[x+width+depth,base-depth*.31],
+    [x+width,base]],dark,null);
+  rect(x,top,width,base-top,face);
+  line(x,top+.7,x+width,top+.7,"#f3d7aa63",1);
+  line(x+width-2,top+2,x+width-2,base-1,"#efce9f36",.85);
+  for(let y=top+18;y<base-5;y+=21) {
+    line(x+2,y,x+width-3,y,dark,.72);
+    const seam=x+width*(.3+((Math.floor(y)*13)%31)/100);
+    line(seam,y,seam,y+Math.min(20,base-y),dark,.6);
+  }
+}
 function bambooBackdrop() {
   const sky = ctx.createLinearGradient(0,0,0,245);
   sky.addColorStop(0,"#183e43");
   sky.addColorStop(1,"#b8c9a0");
   rect(0,0,960,245,sky);
   ellipse(747,71,32,32,"#eadcaa");
-  for (let layer=0; layer<2; layer++) {
-    for (let i=0; i<24; i++) {
+  drawMountainRidges(960,236,"#8bac9d","#638577","#40685c");
+  for (let layer=0; layer<3; layer++) {
+    for (let i=0; i<(layer===0?26:19); i++) {
       const x=(i*41+layer*23)%990-15;
       const top=18+(i*67)%112;
       const lean=(i%5-2)*15;
-      const color=layer ? "#2a594b" : "#537c67";
-      line(x,244,x+lean,top,color,layer ? 7 : 4);
+      const color=["#648873","#427461","#285647"][layer];
+      const shaftWidth=3+layer*2;
+      line(x,244,x+lean,top,color,shaftWidth);
       line(x-1,243,x+lean-1,top+1,layer?"#7ba07b65":"#b5bd7e60",layer?1.1:.65);
       for (let y=top+18; y<230; y+=27) {
         const joint=x+lean*(244-y)/(244-top);
@@ -7355,8 +7426,7 @@ function bambooBackdrop() {
       }
     }
   }
-  rect(325,88,20,153,"#743a36");
-  rect(615,88,20,153,"#743a36");
+  for(const post of [325,615]) drawScenicFacade(post,88,20,241,7,["#b46950","#8b463c","#5a3638"]);
   rect(301,106,358,14,"#a95040");
   rect(279,69,402,13,"#bc614c");
   line(278,68,682,68,"#382e32",7);
@@ -7368,6 +7438,12 @@ function bambooBackdrop() {
   path.addColorStop(0,"#8f9b76");
   path.addColorStop(1,"#414e40");
   rect(0,246,960,199,path);
+  for(let i=0;i<19;i++) {
+    const x=20+i*51, y=246+i*23%130;
+    const shade=ctx.createLinearGradient(x,y,x-93,y+26);
+    shade.addColorStop(0,"#1b3d344d");shade.addColorStop(1,"#1b3d3400");
+    zodiacPoly([[x-5,y],[x+4,y],[x-79,y+33],[x-91,y+31]],shade,null);
+  }
   for (const y of [253,279,313,357,411,442]) line(0,y,960,y,"#cad0aa55");
   for (let i=0;i<38;i++) {
     const x=(i*137)%945+7, y=251+(i*71)%185;
@@ -7387,17 +7463,27 @@ function frontierBackdrop() {
   sky.addColorStop(0,"#518a9b"); sky.addColorStop(1,"#f8c58e");
   rect(0,0,960,460,sky);
   ellipse(750,84,34,34,"#ffe4a2");
+  drawMountainRidges(960,217,"#c89680","#b07f6c","#92675e");
   for (const [x,y,w,h] of [[30,121,136,94],[201,147,145,71],[687,129,146,94],[835,151,125,71]]) {
     ctx.beginPath();ctx.moveTo(x-55,y+h);ctx.lineTo(x,y);ctx.lineTo(x+w*.72,y);
     ctx.lineTo(x+w,y+22);ctx.lineTo(x+w+42,y+h);ctx.closePath();
-    ctx.fillStyle="#a97863";ctx.fill();
-    line(x,y+17,x+w*.77,y+17,"#db9c74",3);
+    const rock=ctx.createLinearGradient(x+w,y,x,y+h);
+    rock.addColorStop(0,"#d6a080");rock.addColorStop(.57,"#a97863");rock.addColorStop(1,"#855c55");
+    ctx.fillStyle=rock;ctx.fill();
+    ctx.save();ctx.clip();
+    zodiacPoly([[x+w*.72,y],[x+w,y+22],[x+w+42,y+h],[x+w*.62,y+h],[x+w*.53,y+48]],"#7e574f",null);
+    for(let seam=0;seam<4;seam++) {
+      const yy=y+17+seam*12;
+      line(x-33,yy+9,x+w+38,yy,"#e7af8070",1.3);
+      line(x-33,yy+11,x+w+38,yy+2,"#6b4b4450",1);
+    }
+    ctx.restore();
   }
   rect(0,216,960,244,"#c69361");
   for (const [x,w,h,label] of [[50,136,99,"GENERAL STORE"],[276,179,120,"SALOON"],[549,139,88,"SHERIFF"],[776,126,92,"STABLE"]]) {
     const y=235-h;
     rect(x-7,y+13,w+14,h-13,"#6e4939");
-    rect(x,y,w,h,"#a5714d");
+    drawScenicFacade(x,y,w,235,15,["#c28c5d","#a5714d","#6c4539"]);
     for (let planks=8;planks<w;planks+=14) line(x+planks,y,x+planks,235,"#80583f",1);
     rect(x+8,y+10,w-16,23,"#51392e");
     ctx.font="bold 12px system-ui";ctx.fillStyle="#ffe3ae";
@@ -7439,6 +7525,7 @@ function voyageBackdrop() {
   sky.addColorStop(0,"#426377");sky.addColorStop(1,"#efb585");
   rect(0,0,960,460,sky);
   ellipse(735,102,48,48,"#ffe0a1");
+  drawMountainRidges(960,171,"#8c9aa0","#687c8b","#556a7a");
   const sea=ctx.createLinearGradient(0,158,0,245);
   sea.addColorStop(0,"#72929a");sea.addColorStop(.48,"#487887");sea.addColorStop(1,"#244858");
   rect(0,158,960,87,sea);
@@ -7449,12 +7536,24 @@ function voyageBackdrop() {
   ctx.quadraticCurveTo(403,108,429,170);
   ctx.quadraticCurveTo(283,151,140,179);
   ctx.quadraticCurveTo(164,99,152,62);ctx.closePath();
-  ctx.fillStyle="#e9cf9e";ctx.fill();
+  const canvasSail=ctx.createLinearGradient(149,68,424,164);
+  canvasSail.addColorStop(0,"#cbad82");canvasSail.addColorStop(.38,"#ffedc9");canvasSail.addColorStop(1,"#927674");
+  ctx.fillStyle=canvasSail;ctx.fill();
+  ctx.save();ctx.clip();
+  for(let seam=0;seam<6;seam++) {
+    const x=157+seam*53;
+    ctx.beginPath();ctx.moveTo(x,63);ctx.quadraticCurveTo(x-22,117,x+1,178);
+    ctx.strokeStyle="#826c638c";ctx.lineWidth=.95;ctx.stroke();
+  }
+  ctx.restore();
   line(183,67,57,228,"#473f39",2);
   line(416,64,549,235,"#473f39",2);
   rect(0,220,960,29,"#614737");
   for (let x=3;x<960;x+=48) rect(x,210,8,38,"#76553b");
-  rect(0,241,960,219,"#987256");
+  const deck=ctx.createLinearGradient(0,242,0,460);
+  deck.addColorStop(0,"#a68563");deck.addColorStop(.43,"#987256");deck.addColorStop(1,"#604d46");
+  rect(0,241,960,219,deck);
+  zodiacPoly([[156,242],[322,242],[467,460],[393,460]],"#42383c47",null);
   for (let y=249;y<460;y+=23) line(0,y,960,y,"#604c40",2);
   for (let i=0;i<34;i++) {
     const x=(i*163)%960,y=255+(i*23)%184;
@@ -7472,7 +7571,11 @@ function secretBackdrop() {
   rect(0,0,960,460,wall);
   for (let x=27;x<960;x+=145) {
     rect(x,52,111,170,"#b2aaa3");
-    rect(x+5,58,101,159,"#8d9aab");
+    const paper=ctx.createLinearGradient(x+106,58,x+5,217);
+    paper.addColorStop(0,"#c8d0d0");paper.addColorStop(.48,"#8d9aab");paper.addColorStop(1,"#67758c");
+    rect(x+5,58,101,159,paper);
+    line(x+4,58,x+4,216,"#463e4e",3);
+    line(x+7,216,x+103,216,"#d0c3b3",1.15);
     if (x>590 && x<820) ellipse(x+57,93,24,24,"#e5d9bc");
     for (let i=0;i<4;i++) rect(x+5,76+i*31,101,3,"#464454");
     for (let i=0;i<4;i++) rect(x+5+i*32,58,3,159,"#464454");
@@ -7483,6 +7586,7 @@ function secretBackdrop() {
     ellipse(x,191,22,28,"#b9765366");
     ellipse(x,191,9,13,"#ecad70");
     line(x,204,x,226,"#4e3c3d",4);
+    line(x+2,205,x+2,223,"#d19668",.8);
   }
   const floorShade=ctx.createLinearGradient(0,242,0,460);
   floorShade.addColorStop(0,"#827775");floorShade.addColorStop(1,"#403d50");
@@ -7492,7 +7596,9 @@ function secretBackdrop() {
 }
 function tavernBackdrop() {
   rect(0,0,960,460,"#32242a");
-  rect(0,22,960,192,"#86503c");
+  const timber=ctx.createLinearGradient(0,22,0,228);
+  timber.addColorStop(0,"#533238");timber.addColorStop(.49,"#86503c");timber.addColorStop(1,"#4d3331");
+  rect(0,22,960,206,timber);
   for (let x=18;x<960;x+=151) {
     rect(x,0,13,248,"#492d2a");
     rect(x+25,57,99,106,"#e0b275");
@@ -7506,8 +7612,9 @@ function tavernBackdrop() {
     line(x-9,51,x+9,51,"#fb924c",2);
     line(x-9,75,x+9,75,"#fb924c",2);
   }
-  rect(283,175,390,53,"#623b32");
-  rect(267,171,420,12,"#a56d46");
+  drawScenicFacade(283,177,390,228,16,["#966445","#744537","#623531"]);
+  zodiacPoly([[267,174],[284,161],[672,161],[690,174],[683,181],[269,181]],"#a56d46","#563630",1.3);
+  line(272,174,687,174,"#e0a96c",1.3);
   rect(321,202,318,4,"#b1835d");
   for (const x of [61,109,747,850]) {
     ellipse(x,213,23,9,"#ac7556");
@@ -7523,7 +7630,11 @@ function alleyBackdrop() {
   rect(0,0,960,460,sky);
   for (const [x,w,h,color] of [[0,161,220,"#242231"],[167,134,177,"#292b3b"],[314,135,152,"#343043"],
     [511,113,158,"#332b40"],[633,152,182,"#2a2939"],[795,165,224,"#232533"]]) {
-    rect(x,236-h,w,h,color);
+    const depthShade=ctx.createLinearGradient(x+w,236-h,x,236);
+    depthShade.addColorStop(0,"#747083");depthShade.addColorStop(.41,color);depthShade.addColorStop(1,"#1b2234");
+    zodiacPoly([[x+w,236-h],[x+w+13,242-h],[x+w+13,231],[x+w,236]],"#161c2b",null);
+    rect(x,236-h,w,h,depthShade);
+    for(let floorY=251-h;floorY<221;floorY+=25) line(x+3,floorY,x+w-5,floorY,"#171e2f80",.72);
     for (let y=246-h;y<194;y+=25) {
       rect(x+17,y,19,12,"#6e7180");
       rect(x+w-42,y,23,12,y%3 ? "#444b60" : "#cba275");
@@ -7535,7 +7646,15 @@ function alleyBackdrop() {
     rect(x+5,y+4,52,9,"#363147");
     line(x+11,y+8,x+49,y+8,color,2);
   }
-  rect(0,240,960,220,"#303746");
+  const wetRoad=ctx.createLinearGradient(0,240,0,460);
+  wetRoad.addColorStop(0,"#4a5365");wetRoad.addColorStop(.44,"#303746");wetRoad.addColorStop(1,"#1c2535");
+  rect(0,240,960,220,wetRoad);
+  for(const [x,color] of [[183,"#65b6be4f"],[702,"#d182b350"]]) {
+    for(let row=0;row<9;row++) {
+      const y=255+row*9, spread=17+row*5;
+      line(x+31-spread,y,x+31+spread,y,color,1.7-row*.12);
+    }
+  }
   for (let i=0;i<49;i++) {
     const x=(i*137)%960,y=248+(i*61)%206;
     line(x,y,x+7+i%29,y,i%3?"#94c0bd45":"#df7ca84d",1.5);
@@ -7548,11 +7667,14 @@ function plagueBackdrop() {
   sky.addColorStop(0,"#232e37");sky.addColorStop(1,"#a7ae92");
   rect(0,0,960,460,sky);
   ellipse(720,69,29,29,"#e1ddbe");
+  drawMountainRidges(960,229,"#667a75","#4f6661","#435651");
   for (let i=0;i<9;i++) {
     const x=i*119-26,y=105+(i*31)%45;
-    rect(x,y,101,235-y,i%2?"#535b54":"#5f6255");
+    drawScenicFacade(x,y,101,235,13,i%2?["#737f75","#535b54","#354540"]:["#808774","#5f6255","#374641"]);
     ctx.beginPath();ctx.moveTo(x-9,y+2);ctx.lineTo(x+50,y-43);ctx.lineTo(x+109,y+2);
     ctx.closePath();ctx.fillStyle="#3d4846";ctx.fill();
+    zodiacPoly([[x+50,y-43],[x+109,y+2],[x+120,y+3],[x+65,y-43]],"#293934",null);
+    line(x-9,y+2,x+50,y-43,"#949f886a",1.15);
     rect(x+19,y+21,18,25,"#353d3b");
     rect(x+54,180,29,55,"#38433f");
     line(x+51,193,x+84,182,"#8b7f61",3);
@@ -7576,6 +7698,7 @@ function shaolinBackdrop() {
   sky.addColorStop(1,"#e7d1a3");
   rect(0,0,960,460,sky);
   ellipse(730,64,39,39,"#fff2c5");
+  drawMountainRidges(960,214,"#9aadaa","#85998d","#68857b");
   for (const [start,peak,end,shade] of [[-75,122,322,"#819087"],[143,343,563,"#909e8c"],[521,720,959,"#798d82"],[755,914,1063,"#718678"]]) {
     ctx.beginPath();
     ctx.moveTo(start,217);ctx.quadraticCurveTo(peak-38,74,peak,61+(peak%29));
@@ -7583,13 +7706,11 @@ function shaolinBackdrop() {
     ctx.fillStyle=shade;ctx.fill();
   }
   rect(0,202,960,46,"#6c7161");
-  for (let x=30;x<960;x+=139) {
-    line(x,223,x+10,149,"#494b37",5);
-    ellipse(x+8,157,31,22,"#415b47");
-    ellipse(x-12,178,31,16,"#4a6450");
+  for(const [x,y,h] of [[89,221,79],[222,225,93],[34,229,102],[740,221,86],[870,227,103],[932,230,91]]) {
+    drawLandscapeTree(x,y,h,["#a0a66a","#597454","#2c4c45"],["#826d47","#424438"],(x%11)-5);
   }
-  rect(334,130,292,99,"#8d5340");
-  rect(350,144,260,79,"#c08a5d");
+  drawScenicFacade(334,130,292,229,24,["#bc8660","#8d5340","#604546"]);
+  drawScenicFacade(350,144,260,223,8,["#dfb37d","#c08a5d","#8a5946"]);
   for (const x of [350,408,480,552,610]) rect(x-5,145,10,82,"#714033");
   rect(457,172,46,57,"#49362c");
   const roof = (x,y,w) => {
@@ -7648,6 +7769,11 @@ function drawStoneBlock(x,y,width,height,light,mid,dark,turn=0) {
 }
 function drawGroundPerspective(width,horizon,paved=false) {
   const height=460-horizon;
+  const depthLight=ctx.createLinearGradient(0,horizon,0,460);
+  depthLight.addColorStop(0,paved?"#e6dac42b":"#d9e0cc22");
+  depthLight.addColorStop(.43,"#d9e0cc00");
+  depthLight.addColorStop(1,paved?"#17132538":"#141f2638");
+  rect(0,horizon,width,height,depthLight);
   const rows=[.06,.14,.24,.37,.54,.75,1];
   for (let i=0;i<rows.length-1;i++) {
     const depth=rows[i], next=rows[i+1], y=horizon+height*depth;
@@ -7694,6 +7820,49 @@ function drawMountainRidges(width,base,far,near,shade) {
     }
   }
 }
+function drawDaylightSanctuaryMountains(width,base) {
+  // Ridge profiles run left to right under a shared upper-right light.
+  const ridges=[
+    {step:88,offset:114,heights:[33,58,44,84,72,101,55,40,73,97,67,48],cap:"#a0bcc6",foot:"#c3c9c2",shadow:"#7398aa",light:"#d3dde0"},
+    {step:103,offset:67,heights:[29,45,87,60,38,71,113,91,48,30,65,45],cap:"#74979d",foot:"#a8b4ae",shadow:"#527881",light:"#b6c5b4"},
+    {step:103,offset:21,heights:[20,57,38,28,66,39,19,56,81,44,23,42],cap:"#737f75",foot:"#8a9a87",shadow:"#454f59",light:"#bdb69a"}
+  ];
+  for(const [layer,ridge] of ridges.entries()) {
+    const {step,offset,heights,cap,foot,shadow,light}=ridge;
+    const points=Array.from({length:Math.ceil(width/step)+4},(_,i)=>[
+      (i-1)*step-layer*29,base-offset-heights[i%heights.length]
+    ]);
+    const rock=ctx.createLinearGradient(0,base-offset-116,0,base);
+    rock.addColorStop(0,cap);
+    rock.addColorStop(.63,cap);
+    rock.addColorStop(1,foot);
+    zodiacPoly([...points,[points.at(-1)[0],base],[points[0][0],base]],rock,null);
+    for(let i=1;i<points.length-1;i++) {
+      const [x,y]=points[i], [lx,ly]=points[i-1], [rx,ry]=points[i+1];
+      if (y>=ly || y>=ry) continue;
+      const shoulderY=y+(base-y)*.47;
+      zodiacPoly([[lx,ly],[x,y],[x-9,shoulderY],[x+20,base],[lx+22,base]],shadow,null);
+      zodiacPoly([[x,y],[rx,ry],[rx+38,base],[x+20,base],[x-9,shoulderY]],cap,null);
+      zodiacPoly([[x,y],[rx,ry],[x+34,y+(ry-y)*.48+14],[x+13,shoulderY],[x-9,shoulderY]],light,null);
+      if (layer===2) {
+        for(let seam=0;seam<4;seam++) {
+          const depth=.30+seam*.13, seamY=y+(base-y)*depth;
+          const inner=x+9+seam*4, edge=x+(rx-x)*(.35+seam*.11);
+          if (seamY<Math.max(y,ry)+3) continue;
+          line(inner,seamY+6,edge,seamY,"#3a4b545f",1+seam*.22);
+          line(inner,seamY+7.5,edge,seamY+1.2,"#d9c8a77d",.75);
+        }
+      }
+    }
+    if (layer<2) {
+      const air=ctx.createLinearGradient(0,base-offset-10,0,base);
+      air.addColorStop(0,"#e5e7da00");
+      air.addColorStop(1,layer===0?"#e5e7da6e":"#d6dfcd4a");
+      rect(0,base-offset-10,width,offset+10,air);
+    }
+  }
+}
+
 function drawMountainFootpath(width,ground) {
   const base=ground-13;
   drawMountainRidges(width,ground+10,"#85768b","#65596c","#463c52");
@@ -7706,13 +7875,24 @@ function drawMountainFootpath(width,ground) {
   zodiacPoly([[width*.57,base-29],[width*.61,base-27],[width*.60,base-10],[width*.55,base+9],
     [width*.67,base+44],[width*.88,460],[width*.12,460],[width*.34,base+44],
     [width*.48,base+11],[width*.54,base-9]],path,"#3b34476e",1.2);
+  ctx.save();
+  ctx.beginPath();ctx.moveTo(width*.57,base-29);ctx.lineTo(width*.61,base-27);
+  ctx.lineTo(width*.60,base-10);ctx.lineTo(width*.55,base+9);ctx.lineTo(width*.67,base+44);
+  ctx.lineTo(width*.88,460);ctx.lineTo(width*.12,460);ctx.lineTo(width*.34,base+44);
+  ctx.lineTo(width*.48,base+11);ctx.lineTo(width*.54,base-9);ctx.closePath();ctx.clip();
   for(let row=0;row<7;row++){
     const depth=row/6, y=base-10+depth*depth*(470-base);
     const span=(.055+.32*depth)*width, center=(.56-.065*depth)*width;
     line(center-span,y,center+span,y+2,"#e4bca82e",.72+depth*.6);
     const x=center+(row%2?.23:-.38)*span;
     line(x,y,x+span*.17,y+2+depth*7,"#40344778",.78);
+    if (depth>.28) {
+      const widthOfStep=2+depth*6;
+      zodiacPoly([[center-span,y],[center+span,y+2],[center+span,y+2+widthOfStep],[center-span,y+widthOfStep]],"#3b314c49",null);
+      line(center-span,y-.8,center+span,y+1.2,"#ead0ad83",.8);
+    }
   }
+  ctx.restore();
   for(const [px,dy,size] of [[.13,-17,22],[.84,-18,25],[.23,33,30],[.75,38,33],[.087,66,52],[.92,71,59]]){
     drawStoneBlock(width*px,base+dy,size,size*.39,"#a0939a","#695a70","#453b50",px>.5?.16:-.13);
   }
@@ -7755,30 +7935,23 @@ function paintGameBackdrop(map) {
     for(const point of points.slice(1)) ctx.lineTo(...point);
     ctx.closePath(); ctx.fillStyle=color; ctx.fill();
   };
-  shape([[0,157],[70,123],[131,132],[213,89],[294,147],[380,158],[463,145],[537,156],[610,130],[715,156],[831,122],[960,151],[960,196],[0,196]],"#82938b");
+  ctx.save();ctx.translate(0,67);ctx.scale(1,.66);
+  drawDaylightSanctuaryMountains(960,196);
+  ctx.restore();
   const sea=ctx.createLinearGradient(0,158,0,243);
   sea.addColorStop(0,"#659fa8"); sea.addColorStop(1,"#3f777e");
   rect(0,163,960,80,sea);
   drawWaterRipples(960,165,242,animationTime,"#ecdfb875","#a9cbc552");
   shape([[0,224],[93,195],[206,204],[301,191],[430,213],[533,200],[653,215],[776,204],[960,216],[960,245],[0,245]],"#7d8060");
-  for(const [x,y,h] of [[65,217,47],[86,212,64],[122,208,34],[815,219,44],[839,219,61],[892,218,46],[917,220,63]]){
-    ellipse(x+3,y+5,h*.27,3,"#3b433b82");
-    line(x+1,y+4,x-1,y-h*.64,"#5b4d39",Math.max(2,h*.08));
-    line(x,y+2,x-2,y-13,"#a38963",.8);
-    const leaves=ctx.createLinearGradient(x-13,0,x+10,0);
-    leaves.addColorStop(0,"#869477");leaves.addColorStop(.42,"#526f57");leaves.addColorStop(1,"#2b443c");
-    shape([[x-9,y-7],[x-12,y-h*.38],[x-4,y-h*.83],[x,y-h],[x+6,y-h*.72],[x+10,y-h*.33],[x+7,y-7]],leaves);
-    for(let i=0;i<9;i++){
-      const px=x+(i*11%15)-7, py=y-10-i*(h-14)/9;
-      ellipse(px,py,2.5+i%3,1.2+i%2,i%2?"#a6ac7c4a":"#243c365a");
-    }
+  for(const [x,y,h] of [[122,208,34],[86,212,64],[65,217,47],[892,218,46],[815,219,44],[839,219,61],[917,220,63]]) {
+    drawLandscapeTree(x,y,h,["#a6ac76","#617c5d","#334b43"],["#89724c","#4a4639"],x%9-4);
   }
   // Doric temple and its stepped foundation.
   rect(291,195,350,11,"#a08866");
   rect(278,205,376,9,"#d0b28a");
   rect(266,214,400,9,"#b49a76");
-  rect(309,111,306,84,"#85765e");
-  rect(317,115,290,76,"#a38a68");
+  drawScenicFacade(309,111,306,195,38,["#ccaa7d","#ad8d68","#78664f"]);
+  rect(317,115,290,76,"#655b5078");
   for(let i=0;i<8;i++){
     const x=314+i*41;
     shape([[x+3,113],[x+19,113],[x+22,195],[x,195]],"#e7cda3");
@@ -7899,31 +8072,42 @@ function drawVirgoHall() {
   }
 }
 function drawSanctuaryRuins(centers,daylight) {
+  const leaves=[
+    mixSky("49666e","9aa27a",daylight),
+    mixSky("30464d","677858",daylight),
+    mixSky("20323b","3e5046",daylight)
+  ];
+  const bark=[mixSky("5d4d52","8f745e",daylight),mixSky("251f30","50423f",daylight)];
+  const marble=mixSky("51546a","aaa4a8",daylight);
+  const eligible=x=>!centers.some(center=>Math.abs(x-center)<301);
+  for(let i=0;i<Math.ceil(world.width/185);i++) {
+    const x=61+i*185;
+    if (!eligible(x)) continue;
+    drawLandscapeTree(x-12,251+(i*7)%11,39+(i*19)%32,leaves,bark,(i%5)-2);
+  }
   for (let x=95;x<world.width-80;x+=184) {
-    if (centers.some(center=>Math.abs(x-center)<301)) continue;
-    const height=39+(x%53), trunk=mixSky("201b2e","58495a",daylight);
-    const leaf=mixSky("242e40","59645c",daylight);
-    const marble=mixSky("51546a","aaa4a8",daylight);
+    if (!eligible(x)) continue;
+    const height=39+x%53;
     if (x%3===0) {
-      const bark=ctx.createLinearGradient(x-12,0,x+13,0);
-      bark.addColorStop(0,trunk);bark.addColorStop(.37,"#765d59");bark.addColorStop(1,trunk);
-      ellipse(x+7,272,29,5,"#171a2a66");
-      zodiacPoly([[x-11,271],[x-6,241],[x-11,219],[x+1,217],[x+8,239],[x+9,270]],bark,trunk,.8);
-      for(let i=0;i<5;i++) line(x-5+i*2,266,x-4+i*2,239+i%2*7,i%2?"#352938":"#95777372",.6);
-      for(let i=0;i<21;i++){
-        const nx=x+(i*31%64)-32, ny=242-height*.25-(i*19)%46;
-        ellipse(nx,ny,10+i%8,7+i%8,i%4===0?"#68836e":i%4===1?"#3c584e":leaf);
-        if(i%3===0) line(nx-4,ny+2,nx+3,ny-3,"#a8b19755",.65);
-      }
-    } else {
-      rect(x-18,271,40,7,marble);
-      zodiacPoly([[x-12,270],[x-12,270-height],[x-1,274-height],[x+8,265-height],[x+13,270-height],[x+13,270]],
-        marble,"#86818c");
-      for (const dx of [-8,-3,3,8]) line(x+dx,278-height,x+dx,269,"#34364c",.9);
-      drawStoneBlock(x+31,282,31,13,marble,"#605e72","#36374c",-.14);
-      drawStoneBlock(x-28,284,16,11,"#8e899b","#625f75","#38364d",.2);
-      drawStoneBlock(x+49,299,36,17,"#868495","#59596f","#343548",.19);
+      drawLandscapeTree(x+4,278,64+x%37,leaves,bark,(x%11)-5);
+      drawStoneBlock(x+36,284,21,12,marble,"#605e72","#36374c",-.21);
+      continue;
     }
+    ellipse(x-14,280,43,6,"#191c2e68");
+    const rock=ctx.createLinearGradient(x+12,270-height,x-12,270);
+    rock.addColorStop(0,mixSky("8e8b9e","dec2aa",daylight));
+    rock.addColorStop(.44,marble);rock.addColorStop(1,"#454354");
+    zodiacPoly([[x-19,270],[x+18,270],[x+23,276],[x-21,276]],"#8e8290","#4d465a",1.1);
+    zodiacPoly([[x-12,270],[x-12,270-height],[x-1,274-height],[x+8,265-height],[x+13,270-height],[x+13,270]],
+      rock,"#4e4a5f",1.1);
+    for (const dx of [-8,-3,3,8]) {
+      line(x+dx,278-height,x+dx,269,"#34364c",.9);
+      line(x+dx+.85,278-height,x+dx+.85,268,"#e5cdb752",.72);
+    }
+    line(x-10,292-height,x+2,303-height,"#443a4c",.9);
+    drawStoneBlock(x+31,282,31,13,marble,"#605e72","#36374c",-.14);
+    drawStoneBlock(x-28,284,16,11,"#8e899b","#625f75","#38364d",.2);
+    drawStoneBlock(x+49,299,36,17,"#868495","#59596f","#343548",.19);
   }
 }
 let athenaStoneModel=null;
@@ -8119,19 +8303,27 @@ function palaceTorch(x,y,intensity=1) {
   ellipse(x+.5,y+1,2.8,5.6,"#ffe2a3");
 }
 function palaceColumn(x,cap,base,stone,shadow) {
-  rect(x-22,base-1,44,8,"#827892");
-  rect(x-28,base+6,56,6,"#4d465d");
-  const shaft=ctx.createLinearGradient(x-16,0,x+16,0);
-  shaft.addColorStop(0,shadow);shaft.addColorStop(.27,stone);shaft.addColorStop(.54,stone);shaft.addColorStop(1,shadow);
-  rect(x-16,cap+10,32,base-cap-11,shaft);
+  const shaft=ctx.createLinearGradient(x-17,0,x+17,0);
+  shaft.addColorStop(0,shadow);shaft.addColorStop(.39,stone);shaft.addColorStop(.78,stone);shaft.addColorStop(1,shadow);
+  zodiacPoly([[x-15,cap+10],[x+15,cap+10],[x+17,base],[x-17,base]],shaft,null);
   for (const dx of [-11,-5,1,7]) {
-    line(x+dx,cap+15,x+dx,base-3,shadow,.9);
-    line(x+dx-1,cap+17,x+dx-1,base-4,"#eee6d633",.6);
+    line(x+dx*.86,cap+15,x+dx,base-4,shadow,.95);
+    line(x+dx*.86+1,cap+17,x+dx+1,base-4,"#eee6d645",.65);
   }
-  line(x-21,cap+5,x+21,cap+5,"#fff0d447",1);
-  line(x-20,base+1,x+20,base+1,"#f9e8d447",1);
-  rect(x-22,cap+4,44,6,"#a29aab");
-  rect(x-27,cap,54,5,"#625971");
+  for (let course=0;course<2;course++) {
+    const y=cap+(base-cap)*(.38+course*.31);
+    line(x-15,y,x+15,y,shadow,.62);
+    line(x-14,y+1,x+13,y+1,"#dcd1c637",.57);
+  }
+  zodiacPoly([[x-17,base-3],[x+17,base-3],[x+22,base+1],[x-22,base+1]],stone,null);
+  rect(x-22,base+1,44,5,shaft);
+  zodiacPoly([[x-22,base+6],[x+22,base+6],[x+28,base+9],[x-28,base+9]],stone,null);
+  rect(x-28,base+9,56,3,shadow);
+  line(x-21,base+1,x+21,base+1,"#f9e8d45f",.9);
+  rect(x-22,cap+4,44,6,shaft);
+  rect(x-27,cap,54,5,shadow);
+  line(x-25,cap+.7,x+26,cap+.7,"#fff0d46c",1);
+  line(x-20,cap+5,x+20,cap+5,"#fff0d447",1);
 }
 function drawCancerFaces(top,bottom,ghost=false,closing=0) {
   for (let i=0;i<Math.floor(world.width/67);i++) {
@@ -8151,8 +8343,8 @@ function drawCancerFaces(top,bottom,ghost=false,closing=0) {
   }
 }
 function drawRoseInterior() {
-  for(let x=42;x<world.width;x+=107) {
-    ctx.save();ctx.translate(x,238);
+  for(const [x,angle,scale] of [[252,-.18,.84],[586,.09,1.18],[world.width-158,-.22,.96]]) {
+    ctx.save();ctx.translate(x,238);ctx.rotate(angle);ctx.scale(scale,scale);
     ctx.beginPath();ctx.moveTo(-26,25);ctx.bezierCurveTo(-15,-33,18,4,25,-42);
     ctx.strokeStyle="#67734c";ctx.lineWidth=4;ctx.stroke();
     for(const [dx,dy,r] of [[-21,7,8],[-7,-14,10],[12,-13,8],[25,-36,11]]) {
@@ -8164,6 +8356,28 @@ function drawRoseInterior() {
   drawPalaceFlowerCarpet(283,450,true);
   for (const [x,y,rx,ry] of palaceRoseZones) drawDangerBed(x,y,rx,ry);
 }
+function drawVirgoGarden() {
+  const meadow=ctx.createLinearGradient(0,276,0,460);
+  meadow.addColorStop(0,"#667b5e");
+  meadow.addColorStop(.48,"#4f6957");
+  meadow.addColorStop(1,"#2d4a42");
+  rect(0,276,world.width,184,meadow);
+  drawPalaceFlowerCarpet(279,457,false);
+  for(let i=0;i<Math.ceil(world.width/21);i++) {
+    const x=i*21+(i*53)%15;
+    const y=277+(i*31)%19;
+    const stem=7+(i*47)%18;
+    const tint=["#a1af74","#718b61","#8fac79"][i%3];
+    line(x-4,y,x-7,y-stem*.65,tint,1.25);
+    line(x,y,x+4,y-stem,tint,1.35);
+    line(x+3,y,x+10,y-stem*.73,"#557252",1.15);
+    if (i%3!==1) {
+      const bloom=["#edb1c8","#c99dd7","#eee1b5"][i%3];
+      ellipse(x+4,y-stem,3.1,2.2,bloom);
+      ellipse(x+2,y-stem-1,1.5,1.2,"#f8e4d3");
+    }
+  }
+}
 function drawPalaceFlowerCarpet(top,bottom,roses) {
   const palette=roses?["#8a374f","#ac4560","#c97482","#e68da0","#88405b"]:
     ["#8d688c","#c48cab","#e7b5c5","#a58ab8","#dcb493"];
@@ -8174,7 +8388,7 @@ function drawPalaceFlowerCarpet(top,bottom,roses) {
       const hash=(col*57+row*79+col*row*13)%101;
       const x=col*gap+(row%2?gap*.48:0)+(hash%11-5)*.8;
       const y=laneY+(hash%9-4)*1.25;
-      const size=.77+depth*1.85+(hash%5)*.25;
+      const size=.77+depth*1.85+(hash%5)*.25+(roses?0:.42);
       line(x-size*.65,y+size*2,x,y,"#527253",.72);
       ellipse(x-size*.55,y+size,1+size*.4,.55+size*.2,"#58785e");
       ellipse(x,y,size*1.4,size*.96,palette[hash%palette.length]);
@@ -8195,27 +8409,43 @@ function drawAquariusFrost(indoor) {
     const y=(i*47+animationTime*(18+i%7))%(indoor?304:412);
     ellipse(x,y,i%6===0?2:1,i%6===0?1.9:.8,i%3?"#d9f4ffb1":"#f2fbff");
   }
+  if (indoor) {
+    drawAquariusCeilingIce();
+    return;
+  }
   for (let x=70;x<world.width;x+=151) {
     const y=294+x%90;
     ellipse(x,y,68,11,"#a5d6f389");
     line(x-56,y,x+39,y-4,"#e0f6ffb0",1);
     line(x-11,y+2,x+23,y-11,"#c6ecffae",1);
     for(const [offset,size] of [[-25,11],[54,18]]) zodiacIce(x+offset,y-7,size,offset*.012);
-    if (indoor) for(let dx=-22;dx<37;dx+=13) {
-      zodiacPoly([[x+dx,71],[x+dx+9,71],[x+dx+4,90+(dx*dx)%28]],"#b5e3fb","#e0f7ff",.65);
-    }
+
+  }
+}
+function drawAquariusCeilingIce() {
+  const sheen=ctx.createLinearGradient(0,55,0,137);
+  sheen.addColorStop(0,"#577ea5");sheen.addColorStop(.5,"#abdff1");sheen.addColorStop(1,"#d9faff");
+  for(let i=0;i<32;i++) {
+    const x=world.width*.25+i*world.width*.023, tip=71+(i*47)%67;
+    zodiacPoly([[x,54],[x+12+i%4,54],[x+5,tip]],sheen,"#b2deee",.65);
+    line(x+3,58,x+5,tip-4,"#e3f9ff9d",.7);
   }
 }
 const popeThroneX = () => world.width-174;
-function drawPopeCarpet(outdoor=false) {
+function drawPopeCarpet(outdoor=false,throneX=popeThroneX()) {
   const start=outdoor?Math.max(28,palaceThreshold()-1020):0;
-  const end=outdoor?world.width:popeThroneX();
-  const top=floor(109)-23, bottom=floor(109)+23;
-  zodiacPoly([[start,top+7],[end,top],[end,bottom],[start,bottom-7]],"#9d233a","#e0aa59",2);
-  line(start,top+12,end,top+5,"#d19754",1.2);
-  line(start,bottom-12,end,bottom-5,"#d19754",1.2);
-  for (let x=start+22;x<end-20;x+=57) {
-    zodiacGem(x,(top+bottom)/2,3,"#d79a51");
+  const end=outdoor?world.width:throneX+55;
+  const center=floor(109);
+  const near=outdoor?24:42, far=outdoor?21:23;
+  const velvet=ctx.createLinearGradient(0,center-near,0,center+near);
+  velvet.addColorStop(0,"#4d172c");velvet.addColorStop(.45,"#a63249");velvet.addColorStop(1,"#6b1b35");
+  zodiacPoly([[start,center-near],[end,center-far],[end,center+far],[start,center+near]],velvet,"#d9a05e",1.75);
+  for(const side of [-1,1]) {
+    line(start,center+side*(near-5),end,center+side*(far-5),"#f6ca7f80",1.35);
+    for(let x=start+30;x<end-17;x+=48) {
+      const depth=(x-start)/(end-start), y=center+side*(near+(far-near)*depth-9);
+      zodiacPoly([[x-4,y],[x,y-2],[x+4,y],[x,y+2]],"#e5a9658c",null);
+    }
   }
 }
 function drawIlluminatedBook(x,y) {
@@ -8234,11 +8464,16 @@ function drawIlluminatedBook(x,y) {
   line(4,-5,9,3,"#a92751",1.2);
   ctx.restore();
 }
-function drawPopeThrone() {
+function drawPopeThrone(x=popeThroneX()) {
   ctx.save();
-  ctx.translate(popeThroneX(),floor(109));
-  rect(-84,-13,168,13,"#805039");
-  rect(-70,-24,140,12,"#b17a47");
+  ctx.translate(x,floor(109));
+  ellipse(22,5,120,18,"#160d1c88");
+  for(let tier=0;tier<3;tier++) {
+    const half=92-tier*12, y=-tier*10;
+    zodiacPoly([[-half,y],[-half+11,y-10],[half+5,y-10],[half+15,y]],"#b98559","#4f2e31",1);
+    zodiacPoly([[-half,y],[half+15,y],[half+14,y+6],[-half,y+6]],"#61383a",null);
+    line(-half+2,y,half+12,y,"#e0ad76",1);
+  }
   zodiacPlate([[-43,-27],[-41,-119],[-29,-148],[0,-163],[29,-148],[41,-119],[43,-27]],"#bc8143");
   zodiacPoly([[-32,-52],[-31,-113],[-24,-137],[0,-148],[24,-137],[31,-113],[32,-52]],"#761d36","#f0c478",1.7);
   for (const x of [-15,0,15]) for (const y of [-120,-100,-80]) zodiacGem(x,y,3,"#bc5b64");
@@ -8305,7 +8540,135 @@ function drawSagittariusStoneWords(center,top,width,scale=1) {
   carve("艾俄洛斯",161,19);
   ctx.restore();
 }
-function drawPalaceInterior(id,dawn) {
+function drawPalaceSetPiece(id) {
+  const x=Math.min(world.width-128,id==="saga"?430:594);
+  const y=274;
+  ctx.save();
+  ctx.translate(x,y);
+  switch(id) {
+    case "mu": {
+      const iron=ctx.createLinearGradient(-45,-74,44,-18);
+      iron.addColorStop(0,"#c9aab0");iron.addColorStop(.45,"#716478");iron.addColorStop(1,"#332b43");
+      ellipse(8,2,63,9,"#140f2179");
+      zodiacPoly([[-43,-23],[-29,-44],[26,-44],[45,-24],[39,-6],[-38,-6]],"#785361","#392738",1.5);
+      zodiacPoly([[-43,-23],[45,-24],[39,-6],[-38,-6]],"#4e3544",null);
+      zodiacPoly([[-44,-53],[-33,-62],[39,-62],[27,-51],[15,-48],[10,-35],[23,-30],[-26,-30],[-13,-37],[-17,-49]],iron,"#30243b",1.2);
+      line(-36,-60,35,-60,"#ead1c0",1);
+      line(32,-28,59,-40,"#b99970",3);
+      zodiacPlate([[52,-39],[56,-47],[65,-44],[61,-35]],"#9d8d9a");
+      break;
+    }
+    case "alde":
+      drawStoneBlock(-17,-2,83,97,"#bc9d86","#7e656a","#453342",-.09);
+      drawStoneBlock(43,2,36,24,"#b49c83","#79606a","#402d3c",.14);
+      drawStoneBlock(-55,3,25,19,"#9d857a","#684f60","#362839",-.22);
+      line(-34,-79,-20,-54,"#2f2331",2);
+      line(-20,-54,-25,-33,"#2f2331",1.6);
+      line(-25,-33,2,-14,"#2f2331",1.5);
+      break;
+    case "aiolia": {
+      ellipse(10,3,63,8,"#23162585");
+      zodiacPoly([[-48,-8],[-30,-23],[48,-23],[60,-5],[49,2],[-45,2]],"#82665f","#493541",1.2);
+      const bronze=ctx.createLinearGradient(-34,-92,48,-23);
+      bronze.addColorStop(0,"#edbd78");bronze.addColorStop(.54,"#976139");bronze.addColorStop(1,"#4d343b");
+      zodiacPoly([[-27,-24],[-37,-65],[-25,-87],[-12,-92],[-7,-103],[8,-103],[14,-92],[28,-86],[39,-65],[29,-25],[0,-16]],bronze,"#4b313a",1.5);
+      zodiacPoly([[-20,-77],[0,-83],[21,-76],[19,-49],[0,-35],[-18,-48]],"#a77246","#f0c885",1.15);
+      line(-14,-68,-4,-65,"#412536",2);line(4,-65,14,-68,"#412536",2);
+      line(-3,-56,4,-56,"#f2c67d",2);
+      break;
+    }
+    case "shaka": {
+      ellipse(6,2,79,10,"#2633379c");
+      zodiacPoly([[-70,-11],[-52,-23],[57,-23],[70,-11],[63,3],[-64,3]],"#778c7b","#414f54",1.3);
+      ellipse(0,-12,59,10,"#b4c6bb");ellipse(0,-13,52,7,"#5b919d");
+      ctx.save();ctx.beginPath();ctx.ellipse(0,-13,50,6.5,0,0,Math.PI*2);ctx.clip();
+      for(let i=0;i<5;i++) {
+        const offset=Math.sin(animationTime*.7+i)*9;
+        line(-46+i*10,-15+i,4+i*8+offset,-15+i,"#d7edf0a0",.85);
+      }
+      ctx.restore();
+      for(const [dx,dy] of [[-33,-13],[26,-11]]) {
+        ellipse(dx,dy,11,2.5,"#4e755d");
+        zodiacPoly([[dx-7,dy],[dx-7,dy-5],[dx-2,dy-3],[dx,dy-8],[dx+4,dy-4],[dx+7,dy-5],[dx+5,dy]],"#db9abe",null);
+      }
+      break;
+    }
+    case "dohko":
+      ellipse(5,1,67,8,"#17152278");
+      zodiacPoly([[-55,-9],[-47,-82],[42,-82],[54,-9],[43,0],[-44,0]],"#4e453c","#302733",1.3);
+      zodiacPoly([[-55,-9],[54,-9],[46,-20],[-47,-20]],"#a58962",null);
+      for(const [offset,angle] of [[-26,-.27],[0,.12],[24,.3]]) {
+        ctx.save();ctx.translate(offset,-23);ctx.rotate(angle);
+        line(0,0,0,-69,"#9d7646",4);
+        zodiacPlate([[-4,-65],[0,-85],[5,-65],[0,-61]],"#d6b571");
+        ctx.restore();
+      }
+      break;
+    case "milo":
+      drawStoneBlock(0,0,64,34,"#c3a389","#7c5960","#49313e");
+      zodiacPoly([[-36,-29],[-28,-36],[28,-36],[39,-28],[31,-22],[-28,-22]],"#a07455","#58353d",1);
+      break;
+    case "aiolos":
+      ellipse(6,1,61,8,"#0f0d1e99");
+      zodiacPoly([[-55,-11],[-40,-21],[39,-21],[55,-12],[51,0],[-51,0]],"#494451","#221f31",1.3);
+      line(-40,-20,39,-20,"#9b8d9d",1);
+      line(-31,-12,-5,-12,"#b69b6760",1);
+      line(5,-12,31,-12,"#b69b6760",1);
+      break;
+    case "shura":
+      ctx.save();ctx.beginPath();ctx.rect(-57,-145,112,103);ctx.clip();
+      zodiacPoly([[-57,-142],[54,-142],[50,-51],[-49,-51]],"#696079","#343044",1.6);
+      line(-50,-130,49,-130,"#ada2aa",1);
+      line(-66,-57,66,-129,"#262239",5);
+      line(-66,-54,66,-126,"#c5a5a1",1.15);
+      ctx.restore();
+      break;
+    case "camus":
+      ellipse(9,3,64,9,"#1a314f91");
+      zodiacIce(-22,-3,30,-.21);
+      zodiacIce(28,-2,26,.19);
+      zodiacIce(3,-7,51,.04);
+      line(-24,-2,41,-2,"#bcf2ff8c",1.2);
+      break;
+  }
+  ctx.restore();
+}
+
+function drawGeminiMirrorWall(live=false) {
+  const top=65, bottom=269;
+  const glass=ctx.createLinearGradient(0,top,0,bottom);
+  glass.addColorStop(0,"#252b49");
+  glass.addColorStop(.48,"#526181");
+  glass.addColorStop(1,"#28344f");
+  rect(0,top,world.width,bottom-top,glass);
+  ctx.save();
+  ctx.beginPath();ctx.rect(0,top,world.width,bottom-top);ctx.clip();
+  for(let x=43;x<world.width+182;x+=182) {
+    zodiacPoly([[x+14,bottom],[x+118,top],[x+158,top],[x+55,bottom]],"#cfdef015",null);
+    line(x+26,bottom,x+145,top,"#cad7f045",.85);
+    line(x,top,x,bottom,"#d7e1f166",1.35);
+    line(x+2,top,x+2,bottom,"#0e183299",1.2);
+  }
+  if (live && player) {
+    ctx.save();
+    ctx.translate(0,37);
+    ctx.scale(1,.57);
+    ctx.globalAlpha=.48;
+    actor(player,true,animationTime);
+    for(const foe of foes) {
+      if (foe.mirrorSide!==1 || foe.hp<=0) continue;
+      ctx.globalAlpha=foe.illusion?.46:.91;
+      if (foe.windup && !foe.illusion) drawBossArea({...foe.windup,name:""},false);
+      actor(foe,false,animationTime);
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+  line(0,top,world.width,top,"#abb6d288",1.6);
+  line(0,bottom,world.width,bottom,"#9daacaad",1.35);
+}
+
+function drawPalaceInterior(id,dawn,throneX=popeThroneX(),liveMirror=false) {
   const royal=id==="pope", openSky=id==="shaka", sagittarius=id==="aiolos", cancer=id==="deathmask";
   const litSagittarius=sagittarius && Boolean(zodiacRun?.sagittariusTorches) &&
     !["zodiac-memory","zodiac-memory-paused"].includes(state);
@@ -8328,82 +8691,65 @@ function drawPalaceInterior(id,dawn) {
     if(i%4===0) line(x+5,y,x+12,y+5,"#1c172c55",.75);
   }
   if (royal) {
-    drawPopeCarpet();
+    drawPopeCarpet(false,throneX);
     rect(0,52,world.width,4,"#d59d4d");
     rect(0,264,world.width,4,"#a9713f");
   }
+  if(id==="saga") drawGeminiMirrorWall(liveMirror);
   for(let x=43;x<world.width;x+=182) {
-    ctx.beginPath();ctx.moveTo(x,239);ctx.lineTo(x,117);
-    ctx.quadraticCurveTo(x+91,47,x+182,117);ctx.lineTo(x+182,239);ctx.closePath();
-    if (!openSky) {ctx.fillStyle=royal?"#741d30":id==="saga"?"#1f1636":"#251e3485";ctx.fill();}
-    ctx.strokeStyle=royal?"#d2a258":"#ab8aa266";ctx.lineWidth=2;ctx.stroke();
+    if(id!=="saga") {
+      ctx.beginPath();ctx.moveTo(x,239);ctx.lineTo(x,117);
+      ctx.quadraticCurveTo(x+91,47,x+182,117);ctx.lineTo(x+182,239);ctx.closePath();
+      if (!openSky) {ctx.fillStyle=royal?"#741d30":"#251e3485";ctx.fill();}
+      ctx.strokeStyle=royal?"#d2a258":"#ab8aa266";ctx.lineWidth=2;ctx.stroke();
+    }
+    const columnShadow=ctx.createLinearGradient(x,273,x-44,310);
+    columnShadow.addColorStop(0,"#110f2477");
+    columnShadow.addColorStop(1,"#110f2400");
+    zodiacPoly([[x-25,271],[x+24,271],[x-19,305],[x-59,305]],columnShadow,null);
     palaceColumn(x,65,260,royal?"#e1bf83":id==="shaka"?"#d2ccd0":id==="camus"?"#819fbb":"#746980",royal?"#926040":id==="camus"?"#455d82":"#453950");
     if (royal) {
       for (const offset of [40,90,140]) for (const y of [127,199,226]) {
         zodiacPoly([[x+offset,y-9],[x+offset+6,y],[x+offset,y+9],[x+offset-6,y]],"#9f3446","#c79151",.8);
       }
     }
-    if (id==="saga") {
-      ctx.save();ctx.globalAlpha=.27;
-      palaceColumn(x+87,31,146,"#8b7699","#3a2e64");
-      ctx.restore();
-
-
-      const flicker=Math.sin(animationTime*2+x)*4;
-      drawPerspectiveMirror(x+91,233,66,128,(Math.floor(x/182)%2?-1:1)*.34,{mounted:true,gleam:flicker*.2});
-      palaceTorch(x+125,151+flicker);
-    } else if (cancer) {
+    if (cancer) {
       const glow=ctx.createRadialGradient(x+89,169,1,x+89,169,54);
       glow.addColorStop(0,"#a7e49c75");glow.addColorStop(.45,"#76bc8050");glow.addColorStop(1,"#426b5b00");
       ellipse(x+89,169,54,63,glow);
       ellipse(x+89,173,4,9,"#a6d78ceb");
-    } else if (!openSky && (!sagittarius || litSagittarius)) {
-      palaceTorch(x+87,164,id==="milo"?1.24:1);
+    } else if (id!=="saga" && !openSky && (!sagittarius || litSagittarius)) {
       if (id==="milo") {
-        palaceTorch(x+42,215,1.15);
-        palaceTorch(x+132,215,1.15);
-      }
+        const center=x+91;
+        const torchlight=ctx.createRadialGradient(center,204,6,center,218,83);
+        torchlight.addColorStop(0,"#ffb27952");
+        torchlight.addColorStop(.53,"#c06a4833");
+        torchlight.addColorStop(1,"#7d362600");
+        ellipse(center,218,82,66,torchlight);
+        for(const offset of [-48,48]) {
+          const tx=center+offset;
+          zodiacPoly([[tx-7,192],[tx+7,192],[tx+6,215],[tx,225],[tx-6,215]],"#4d3848","#9e6c51",1.1);
+          line(tx-4,196,tx-4,213,"#d39263",.85);
+          palaceTorch(tx,182,1.17);
+        }
+      } else if (!["aphro","camus"].includes(id)) palaceTorch(x+87,164);
     }
   }
-  if (id==="mu" && !ariesLessonActive()) {
-    const x=393;
-    rect(x-42,235,84,12,"#7e6265");
-    rect(x-48,247,96,7,"#ad8777");
-    zodiacPlate([[x-26,230],[x-35,212],[x-24,195],[x-13,206],[x,200],[x+9,216],[x+3,233]],"#c7b7b1");
-    zodiacPlate([[x+14,227],[x+9,211],[x+19,197],[x+25,203],[x+34,207],[x+31,220]],"#c4a374");
-    line(x+2,227,x+28,206,"#f1cb97",2);
-  }
-  if (id==="alde") {
-    const x=650;
-    for(const [dx,dy] of [[0,0],[28,8],[-14,18]]) {
-      line(x+dx,173+dy,x+dx+19,212+dy,"#c8a29b",2);
-      line(x+dx+19,212+dy,x+dx+9,232+dy,"#241a2a",3);
-      line(x+dx+9,232+dy,x+dx+43,257+dy,"#201824",2);
-    }
-    zodiacPoly([[x-29,308],[x-17,293],[x+16,287],[x+38,299],[x+27,316],[x-9,318]],"#625367","#261f31");
-    line(x-12,305,x+16,294,"#b29495",1.2);
-  }
+  if (openSky) drawVirgoGarden();
+  if (id!=="mu" || !ariesLessonActive()) drawPalaceSetPiece(id);
   if (sagittarius && zodiacRun?.sagittariusInscription && !["zodiac-memory","zodiac-memory-paused"].includes(state)) {
     drawSagittariusStoneWords(560,81,565,.76);
   }
   if (id==="deathmask") drawCancerFaces(115,248,false,state==="zodiac-episode" && currentZodiacAct()?.[0]==="最后一盏灯"?zodiacRun.episode.time/1.65:0);
   if (id==="aphro") drawRoseInterior();
-  if (id==="shaka") for(let x=110;x<world.width;x+=168) {
-    line(x,242,x-7,141,"#524747",8);
-    for (const [dx,dy,rx] of [[-23,-33,41],[1,-53,45],[27,-33,37]]) ellipse(x+dx,172+dy,rx,34,"#617850");
-    ellipse(x,251,49,16,"#53664b");
-    for(let i=0;i<7;i++) {
-      const dx=(i-3)*11,y=244-(i*14%26);
-      line(x+dx,256,x+dx+2,y,"#77885b",2);
-      ellipse(x+dx+2,y,5,4,["#dfadbb","#dac08b","#b4789e"][i%3]);
-    }
-    ellipse(x+52,268,20,7,"#496d62");
-    ellipse(x+52,266,9,3,"#b097b7");
-  }
   if (id==="camus") drawAquariusFrost(true);
   if (id==="pope") {
     // The Athena statue stands in the courtyard beyond the hall.
-    drawPopeThrone();
+    const throneY=floor(109);
+    const light=ctx.createRadialGradient(throneX,throneY-101,9,throneX,throneY-57,210);
+    light.addColorStop(0,"#ffc87a42");light.addColorStop(.55,"#ef867320");light.addColorStop(1,"#ec917a00");
+    ellipse(throneX,throneY-79,203,152,light);
+    drawPopeThrone(throneX);
   }
   const house=zodiacRoster[id][1],color=zodiacRoster[id][2];
   ctx.save();ctx.textAlign="center";ctx.font="700 17px system-ui";ctx.fillStyle=color;
@@ -8437,10 +8783,17 @@ function drawGeminiDimension() {
     }
     ctx.restore();
   }
-  rect(0,278,world.width,182,"#161933");
-  for (let y=290;y<460;y+=28) line(0,y,world.width,y,"#5b518d",1);
-  for (let x=-70;x<world.width;x+=108) line(x,454,x+54,278,"#4c6595",1);
-  line(0,277,world.width,277,"#a392ed",2);
+  for(let i=0;i<9;i++) {
+    const x=(i+.37)*world.width/9, y=263-(i*37)%81;
+    zodiacPoly([[x-65,y],[x+5,y-37],[x+77,y+14],[x+19,y+24]],"#4d527b82",null);
+    zodiacPoly([[x-65,y],[x+19,y+24],[x+16,y+32],[x-64,y+6]],"#293554",null);
+    line(x-65,y,x+19,y+24,"#b8b4ec55",.95);
+  }
+  const floorLight=ctx.createLinearGradient(0,277,0,460);
+  floorLight.addColorStop(0,"#3c3f66");floorLight.addColorStop(.45,"#242945");floorLight.addColorStop(1,"#11172d");
+  rect(0,278,world.width,182,floorLight);
+  drawGroundPerspective(world.width,278,true);
+  line(0,277,world.width,277,"#a392ed8f",1.3);
 }
 function virgoBossRealm() {
   return zodiacHouse()==="shaka" && zodiacRun.indoor &&
@@ -8449,7 +8802,7 @@ function virgoBossRealm() {
 function activeVirgoRealm() {
   return Math.max(player.wheelRealm || 0,virgoBossRealm()?Math.max(1,zodiacRun.wheelRealm || 0):0);
 }
-function sanctuaryBackdrop(dawn=0,storyUnderworld=false) {
+function sanctuaryBackdrop(dawn=0,storyUnderworld=false,stageProps=null) {
   const underworld=storyUnderworld || Boolean(underworldDuel);
   if (!underworld && zodiacRun.geminiDimension) {
     drawGeminiDimension();
@@ -8457,7 +8810,7 @@ function sanctuaryBackdrop(dawn=0,storyUnderworld=false) {
   }
   if (!underworld && activeVirgoRealm()>0) { drawVirgoHall(); return; }
   if (zodiacRun.indoor && !zodiacRun.popeCourtyard && !underworld && !(state==="zodiac-episode" && zodiacHouse()==="pope" && (!zodiacRun.episode.resumePhase || zodiacRun.episode.resumePhase==="return" && zodiacRun.episode.index>1))) {
-    drawPalaceInterior(zodiacHouse(),dawn);
+    drawPalaceInterior(zodiacHouse(),dawn,undefined,Boolean(stageProps));
     if (zodiacRun.sagittariusArena) {
       rect(0,0,world.width,460,"#201240a0");
       for (let i=0;i<42;i++) {
@@ -8504,18 +8857,33 @@ function sanctuaryBackdrop(dawn=0,storyUnderworld=false) {
     underworld?"#355746":mixSky("2a3553","8b8594",daylight),
     underworld?"#1b382f":mixSky("1b2540","615d73",daylight),
     underworld?"#102820":mixSky("121b34","555167",daylight));
+  if (!underworld && daylight>0) {
+    ctx.save();ctx.globalAlpha=daylight;
+    drawDaylightSanctuaryMountains(world.width,276);
+    ctx.restore();
+  }
   if (underworld) {
     const abyss = ctx.createLinearGradient(0,223,0,460);
     abyss.addColorStop(0,"#5b8662");
     abyss.addColorStop(.38,"#284738");
     abyss.addColorStop(1,"#0a1e19");
     rect(0,237,world.width,223,abyss);
-    for (let x=0;x<world.width;x+=137) {
-      const peak = 246+((x*7)%49);
-      zodiacPoly([[x,460],[x+27,peak],[x+50,peak-24],[x+72,peak+13],[x+113,460]], "#19362c","#43654e");
-      ellipse(x+69,246,50,6,"#b0e6a327");
+    for(let i=0;i<Math.ceil(world.width/149);i++) {
+      const x=i*149+(i*31)%41, peak=206+(i*37)%58, base=298+(i*17)%24;
+      const light=ctx.createLinearGradient(x,peak,x+78,base);
+      light.addColorStop(0,"#5b896c");light.addColorStop(.52,"#345e4e");light.addColorStop(1,"#182e29");
+      zodiacPoly([[x-19,base],[x+9,peak+31],[x+38,peak],[x+49,peak+18],[x+71,peak+33],[x+94,base]],light,"#263e36",1);
+      zodiacPoly([[x+38,peak],[x+49,peak+18],[x+71,peak+33],[x+94,base],[x+39,base],[x+28,peak+48]],"#203a34",null);
+      line(x+9,peak+31,x+38,peak,"#b5d29c70",1.35);
+      line(x+12,peak+47,x+27,peak+32,"#90ab8465",.9);
     }
-    rect(0,296,world.width,164,"#0d2b2185");
+    const mist=ctx.createLinearGradient(0,257,0,355);
+    mist.addColorStop(0,"#6b9b6200");mist.addColorStop(.35,"#8bb28b56");mist.addColorStop(1,"#14312700");
+    rect(0,257,world.width,98,mist);
+    const soil=ctx.createLinearGradient(0,295,0,460);
+    soil.addColorStop(0,"#192e2db8");soil.addColorStop(1,"#0b211d");
+    rect(0,296,world.width,164,soil);
+    drawGroundPerspective(world.width,302);
     ctx.save();ctx.globalAlpha=.72;drawCancerFaces(128,248,true);ctx.restore();
     ctx.save();ctx.textAlign="center";ctx.font="700 32px system-ui";ctx.fillStyle="#bee3ac";
     ctx.fillText(uiText("黄泉比良坂"),492,139);ctx.restore();
@@ -8542,17 +8910,19 @@ function sanctuaryBackdrop(dawn=0,storyUnderworld=false) {
   ctx.save();
   ctx.textAlign="center";
   for (const cx of centers) {
-    rect(cx-258,160,516,96,"#20253d");
+    const hallShadow=ctx.createLinearGradient(0,164,0,264);
+    hallShadow.addColorStop(0,mixSky("101428","6d6369",daylight));
+    hallShadow.addColorStop(.61,mixSky("20253d","98877d",daylight));
+    hallShadow.addColorStop(1,"#2c293d");
+    rect(cx-258,160,516,96,hallShadow);
+    zodiacPoly([[cx+279,163],[cx,101],[cx+21,98],[cx+299,158],[cx+286,170]],mixSky("2a2e43","77666b",daylight),null);
     zodiacPoly([[cx-279,163],[cx,101],[cx+279,163]],slate,"#717288");
     zodiacPoly([[cx-239,158],[cx,115],[cx+239,158]],"#272d46","#9692a0");
     rect(cx-266,162,532,12,"#858396");
     rect(cx-267,174,534,6,"#393e5b");
     for (const dx of [-222,-143,-88,88,143,222]) {
       const x=cx+dx;
-      rect(x-19,180,38,8,"#9490a1");
-      rect(x-15,188,30,60,slate);
-      for (const groove of [-9,-3,3,9]) line(x+groove,190,x+groove*.8,246,"#252a46",1.2);
-      rect(x-20,248,40,8,"#72728d");
+      palaceColumn(x,180,244,mixSky("77768d","c2ab96",daylight),mixSky("39394f","70606a",daylight));
     }
     for(let i=0;i<3;i++) rect(cx-268-i*8,256+i*7,536+i*16,7,i%2?"#535671":"#75758b");
     ellipse(cx,143,22,22,color+"30");
@@ -8571,11 +8941,13 @@ function sanctuaryBackdrop(dawn=0,storyUnderworld=false) {
   }
   ctx.restore();
   if (zodiacHouse()==="pope") {
-    drawAthenaStatue(athenaStatueX,daylight);
     drawPopeCarpet(true);
+    if (stageProps) stageProps.push({y:(433-312)/.82,paint:()=>drawAthenaStatue(athenaStatueX,daylight)});
+    else drawAthenaStatue(athenaStatueX,daylight);
   }
   if (zodiacHouse()==="dohko" && zodiacRun.frozenFighter && state!=="zodiac-dialogue") {
-    drawLibraIce(270,floor(110),.7);
+    if (stageProps) stageProps.push({y:110,paint:()=>drawLibraIce(270,floor(110),.7)});
+    else drawLibraIce(270,floor(110),.7);
   }
   if (zodiacHouse() === "aphro") drawPalaceFlowerCarpet(285,452,true);
   if (zodiacHouse() === "aphro") for (const [x,y,rx,ry] of roseZones) {
@@ -9607,7 +9979,7 @@ function paintCinemaActor(a, hero, time) {
   const windingUp = !hero && !a.moving && !a.stun && a.strike > 0 && a.strike < .22;
   const punch = !hero && a.swing > 0 ? Math.sin(Math.PI * a.swing / .25) : 0;
   let lean = a.moving ? .065 : 0;
-  let handX = 19 - stride * 7;
+  let handX = 19 + stride * (zodiacDesign?6:-7);
   let handY = -46 - Math.abs(stride) * 3;
   let bladeAngle = -.45;
   let step = 0;
@@ -9715,10 +10087,12 @@ function paintCinemaActor(a, hero, time) {
   if (bullBrace) lean-=bullBrace*.018;
   if (character==="shura" && a.windup) lean-=windupTime*.16;
   const load=restBend+(action?Math.max(0,1-progress*2.3)*5*swing:0)+(braced?swing*6:0)+bullBrace;
-  const bob=(a.moving?-Math.abs(stride)*2.5:0)+load*.43;
+  const bob=(a.moving?(zodiacDesign?-Math.abs(stride)*3.1:-Math.abs(stride)*2.5):0)+load*.43;
+  if (zodiacDesign && a.moving && !action) lean+=stride*.025;
+  if (zodiacDesign && a.stun>0 && a.flash) lean-=Math.min(.105,a.flash*.65);
   const rearX=gesture==="bow" ? -15-swing*12 :
     gesture==="aurora" ? -7 : gesture==="wave" || gesture==="grab" ? -20+swing*27 :
-    gesture==="guard" ? -14+swing*24 : -19+stride*6-swing*9;
+    gesture==="guard" ? -14+swing*24 : -19+stride*(zodiacDesign?-5:6)-swing*9;
   const rearY=gesture==="bow" ? -65 : gesture==="aurora" ? handY :
     gesture==="wave" || gesture==="grab" || gesture==="guard" ? handY+5 : -48-Math.abs(stride)*3-swing*6;
   ellipse(x,y,23,7,"#06120ebb");
@@ -10051,9 +10425,10 @@ function drawBattleSceneTitle(scene) {
   ctx.restore();
 }
 function drawBossArea({shape,x,y,face,range,width=25,wheel,name,move,art,left=0,duration=.92},active) {
-  const border = active ? "#ffe6aa" : move?.underworld?"#f19cf1":art==="aurora"?"#99e9ff":
+  const swordLane=shape==="lane" && swordCutsTerrain(art);
+  const border = swordLane?"#c9f8e6":active ? "#ffe6aa" : move?.underworld?"#f19cf1":art==="aurora"?"#99e9ff":
     shape==="annulus"?"#d8b5ff":shape==="cross"?"#fff497":"#ffaf85";
-  const fill = active ? "#ffbd5599" : move?.underworld?"#a648c56b":art==="aurora"?"#48a8d577":
+  const fill = swordLane?(active?"#c1ffe333":"#32986e35"):active ? "#ffbd5599" : move?.underworld?"#a648c56b":art==="aurora"?"#48a8d577":
     shape==="annulus"?"#9266d065":shape==="cross"?"#ebc86162":"#f274554d";
   if (shape === "cross") {
     const y0=floor(y), horizontal=width*.82, vertical=range*.45*.82;
@@ -10089,14 +10464,13 @@ function drawBossArea({shape,x,y,face,range,width=25,wheel,name,move,art,left=0,
       const tip=x+(end-x)*sweep;
       line(x,center,tip,center,art==="shock"?"#ffe0a6":"#f6fff5",2.6);
       ellipse(tip,center,4,2.5,art==="shock"?"#fff1ba":"#ffffff");
-      if (swordCutsTerrain(art)) {
-        const cut=planSwordFissure(art,x,y,face,range,true);
-        if (cut) {
-          const y=floor(cut.y);
-          line(cut.x-cut.wide,y,cut.x+cut.wide,y,"#fff0abc4",3);
-          ellipse(cut.x,y,8,4,"#ffe5a2");
-        }
-      }
+    }
+    if (active && swordLane) {
+      const flash=clamp(left/duration,0,1);
+      ctx.save();ctx.globalAlpha*=flash;
+      line(x,center,end,center,"#8df7ce99",8);
+      line(x,center,end,center,"#f1fff9",2);
+      ctx.restore();
     }
   } else {
     const verticalRadius = range*.82/1.45;
@@ -10444,10 +10818,15 @@ function drawTerrain() {
   if (!underworldDuel) for (const cut of swordFissures) {
     const y=floor(cut.y), spread=cut.deep*.82;
     const left=cut.x-cut.wide, right=cut.x+cut.wide;
-    zodiacPoly([[left,y-spread],[right,y-spread],[right,y+spread],[left,y+spread]],"#22151d","#c38560",1.5);
-    line(left,y-spread+3,right,y-spread+3,"#6d3d43",1);
-    line(left,y,right,y,"#140f18",1.6);
-    line(left,y+spread-1,right,y+spread-1,"#f2bd87",1.15);
+    if (cut.revealAt>animationTime) {
+      line(left,y,right,y,"#ebfff4",2);
+      continue;
+    }
+    const inset=spread*.65;
+    zodiacPoly([[left,y],[right,y],[right-3,y-inset],[left+3,y-inset]],"#211a29",null);
+    zodiacPoly([[left,y],[right,y],[right-3,y+inset],[left+3,y+inset]],"#58393f",null);
+    line(left,y,right,y,"#110f1a",2);
+    line(left+3,y+inset,right-3,y+inset,"#ddad86",.85);
   }
   if (isTrainingBattle() || zodiacRun) return;
   const terrain = mapTerrain[selectedMap];
@@ -10565,35 +10944,41 @@ function paintCinemaSaori(x,y,t,reach=0) {
 function cinemaCaption(title,caption) {
   const {width,height}=canvas;
   ctx.save();
-  const subtitleHeight=testEdition ? 109 : 76;
-  const shade=ctx.createLinearGradient(0,height-subtitleHeight,0,height);
-  shade.addColorStop(0,"#10102000");
-  shade.addColorStop(.4,"#101020e8");
-  shade.addColorStop(1,"#0b0c1af7");
-  rect(0,height-subtitleHeight,width,subtitleHeight,shade);
-  rect(0,0,width,12,"#111020d0");
+  const mobileStoryControls=document.body?.classList.contains("mobile-landscape") &&
+    (state==="zodiac-episode" && currentZodiacAct()?.[4] || zodiacRun?.cutscene?.dispatch?.active);
+  const textWidth=width*(mobileStoryControls ? .58 : .85);
   ctx.textAlign="center";ctx.textBaseline="middle";
-  if (testEdition) {
-    ctx.fillStyle="#edcf9f";ctx.font="600 14px system-ui";
-    ctx.fillText(uiText(title),width/2,height-63);
-    for (const side of [-1,1]) {
-      const edge=width/2+side*160;
-      line(edge,height-63,edge+side*55,height-63,"#e4bf766b",1);
-    }
-  }
-  ctx.fillStyle="#fff2d9";ctx.font="700 19px system-ui";
+  ctx.font="700 19px system-ui";
   const lines=[];
   let row="";
   const measure=text=>ctx.measureText(text)?.width ?? [...text].length*19;
   for (const glyph of uiText(caption.replace(/^旁白[：:] */, ""))) {
-    if (row && measure(row+glyph)>width*.85 && !/[，。！？、：；]/.test(glyph)) {
+    if (row && measure(row+glyph)>textWidth && !/[，。！？、：；]/.test(glyph)) {
       lines.push(row);
       row="";
     }
     row+=glyph;
   }
   if (row) lines.push(row);
-  lines.forEach((line,index)=>ctx.fillText(line,width/2,height-(lines.length>1?39:28)+index*23,width*.91));
+  const baseY=height-28-(lines.length-1)*21;
+  const titleY=baseY-24;
+  const shadeTop=Math.min(height-76,baseY-(testEdition?48:24));
+  const shade=ctx.createLinearGradient(0,shadeTop,0,height);
+  shade.addColorStop(0,"#10102000");
+  shade.addColorStop(.4,"#101020e8");
+  shade.addColorStop(1,"#0b0c1af7");
+  rect(0,shadeTop,width,height-shadeTop,shade);
+  rect(0,0,width,12,"#111020d0");
+  if (testEdition) {
+    ctx.fillStyle="#edcf9f";ctx.font="600 14px system-ui";
+    ctx.fillText(uiText(title),width/2,titleY);
+    for (const side of [-1,1]) {
+      const edge=width/2+side*160;
+      line(edge,titleY,edge+side*55,titleY,"#e4bf766b",1);
+    }
+  }
+  ctx.fillStyle="#fff2d9";ctx.font="700 19px system-ui";
+  lines.forEach((line,index)=>ctx.fillText(line,width/2,baseY+index*21,textWidth+12));
   ctx.restore();
 }
 function cinemaHalo(x,y,radius,color) {
@@ -10602,14 +10987,133 @@ function cinemaHalo(x,y,radius,color) {
   glow.addColorStop(1,"#00000000");
   ellipse(x,y,radius,radius,glow);
 }
+function drawGlacierMemory(time=0) {
+  const ground=floor(110);
+  const sky=ctx.createLinearGradient(0,0,0,ground);
+  sky.addColorStop(0,"#374761");sky.addColorStop(.42,"#69819c");sky.addColorStop(1,"#e7a7a3");
+  rect(0,0,canvas.width,460,sky);
+  const dusk=ctx.createRadialGradient(762,136,8,762,136,205);
+  dusk.addColorStop(0,"#ffd8b58c");dusk.addColorStop(1,"#f7a29b00");
+  ellipse(762,136,205,150,dusk);
+  for (const [x,y,scale] of [[64,100,.9],[355,73,1.27],[745,122,1.04]]) {
+    ctx.save();ctx.translate(x+Math.sin(time*.11+x)*6,y);ctx.scale(scale,scale);
+    const cloud=ctx.createLinearGradient(0,-20,0,34);
+    cloud.addColorStop(0,"#f09f9c");cloud.addColorStop(.48,"#aa566f");cloud.addColorStop(1,"#6c405d11");
+    ctx.beginPath();ctx.moveTo(-135,16);
+    ctx.bezierCurveTo(-103,8,-99,-8,-66,-5);
+    ctx.bezierCurveTo(-43,-37,-12,-27,14,-15);
+    ctx.bezierCurveTo(58,-29,67,0,96,-1);
+    ctx.bezierCurveTo(131,5,150,11,178,20);
+    ctx.bezierCurveTo(77,26,-43,36,-135,16);
+    ctx.closePath();ctx.fillStyle=cloud;ctx.fill();ctx.restore();
+  }
+  drawMountainRidges(canvas.width,271,"#8b9ead","#718697","#6a8090");
+  const heights=[[-60,286],[106,152],[172,221],[284,108],[353,180],[410,226],[528,156],[624,94],[700,198],[786,161],[922,249],[1015,194]];
+  const ice=ctx.createLinearGradient(0,98,0,ground);
+  ice.addColorStop(0,"#d7e5eb");ice.addColorStop(.52,"#86a9c4");ice.addColorStop(1,"#617f9b");
+  zodiacPoly([...heights,[1015,ground+9],[-60,ground+9]],ice,null);
+  for (const [left,peak,right] of [[0,1,2],[2,3,4],[6,7,8],[8,9,10]]) {
+    const [lx,ly]=heights[left],[x,y]=heights[peak],[rx,ry]=heights[right];
+    zodiacPoly([[lx,ly],[x,y],[x-11,y+74],[x+19,ground],[lx+17,ground]],"#516f8e",null);
+    zodiacPoly([[x,y],[rx,ry],[rx+35,ground+2],[x+19,ground],[x-11,y+74]],"#9cbed1",null);
+    if(y<200) {
+      zodiacPoly([[x,y],[rx,ry],[x+40,y+(ry-y)*.66],[x+24,y+56],[x-5,y+57]],"#f2e4e8",null);
+      line(x+4,y+25,x-8,y+83,"#e5e5f7a0",1.3);
+      line(x+24,y+61,x+47,y+101,"#466985a0",1);
+    }
+  }
+  for(const [x,y] of [[133,223],[309,191],[663,192],[815,232]]) {
+    line(x-15,y+13,x-4,y+3,"#4a6b8b75",1.3);
+    line(x-4,y+3,x+5,y+11,"#e9f4f3a3",1);
+    line(x+5,y+11,x+18,y-2,"#608aa675",1.05);
+  }
+  const snowfall=ctx.createLinearGradient(0,247,0,ground+3);
+  snowfall.addColorStop(0,"#acc9dc00");snowfall.addColorStop(1,"#b6cfdb9c");
+  rect(0,247,canvas.width,ground-247,snowfall);
+  const snow=ctx.createLinearGradient(0,ground-23,0,460);
+  snow.addColorStop(0,"#c8d6e0");snow.addColorStop(.35,"#8bb0c8");snow.addColorStop(1,"#5e7c9b");
+  zodiacPoly([[0,ground-11],[145,ground-23],[296,ground-13],[462,ground-22],[680,ground-16],[960,ground-27],[960,460],[0,460]],snow,null);
+  for(const [x,y,size] of [[72,ground-6,42],[191,ground-12,29],[763,ground-11,46],[872,ground+10,62]]) {
+    ellipse(x-6,y+4,size*.8,6,"#46698868");
+    zodiacPoly([[x-size*.55,y],[x-size*.36,y-size*.57],[x+size*.16,y-size*.7],[x+size*.53,y]],"#7499b5","#60809d",.9);
+    zodiacPoly([[x-size*.36,y-size*.57],[x+size*.16,y-size*.7],[x+size*.32,y-size*.39],[x-size*.3,y-size*.21]],"#d0e7ef",null);
+  }
+  for(let i=0;i<22;i++) {
+    const x=(i*173)%canvas.width,y=ground+4+i*19%74;
+    line(x,y,x+18+i%6*6,y-2,"#e5f4f64d",1);
+  }
+}
+function drawDeathQueenIsland(time=0) {
+  const ground=floor(110);
+  const sky=ctx.createLinearGradient(0,0,0,ground);
+  sky.addColorStop(0,"#241e38");sky.addColorStop(.46,"#704056");sky.addColorStop(.82,"#ba6658");sky.addColorStop(1,"#e4936f");
+  rect(0,0,canvas.width,460,sky);
+  drawMountainRidges(canvas.width,289,"#845764","#655062","#473548");
+  for(let i=5;i>=0;i--) {
+    const air=i*21;
+    const x=706+air+Math.sin(i*.91+time*.65)*14, y=145-air;
+    const plume=ctx.createRadialGradient(x,y,3,x,y,34+i*9);
+    plume.addColorStop(0,"#332634c9");plume.addColorStop(.68,"#56405781");plume.addColorStop(1,"#5f405800");
+    ellipse(x,y,34+i*9,19+i*5,plume);
+  }
+  const basalt=ctx.createLinearGradient(515,164,879,312);
+  basalt.addColorStop(0,"#564458");basalt.addColorStop(.64,"#3e303f");basalt.addColorStop(1,"#291f30");
+  zodiacPoly([[347,315],[496,251],[579,212],[641,171],[663,147],[695,157],[731,148],[751,174],[805,227],[893,262],[960,296],[960,ground],[347,ground]],basalt,null);
+  zodiacPoly([[651,159],[663,147],[695,157],[731,148],[741,159],[717,170],[681,169]],"#251b2a",null);
+  line(671,158,696,163,"#e67653",2);
+  zodiacPoly([[641,171],[663,147],[680,167],[640,224],[583,252],[560,304],[496,322],[517,278],[579,212]],"#80606a",null);
+  zodiacPoly([[716,167],[731,148],[751,174],[805,227],[847,269],[779,261],[747,218]],"#291f30",null);
+  const lava=ctx.createLinearGradient(0,164,0,ground);
+  lava.addColorStop(0,"#ffdb8d");lava.addColorStop(.42,"#ef7543");lava.addColorStop(1,"#d64337");
+  zodiacPoly([[699,167],[708,166],[704,196],[732,221],[721,239],[760,265],[814,282],[851,308],
+      [809,320],[785,297],[738,282],[700,243],[711,222],[690,199]],lava,"#923b42",1.5);
+  line(701,175,699,195,"#fff0a0",1.6);
+  line(714,241,749,273,"#ffb264",2);
+  line(749,273,796,289,"#ffc372",2);
+  const groundShade=ctx.createLinearGradient(0,ground-29,0,460);
+  groundShade.addColorStop(0,"#905959");groundShade.addColorStop(.42,"#60414b");groundShade.addColorStop(1,"#352736");
+  zodiacPoly([[0,ground-27],[191,ground-13],[379,ground-22],[539,ground-9],[721,ground-20],[960,ground-14],[960,460],[0,460]],groundShade,null);
+  const bounce=ctx.createRadialGradient(813,ground-12,2,813,ground-12,136);
+  bounce.addColorStop(0,"#e0704176");bounce.addColorStop(.53,"#bb4d4655");bounce.addColorStop(1,"#b5444000");
+  ellipse(813,ground-4,134,34,bounce);
+  for (const [x,y,w,h] of [[95,ground-11,64,32],[157,ground-10,36,20],[793,ground-9,82,41],[875,ground+1,95,58]]) {
+    drawStoneBlock(x,y,w,h,"#a27771","#684a54","#342634",x<300?-.12:.08);
+  }
+  for (let i=0;i<23;i++) {
+    const x=(i*143)%canvas.width,y=ground+4+i*49%93;
+    line(x,y,x+12+i%6*6,y+(i%3-1)*3,"#2f2232a6",1.3);
+    if(i%3===0) line(x+5,y+2,x+17,y+2,"#dc84634a",.8);
+  }
+}
+function drawPhoenixLottery() {
+  drawSanctuaryMemoryDay();
+  const ground=floor(110);
+  drawStoneBlock(121,ground-19,83,42,"#d1bd9d","#979080","#656d70",-.11);
+  drawStoneBlock(849,ground-21,108,61,"#cbbb9e","#9a9484","#666d72",.09);
+  const terrace=ctx.createLinearGradient(0,ground-10,0,ground+31);
+  terrace.addColorStop(0,"#d9c9a6");terrace.addColorStop(1,"#9b9582");
+  zodiacPoly([[157,ground-11],[791,ground-11],[854,ground+25],[103,ground+25]],terrace,"#786f68",1);
+  line(103,ground+25,854,ground+25,"#ebdabc",1.5);
+  for (const x of [207,374,548,725]) line(x,ground-11,x-11,ground+24,"#827d72",.9);
+}
 function drawSanctuaryMemoryDay() {
   const sky=ctx.createLinearGradient(0,0,0,320);
   sky.addColorStop(0,"#6cb4df");sky.addColorStop(1,"#ecdcb9");
   rect(0,0,canvas.width,canvas.height,sky);
-  for(const x of [100,780,892]) palaceColumn(x,110,300,"#ded1b4","#8b8a8c");
-  zodiacPoly([[0,290],[217,161],[332,257],[500,195],[708,290]],"#8d9aa2",null);
-  rect(0,300,canvas.width,160,"#b4aa91");
-  for(let i=0;i<6;i++) line(0,307+i*28,canvas.width,307+i*28,"#887f72",1.5);
+  const sun=ctx.createRadialGradient(canvas.width*.8,77,10,canvas.width*.8,77,222);
+  sun.addColorStop(0,"#fff2c992");
+  sun.addColorStop(1,"#fff2c900");
+  ellipse(canvas.width*.8,77,224,177,sun);
+  drawDaylightSanctuaryMountains(canvas.width,302);
+  const terrace=ctx.createLinearGradient(0,298,0,460);
+  terrace.addColorStop(0,"#d0c3a4");
+  terrace.addColorStop(1,"#91938b");
+  rect(0,300,canvas.width,160,terrace);
+  drawGroundPerspective(canvas.width,300,true);
+  for(const x of [100,780,892]) {
+    zodiacPoly([[x-23,298],[x+23,298],[x-29,326],[x-76,326]],"#524b5c4d",null);
+    palaceColumn(x,110,300,"#ded1b4","#8b8a8c");
+  }
 }
 function drawKido(x,y,scale=1,holding=false) {
   if (!cinemaForegroundExit) return paintCinemaKido(x,y,scale,holding);
@@ -10665,7 +11169,7 @@ function paintCinemaKido(x,y,scale=1,holding=false) {
   ctx.restore();
 }
 function drawLionControlMemory(prop,t,title,speaker,speech) {
-  drawPalaceInterior("pope",0);
+  drawPalaceInterior("pope",0,canvas.width*.84);
   const ground=floor(110), fight=prop==="lion-duel", control=prop==="lion-control";
   const dispute=prop==="lion-dispute";
   const popeX=766, lionX=498, shakaMark=306;
@@ -10704,12 +11208,30 @@ function drawCasiosMemory(prop,t,title,speaker,speech) {
   cinemaCaption(title,speaker+"："+speech);
 }
 function drawUnknownPalace() {
+  const width=canvas.width;
   const sky=ctx.createLinearGradient(0,0,0,330);
-  sky.addColorStop(0,"#151b30");sky.addColorStop(1,"#515d72");
-  rect(0,0,canvas.width,canvas.height,sky);
-  for(const x of [128,283,670,844]) palaceColumn(x,107,302,"#69758b","#363e53");
-  rect(0,302,canvas.width,158,"#40495b");
-  for(let i=0;i<6;i++) line(0,302+i*31,canvas.width,302+i*31,"#677487",1);
+  sky.addColorStop(0,"#151b30");sky.addColorStop(.61,"#455775");sky.addColorStop(1,"#7d8998");
+  rect(0,0,width,460,sky);
+  const moon=ctx.createRadialGradient(733,112,9,733,112,145);
+  moon.addColorStop(0,"#c8dcf35c");moon.addColorStop(1,"#8fa3c600");
+  ellipse(733,112,145,132,moon);
+  drawMountainRidges(width,277,"#687b94","#48566d","#344055");
+  const paving=ctx.createLinearGradient(0,280,0,460);
+  paving.addColorStop(0,"#59667a");paving.addColorStop(1,"#282d43");
+  rect(0,284,width,176,paving);
+  drawGroundPerspective(width,284,true);
+  for(const [x,size] of [[283,.66],[670,.73],[128,1],[844,1.07]]) {
+    const base=284+size*17;
+    zodiacPoly([[x-25*size,base],[x+24*size,base],[x+3*size,base+17*size],[x-68*size,base+17*size]],"#191b306d",null);
+    ctx.save();ctx.translate(x,base);ctx.scale(size,size);
+    palaceColumn(0,-192,0,"#77859b","#303a51");
+    line(13,-159,13,-11,"#dce5f863",.9);
+    line(-12,-34,-2,-28,"#283348a0",1.1);
+    ctx.restore();
+  }
+  for(const [x,y,w,h] of [[48,306,30,19],[923,316,58,31],[178,300,18,11]]) {
+    drawStoneBlock(x,y,w,h,"#9ca7b6","#556078","#33394d",x<480?-.11:.16);
+  }
 }
 const childhoodClothes={
   seiya:["#bf5248","#453c54","#e8cdbc",[[-22,-82],[-27,-92],[-15,-90],[-23,-104],[-7,-100],[1,-111],[10,-101],[25,-106],[21,-93],[29,-95],[22,-78]]],
@@ -10943,10 +11465,15 @@ function drawZodiacEpisode() {
   }
   if (prop==="andromeda-mentor" || prop==="phoenix-mentor") {
     const island=prop==="andromeda-mentor";
-    rect(0,0,canvas.width,460,island?"#496b85":"#3e2942");
-    zodiacPoly([[0,284],[120,189],[257,257],[423,124],[584,225],[732,127],[960,262],[960,460],[0,460]],island?"#365669":"#4d3b52",null);
-    rect(0,ground,canvas.width,460-ground,island?"#6c7f87":"#775650");
-    for (let i=0;i<7;i++) line(0,ground+i*16,canvas.width,ground+i*16,island?"#9ba2a8":"#523a40",1);
+    if (island) {
+      const shore=ctx.createLinearGradient(0,0,0,ground);
+      shore.addColorStop(0,"#3d6484");shore.addColorStop(1,"#a6c4c6");
+      rect(0,0,canvas.width,460,shore);
+      drawMountainRidges(canvas.width,ground-17,"#62879c","#557583","#314f65");
+      drawWaterRipples(canvas.width,ground-48,ground, time,"#c6e0df69","#8eb0bd4d");
+      rect(0,ground,canvas.width,460-ground,"#6c7f87");
+      drawGroundPerspective(canvas.width,ground);
+    } else drawDeathQueenIsland(time);
     drawMentorFigure(299,ground,1,island);
     if (island) {
       drawChildhoodFighter("shun",474,ground,1);
@@ -10985,20 +11512,22 @@ function drawZodiacEpisode() {
         drawStoneBlock(px,py,7+i%3*3,6,"#b7a899","#827b7d","#554d59",i*.31);
       }
     } else if (prop==="phoenix-lottery") {
-      drawSanctuaryMemoryDay();
+      drawPhoenixLottery();
       drawChildhoodFighter("shun",421,ground,1);
       drawChildhoodFighter("ikki",551,ground,-1);
       rect(title.includes("把签")?527:448,ground-68,24,9,"#efd7a0");
     } else {
       const glacier=prop==="camus-glacier";
-      rect(0,0,canvas.width,460,glacier?"#7396b2":"#292741");
-      drawMountainRidges(canvas.width,ground,glacier?"#aecedf":"#61526c",glacier?"#d0e8ef":"#51465d",glacier?"#90b7cc":"#392f48");
-      rect(0,ground,canvas.width,460-ground,glacier?"#91baca":"#4b404e");
       if (glacier) {
+        drawGlacierMemory(time);
         paint("camus",289,1);
         drawChildhoodFighter("hyoga",491,ground,1,speaker==="冰河"?clamp((time-1.7)/.55,0,1):0);
         zodiacIce(576,ground-8,47,.15);
       } else {
+        const sky=ctx.createLinearGradient(0,0,0,ground);
+        sky.addColorStop(0,"#22243a");sky.addColorStop(1,"#906f80");
+        rect(0,0,canvas.width,460,sky);
+        drawMountainFootpath(canvas.width,ground);
         const ending=speaker==="瞬";
         ["seiya","shiryu","hyoga","shun"].forEach((id,i)=>paint(id,224+i*85,1,{swing:ending && time>2 && time<3?.2:0}));
         paint("ikki",663,-1,{fallen:ending && time>=3});
@@ -11083,10 +11612,10 @@ function drawZodiacEpisode() {
   else if (prop==="dialogue" && !zodiacRun.indoor) sanctuaryBackdrop();
   else if (guestOverride==="marin" && prop!=="eagle-rescue" || guestOverride==="shaina") drawSanctuaryMemoryDay();
   else if (freezing || guestOverride==="saori" || revealing && episode.index>1 || id==="pope" && !episode.resumePhase) sanctuaryBackdrop();
-  else drawPalaceInterior(id,0);
+  else drawPalaceInterior(id,0,revealing?canvas.width*.82:undefined);
   rect(0,0,canvas.width,canvas.height,"#14102252");
 
-  if (prop==="mirror") {
+  if (prop==="mirror" && id!=="saga") {
     drawPerspectiveMirror(focusX+27,ground-11,42,105,.58,{gleam:Math.sin(time)});
     drawPerspectiveMirror(focusX-23,ground,48,116,-.44,{gleam:Math.cos(time)});
   } else if (prop==="shield") {
@@ -11164,12 +11693,23 @@ function drawZodiacEpisode() {
     }
   }
   if (revealing && episode.index===1) {
-    cinemaHalo(690,ground-75,130+time*19,"#f3c1ff79");
-    for(let i=0;i<13;i++){
-      const drift=clamp(time,0,3)*18;
-      const x=690+(i-6)*(9+drift*.32),y=ground-80-Math.sin(i*2.2)*drift;
-      zodiacPoly([[x-7,y-4],[x+5,y-10],[x+11,y+4],[x-2,y+8]],"#826f84","#d2a3cd",1);
+    const burst=clamp((time-.22)/.4,0,1), debrisTime=Math.max(0,time-.22);
+    const glow=burst*(1-clamp((time-.62)/1.32,0,1));
+    if (glow>0) cinemaHalo(690,ground-75,90+burst*115,"rgba(240,199,251,"+glow*.55+")");
+    if (debrisTime>0) {
+      for(let i=0;i<13;i++) {
+        const vx=(i-6)*21, vy=-58-(i*43)%172;
+        const x=690+vx*debrisTime, y=Math.min(ground+10,ground-93+vy*debrisTime+149*debrisTime*debrisTime);
+        ctx.save();
+        ctx.globalAlpha=1-clamp((time-1.87)/.7,0,1);
+        drawStoneBlock(x,y,7+i%4*3,5+i%3*2,"#b8a2a9","#756482","#41354e",i*.94+Math.min(debrisTime,1.4)*vx*.027);
+        ctx.restore();
+      }
     }
+  }
+  if (revealing && episode.index>=1) {
+    const cut=episode.index===1?clamp((time-2.34)/.36,0,1):1-clamp(time/.34,0,1);
+    if (cut>0) rect(0,0,canvas.width,canvas.height,"rgba(9,10,22,"+cut+")");
   }
   if (revealing && episode.index===0) {
     const fall=clamp((time-.8)/2.2,0,1.4);
@@ -11302,7 +11842,7 @@ function drawZodiacPrologue(t) {
     actor({character:"seiya",x:265,y:110,face:1},false,t);
     actor({x:630-clamp((t-64)/3,0,1)*95,y:110,face:-1,sanctuary:true,soldier:"quick",moving:t>=64 && t<67},false,t);
   } else if (focus==="pope") {
-    drawPalaceInterior("pope",0);
+    drawPalaceInterior("pope",0,canvas.width*.84);
     actor({character:"pope",x:655,y:110,face:-1},false,t);
     actor({character:"aiolia",x:420,y:110,face:1},false,t);
   } else {
@@ -11428,7 +11968,7 @@ function drawSagittariusMemory() {
   };
   let title,caption;
   if (rescue) {
-    drawPalaceInterior("pope",0);
+    drawPalaceInterior("pope",0,canvas.width*.84);
     const t=time-sagittariusSummonsDuration;
     const altar=width*.55, approach=clamp((t-1.9)/2,0,1), lift=clamp((t-4)/1.1,0,1);
     const heroX=width*.22+approach*(altar-width*.27)+clamp((t-5)/3,0,1)*110;
@@ -11721,13 +12261,14 @@ function drawTaurusHorn(t) {
 function drawLionRescue(t) {
   drawPalaceInterior("aiolia",0);
   const heroX=285,lionX=693,ground=110;
-  const entry=clamp((t-.5)/2.4,0,1);
-  const casiosX=heroX+110+(1-entry)*247;
+  const entry=clamp((t-.72)/2.18,0,1);
+  const casiosX=heroX+110+(1-entry)*218;
+  const casiosY=ground-52*(1-entry);
   const strike=clamp((t-2.3)/.7,0,1);
   const after=clamp((t-3)/1.45,0,1);
   actor({character:zodiacRun.lionRescued || selectedCharacter,x:heroX,y:ground,face:1,fallen:t<6.5},false,t);
   actor({character:"aiolia",x:lionX,y:ground,face:-1,swing:t>=2.3 && t<2.55?.25-(t-2.3):0,strikeArt:"lightning"},false,t);
-  if (t>=.5) actor({character:"casios",x:casiosX,y:ground,face:entry<1?-1:1,moving:entry<1,fallen:t>=4.1},false,t);
+  if (t>=.72) actor({character:"casios",x:casiosX,y:casiosY,face:entry<1?-1:1,moving:entry<1,fallen:t>=4.1},false,t);
   const lightY=floor(ground)-65;
   if (strike>0 && after<1) {
     ctx.save();ctx.globalAlpha=1-after;
@@ -11781,7 +12322,7 @@ function drawZodiacCutscene() {
   if (elapsed>=12 && elapsed<18) { drawDawnWoundedGuard(elapsed-12); return; }
   if (elapsed>=44 && elapsed<90) { drawSagaConfessionMemory(elapsed-44); return; }
   if (elapsed>=90 && elapsed<100) {
-    drawPalaceInterior("pope",0);
+    drawPalaceInterior("pope",0,canvas.width*.83);
     actor({character:"pope",x:633,y:110,face:-1},false,t);
     for (const x of [261,411]) actor({x,y:110,face:1,sanctuary:true,soldier:"quick"},false,t);
     cinemaCaption("往事第四幕 · 面具下的第一道命令",t<43?"假教皇：老教皇已经病逝。艾俄洛斯挟持雅典娜，叛离圣域。封锁山路，任何人不得私自下山。":"撒加：从此我只隔着面具发号施令。圣域里先听见的是我的命令，艾俄洛斯连辩解的机会都没有。");
@@ -11791,7 +12332,7 @@ function drawZodiacCutscene() {
   if (t>=99 && t<104) {
     const ground=floor(110);
     if (dispatch?.active || t<100.5) {
-      drawPalaceInterior("pope",0);
+      drawPalaceInterior("pope",0,canvas.width*.84);
       actor({character:selectedCharacter,x:dispatch?.x ?? 765,y:110,face:dispatch?.face ?? 1,moving:dispatch?.moving},false,t);
       rect(778,ground-52,33,50,"#7b4e52");
       line(774,ground-52,814,ground-52,"#efca8f",4);
@@ -11937,7 +12478,7 @@ function drawSagaConfessionMemory(t) {
       "撒加：我把双胞胎弟弟加隆关进了深海牢笼。他一心要夺取圣域。我当时想，只要关住他，一切就能结束。":
       "撒加：可潮水退去，他失踪了。我以为是我害死了他。那份罪疚撕裂了我。从那以后，我心里有了另一个声音。");
   } else if (t<31) {
-    drawPalaceInterior("pope",0);
+    drawPalaceInterior("pope",0,canvas.width*.84);
     pose("aiolos",442,1);
     pose("pope",652,-1,{fallen:t>=25});
     pose("saga",t<25?230:561,1,{corrupted:t>=25});
@@ -11946,7 +12487,7 @@ function drawSagaConfessionMemory(t) {
       "老教皇：艾俄洛斯，等我卸下权杖，圣域就交给你了。记住，教皇的职责是守护雅典娜。":
       "撒加：我以为继位的人会是我。嫉妒一天天压过了理智。那天夜里，我刺杀了老教皇，夺走了他的面具。");
   } else {
-    drawPalaceInterior("pope",0);
+    drawPalaceInterior("pope",0,canvas.width*.84);
     pose(t<37?"saga":"pope",650,-1);
     if (t<42) {
       pose("aiolos",393,1);
@@ -12050,8 +12591,10 @@ function drawZodiacDawn(t) {
     drawMountainFootpath(canvas.width,ground);
     if (t<12) {
       const glow=clamp((t-4)/1.55,0,1)*(1-clamp((t-9)/3,0,1));
-      zodiacPoly([[0,180],[111,58],[242,144],[393,194],[527,280],[0,278]],"#30283f",null);
-      rect(104,92,24,3,"#f0be77");
+      zodiacPoly([[0,242],[46,175],[88,135],[116,99],[150,123],[186,177],[242,196],[338,259],[0,276]],"#312b44",null);
+      zodiacPoly([[0,243],[88,135],[116,99],[110,158],[71,218],[53,273],[0,276]],"#544457",null);
+      line(89,135,116,99,"#af81906a",1.1);
+      rect(104,94,24,4,"#f0be77");
       for (const x of [76,208,708,843]) palaceColumn(x,93,ground,"#9e8d9e","#58506a");
       drawSaori(center-18,ground,t<5.6?1.85:0);
       if (glow>0) {
@@ -12092,7 +12635,7 @@ function drawZodiacDawn(t) {
       }
     }
   } else {
-    drawPalaceInterior("pope",dawn);
+    drawPalaceInterior("pope",dawn,canvas.width*.88);
     const companions=zodiacGold.filter(id=>!["saga","aiolos"].includes(id));
     for (const [i,id] of companions.entries()) {
       if (id!=="shura" || t<104) stageActor(id,84+i*42,ground,.68);
@@ -12132,8 +12675,12 @@ function paintCinemaLibraIce(x,y,scale) {
   ctx.save();
   ctx.translate(x,y);
   ctx.scale(scale,scale);
-  zodiacPoly([[-24,0],[-34,-58],[-29,-105],[-8,-128],[25,-121],[32,-76],[24,0]],
-    "#7bcff25d","#baf2ff",2);
+  ellipse(5,3,32,5,"#0c223775");
+  const ice=ctx.createLinearGradient(-31,-10,28,-116);
+  ice.addColorStop(0,"#4aa8d56f");ice.addColorStop(.49,"#a1eafd38");ice.addColorStop(1,"#e3fdff6e");
+  zodiacPoly([[-24,0],[-34,-58],[-29,-105],[-8,-128],[25,-121],[32,-76],[24,0]],ice,"#baf2ff",1.7);
+  zodiacPoly([[-24,0],[-34,-58],[-29,-105],[-17,-90],[-20,-57],[-8,-2]],"#93d7f250",null);
+  zodiacPoly([[25,-121],[32,-76],[24,0],[16,-4],[22,-75],[12,-108]],"#d5fbff5c",null);
   line(-24,-101,-12,-71,"#d9f9ff",1.3);
   line(21,-104,15,-48,"#e4fbff",1.1);
   ctx.restore();
@@ -12371,8 +12918,9 @@ function drawScene() {
     ctx.translate(-canvas.width / 2, -canvas.height / 2);
   }
   ctx.translate(-cameraX,0);
+  const stageProps=[];
   ctx.save();
-  if (zodiacRun) sanctuaryBackdrop(zodiacRun.cleared?1:0);
+  if (zodiacRun) sanctuaryBackdrop(zodiacRun.cleared?1:0,false,stageProps);
   else {
     ctx.scale(world.width/canvas.width,1);
     backdrop();
@@ -12389,9 +12937,11 @@ function drawScene() {
   }
   const coverPillars=zodiacHouse()==="alde" && zodiacRun.indoor?taurusPillars():cancerPillars();
   for (const [x,y] of coverPillars) {
-    const base=floor(y);
-    palaceColumn(x,base-87,base,"#9e837a","#634c5c");
-    ellipse(x,base,24,6,"#e8b27b65");
+    stageProps.push({y,paint:()=>{
+      const base=floor(y);
+      ellipse(x+8,base+3,31,6,"#120f237a");
+      palaceColumn(x,base-87,base,"#9e837a","#634c5c");
+    }});
   }
   if (zodiacRun) drawZodiacRelic();
   drawPalaceThreshold();
@@ -12460,19 +13010,19 @@ function drawScene() {
     character:"mu",moving:entrance.arrival<1,swing:entrance.repulsed && entrance.arrival<1.6?.43:0}] : [];
   const approach=zodiacRun?.bossApproach;
   const clothBoxSign=zodiacClothBoxSign(approach?.character);
-  if (approach && !clothBoxSign) actor({...approach,face:-1,meditating:approach.character==="shaka"},false,animationTime);
+  const waiting=approach?{...approach,face:-1,meditating:approach.character==="shaka",clothBoxSign}:null;
   const casios=zodiacRun?.casiosEscort || (zodiacHouse()==="aiolia" ? zodiacRun.casiosRescueActor : null);
-  const box=clothBoxSign ? {...approach,clothBoxSign} : null;
-  const actors=[...foes,...allies,...guest,player,...(casios?[casios]:[]),...(box?[box]:[])].sort((a,b)=>b.y-a.y);
   if (ariesLessonActive()) {
     const mu=foes.find(foe=>foe.character==="mu");
     if (mu) {
-      drawAriesRepair(mu.x+62,floor(mu.y)-33,animationTime,zodiacRun.ariesLesson/ariesRequiredActions.length+.15);
-      drawKiki(mu.x+104,floor(mu.y),zodiacRun.liveDialogue?.elapsed || 0);
+      stageProps.push({y:mu.y,paint:()=>drawAriesRepair(mu.x+62,floor(mu.y)-33,animationTime,zodiacRun.ariesLesson/ariesRequiredActions.length+.15)});
+      stageProps.push({y:mu.y,paint:()=>drawKiki(mu.x+104,floor(mu.y),zodiacRun.liveDialogue?.elapsed || 0)});
     }
   }
+  const actors=[...foes.filter(foe=>foe.mirrorSide!==1),...allies,...guest,...stageProps,...(waiting?[waiting]:[]),player,...(casios?[casios]:[])].sort((a,b)=>b.y-a.y);
   for(const a of actors) {
-    if (a===box) {
+    if (a.paint) { a.paint(); continue; }
+    if (a.clothBoxSign) {
       if (approach?.character==="aiolos") cinemaHalo(a.x,floor(a.y)-29,58,"#ffe78bac");
       drawZodiacClothBox(a.x,floor(a.y),a.clothBoxSign);
       continue;
@@ -12490,6 +13040,14 @@ function drawScene() {
     }
     actor(a,a===player,animationTime);
     drawZodiacStatus(a);
+  }
+  const mirrorBody=foes.find(foe=>foe.mirrorSide===1 && foe.hp>0);
+  if (mirrorBody) {
+    const y=floor(mirrorBody.y);
+    ctx.save();ctx.setLineDash([3,5]);
+    ctx.beginPath();ctx.ellipse(mirrorBody.x,y,17,5,0,0,Math.PI*2);
+    ctx.strokeStyle="#c7d3fa88";ctx.lineWidth=1.15;ctx.stroke();
+    ctx.restore();
   }
   if (zodiacHouse()==="aiolia" && zodiacRun.aiolosRemembrance) {
     const x=player.x+74, y=floor(player.y)-5;
@@ -13348,6 +13906,7 @@ function zodiacPreviewEntries() {
     entry("shura","farewell","seiya",{lionSacrifice:"shiryu"},"战后 · 紫龙的旧影与带回五老峰的话"),
     ...zodiacStages.filter(house=>house!=="mu").map(house=>entry(house,"live-entry","seiya",{},"入宫对话")),
     ...zodiacStages.filter(house=>!["mu","dohko","camus"].includes(house)).map(house=>entry(house,"live-boss",house==="aphro"?"shun":"seiya",{},house==="aphro"?"交战前对话 · 瞬质问阿布罗狄":"交战前对话")),
+    entry("shaka","live-virgo-garden","seiya",{},"极乐净土"),
     entry("mu","live-mu","seiya",{},"穆与贵鬼 · 修补圣衣"),
     entry("aiolia","live-lion-revival","seiya",{},"狮子宫 · 教皇的低语"),
     entry("pope","dawn","seiya",{geminiOutcome:"peace",casiosSacrifice:true,lionRescued:"seiya"},"神盾与黎明 · 双子宫和平路线"),
@@ -13366,6 +13925,9 @@ function backgroundGalleryEntries() {
     {label:"天舞宝轮",stage:5,paint:drawVirgoHall},
     {label:"神秘宫殿",paint:drawUnknownPalace},
     {label:"圣域 · 白天",paint:drawSanctuaryMemoryDay},
+    {label:"极北冰川",paint:()=>drawGlacierMemory(2)},
+    {label:"死亡皇后岛",paint:()=>drawDeathQueenIsland(2)},
+    {label:"死亡皇后岛的签",paint:drawPhoenixLottery},
     {label:"深海牢笼",paint:()=>drawDeepSeaPrison(5,()=>{})},
     {label:"回忆 · 庐山五老峰",paint:()=>drawMoonlitLushan(3)},
     ...zodiacVistaIds.map((vista,stage)=>({label:"换关动画 · "+zodiacRoster[zodiacStages[stage]][1],vista})),
@@ -13492,7 +14054,7 @@ function replayZodiacJournal(entry,preview=false) {
   else if (kind.startsWith("live-")) {
     zodiacRun.dialogue=kind.slice(5);
     if (kind==="live-entry") zodiacRun.indoor=false;
-    const lines=kind==="live-mu"?muRepairLines:zodiacDialoguePages().flat();
+    const lines=kind==="live-mu"?muRepairLines:kind==="live-virgo-garden"?virgoGardenLines():zodiacDialoguePages().flat();
     startZodiacEpisode(lines.map(([speaker,line])=>[entry.title||"剧情对话",speaker,line,"dialogue"]),kind);
   }
   else {
@@ -14041,6 +14603,15 @@ const uiEnglish={
   "卡西欧士的护肩": "Cassios's Pauldron",
   "铆钉旁留着拳光的灼痕。卡西欧士把追兵引向了侧廊。": "A strike scorched the metal beside the rivet. Cassios drew the guards into the side passage.",
   "镜廊回声": "Echoes in the Mirror Hall",
+  "前面就是处女宫。": "Virgo Palace is just ahead.",
+  "走近石阶，风里飘来一阵花香。": "As they approach the steps, the wind carries the scent of flowers.",
+  "处女宫外的石阶上落着几片花瓣，风从长廊深处吹来。": "Petals lie on the steps outside Virgo Palace. A breeze drifts from deep within the colonnade.",
+  "极乐净土": "Pure Land",
+  "这片花园……宫殿里怎么会有蓝天，还有这么多花？": "This garden… How can there be a blue sky and all these flowers inside a palace?",
+  "老师曾说过，极乐净土也是这样安静。难道我们已经走进了沙加的极乐净土？": "My master said the Pure Land was this quiet. Could we have walked into Shaka's Pure Land?",
+  "石阶走到尽头，竟是这么一片花园。这里难道就是极乐净土？": "Beyond the steps, a garden stretches before us. Could this be the Pure Land?",
+  "去吧。下一宫守着的是沙加，他是最接近神的男人。就算他闭着眼，你们也别大意。": "Go. Shaka guards the next palace. They call him the man closest to God. Keep your guard up even when his eyes are closed.",
+  "异次元门": "Another Dimension",
   "虚虚实实，镜中所见未必是真；无论正义与邪恶，制裁的都是惹是生非者。": "The mirror blurs truth and illusion. Just or wicked, those who pick a fight will face judgment.",
   "黄泉的路灯": "Lantern of the Underworld",
   "这里的魂火沿着同一个方向前行。只有来路还是暗的。": "The soul flames all drift the same way. Only the path back remains dark.",
@@ -14943,6 +15514,14 @@ Object.assign(uiEnglish,{
 
 
 const storyEnglish={
+  "前面就是处女宫": uiEnglish["前面就是处女宫。"],
+  "走近石阶，风里": uiEnglish["走近石阶，风里飘来一阵花香。"],
+  "处女宫外的石阶": uiEnglish["处女宫外的石阶上落着几片花瓣，风从长廊深处吹来。"],
+  "这片花园……宫殿里": uiEnglish["这片花园……宫殿里怎么会有蓝天，还有这么多花？"],
+  "老师曾说过，极乐净土": uiEnglish["老师曾说过，极乐净土也是这样安静。难道我们已经走进了沙加的极乐净土？"],
+  "石阶走到尽头，竟": uiEnglish["石阶走到尽头，竟是这么一片花园。这里难道就是极乐净土？"],
+  "去吧。下一宫守着的是沙加": uiEnglish["去吧。下一宫守着的是沙加，他是最接近神的男人。就算他闭着眼，你们也别大意。"],
+
   "冰河与卡妙同时使出曙光女神之宽恕":"Hyoga and Camus unleash Aurora Execution together. Their freezing blasts meet in the center of the palace. Neither gives an inch.",
   "冰河，这一招我们打成了平手":"Hyoga, we fought to a draw. You can reach absolute zero through your own resolve now. The road ahead is yours to choose.",
   "教皇有令，请射手座艾俄洛斯":"The Pope orders Sagittarius Aiolos to report to the Pope's Hall at once.",
