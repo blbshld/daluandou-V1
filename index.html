@@ -519,7 +519,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
   <label><input id="music-sfx-mute" type="checkbox"> 音效静音</label>
   
 </details>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.140</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.158</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="arena" id="game-arena" tabindex="-1">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <path id="zodiac-sign-0" d="M-9-3C-13-14 0-14 0 9C0-14 13-14 9-3"/>
@@ -605,7 +605,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
     <span id="wave">波次 1 / 3 · 剩余 3</span>
     <span id="terrain-status" hidden></span>
     <span id="coords">X 160　Y 110</span>
-    <span class="build-version arena-version" data-build-version>v1.1.140</span>
+    <span class="build-version arena-version" data-build-version>v1.1.158</span>
     <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
   </div>
 </div>
@@ -775,7 +775,7 @@ const attacks = {
 };
 const energyRules = {max:100, regen:14};
 const skillNames = {j:"快斩",i:"重斩",k:"环斩",l:"光刃"};
-const skillTypes = {j:"打断追击",i:"破甲易伤",k:"环形击退",l:"穿透光刃"};
+const skillTypes = {j:"打断追击",i:"破甲易伤",k:"环形击退",l:"飞射光刃"};
 const skillEffects = {
   j:"命中后让敌人停下，并延后它的下一次攻击。",
   i:"命中后使敌人在 3 秒内受到的后续伤害增加 50%。",
@@ -853,7 +853,7 @@ const duelLoadouts = {
   runner:{
     normal:{range:76,visual:"j"},
     first:{name:"破甲重斩",range:103,damage:39,cd:.95,visual:"i",expose:2.2,tip:"重斩使敌人短暂易伤"},
-    second:{name:"穿透光刃",projectile:true,damage:30,cd:1.10,visual:"l",tip:"发射脱手穿透光刃"},
+    second:{name:"飞射光刃",projectile:true,damage:30,cd:1.10,visual:"l",tip:"发射光刃，命中第一个目标后消失"},
     chords:[
       {name:"闪斩",range:89,step:52,damage:38,visual:"j"},
       {name:"环形光刃",range:122,radial:true,damage:38,visual:"k"},
@@ -892,7 +892,7 @@ const duelLoadouts = {
   },
   pirate:{
     normal:{range:83,visual:"j"},
-    first:{name:"甲板炮击",projectile:true,wide:true,damage:42,cd:1.06,visual:"i",tip:"发射穿透炮弹"},
+    first:{name:"甲板炮击",projectile:true,wide:true,splash:52,damage:42,cd:1.06,visual:"i",tip:"炮弹命中第一个目标后爆炸，对周围敌人造成溅射伤害"},
     second:{name:"滚桶引爆",barrel:true,range:109,damage:38,cd:1.20,visual:"k",tip:"前方放置延时爆炸的火药桶"},
     chords:[
       {name:"贴身齐射",projectile:true,fan:true,short:true,damage:43,visual:"l"},
@@ -1059,7 +1059,7 @@ const zodiacGold = ["mu","alde","saga","deathmask","aiolia","shaka","dohko","mil
 const zodiacBronze = ["seiya","shiryu","hyoga","shun","ikki"];
 const fighterDescriptions = {
   seiya:"拳速快，擅长追击",shiryu:"盾防反击，龙拳推敌",hyoga:"冰冻控场，远程牵制",
-  shun:"锁链牵制，风暴控场",ikki:"火羽突进，凤凰天翔扫敌",marin:"侧闪诱敌，绕到侧翼后反击",
+  shun:"锁链牵制，风暴控场",ikki:"火羽突进，奥义回血，满能量可复活",marin:"侧闪诱敌，绕到侧翼后反击",
   mu:"水晶壁防守，星光反打",alde:"霸体蓄力，重击突进",saga:"幻影换位，碎星远攻",
   deathmask:"低血斩杀，黄泉决斗",aiolia:"快速贴身，多路雷拳",shaka:"护身蓄势，睁眼强化",
   dohko:"枪盾切换，攻守兼备",milo:"毒针叠层，引爆收尾",aiolos:"远程射箭，暗影定身",
@@ -1076,8 +1076,8 @@ function appendFighterDescription(button,id) {
   button.append(description);
 }
 const zodiacStages = [...zodiacGold,"pope"];
-const zodiacBossHealth = {mu:252,alde:322,saga:294,deathmask:322,aiolia:352,shaka:352,dohko:382,milo:374,
-  aiolos:390,shura:412,camus:426,aphro:448,pope:432};
+const zodiacBossHealth = {mu:252,alde:322,saga:326,deathmask:350,aiolia:384,shaka:352,dohko:404,milo:374,
+  aiolos:430,shura:412,camus:426,aphro:448,pope:432,shakaAwakened:330};
 const zodiacEmblems = ["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓","♊"];
 const athenaStatueX = 702;
 const geminiWestExtension = 960;
@@ -1090,7 +1090,6 @@ const zodiacRelics = {
   dohko:{x:545,y:99,kind:"ice",title:"冰棺与天秤之剑",note:"剑痕贴着冰缝穿过去。用力过猛，伤到的就是冰中的人。"},
   milo:{x:606,y:80,kind:"needle",title:"彷徨的针痕",note:"前十四个针点在石上排开，最后一针的位置空着。"},
   aiolos:{x:520,y:125,kind:"arrow",title:"射手座的刻痕",note:"箭头指向内殿。金翼残影散去后，艾俄洛斯的遗言会显现在那里。"},
-  shura:{x:664,y:94,kind:"cut",title:"圣剑留下的切口",note:"石板、台阶和断柱的切口在同一条线上。"},
   camus:{x:546,y:133,kind:"frost",title:"冻在壁上的白鸟",note:"冰层间留下一对翼形的霜纹。冻气掠过时，羽尖会浮出细光。"},
   aphro:{x:412,y:100,kind:"rose",title:"魔宫玫瑰",note:"外廊的花丛会减速并掉血，内殿的花瓣会让踩上去的人中毒。"},
   pope:{x:athenaStatueX,y:118,kind:"statue",title:"雅典娜神像",note:"在大殿的尽头，她的盾牌依然映着晨光。"}
@@ -1153,7 +1152,7 @@ const zodiacChapters = {
     farewell:[["旁白","轮盘的光一层层消散。宫门外传来风声，脚下的石阶也重新有了触感。"],["沙加","即使感官被剥夺，你仍一次次找回了方向。去吧。记住你靠什么走到了这里。"]]},
   dohko:{
     arrival:[["旁白","冰棺留在宫外。宫门里面，天秤座圣衣的甲片中藏着能切开冰层的兵器。"],["闯宫者","先拿到兵器，我们再回来接他。"]],
-    encounter:[["童虎的传音","这十二件兵器原本就是为了守护同伴。想救他，就先让我看看，你能不能把剑锋收在该停的地方。"],["旁白","童虎的幻影挡在兵器架前，左手持圆盾，长枪划过地砖。"],["闯宫者","我明白。回到冰棺前，我只会切那道冰缝。"]],
+    encounter:[["童虎的传音","这十二件兵器原本就是为了守护同伴。想救他，就先让我看看，你能不能把剑锋收在该停的地方。"],["旁白","童虎的幻影举起圆盾，长枪划过地砖。"],["闯宫者","我明白。回到冰棺前，我只会切那道冰缝。"]],
     farewell:[["旁白","众人带着天秤之剑返回宫外。剑锋沿冰缝划下，冰层松开，被封住的同伴终于能动了。"],["童虎的传音","让他缓一口气。等他站稳了，你们一起去天蝎宫。"]]},
   milo:{
     arrival:[["旁白","宫里的脚印从中段开始歪斜。有些人明明已经走到出口，却在门前跪了下去。"],["闯宫者","针痕不起眼，越往前却越难站稳。得留力气闪掉下一击。"]],
@@ -1229,7 +1228,7 @@ const zodiacRoster = {
   hyoga:["冰河","白鸟","#97dcff","斜削／回扫／冻气推掌","钻石星尘:mark","冰面滑步:back","横掠星尘:fan","冰迹回切:rush","霜线交叉:twin","极光冰环:burst"],
   shun:["瞬","仙女","#f19fba","短链抽／链尖刺／回收扫","星云锁链:pull","环链防御:ward","收链肘:pull","护链退身:back","星云封路:field","星云风暴:ring"],
   marin:["魔铃","天鹰座","#71d6ea","试探拳／拨架／回旋击","鹰翼侧闪:back","掠翼反击:sweep","留羽诱敌:decoy","斜翼突袭:rush","天鹰流星拳:fan","天鹰俯掠:ring"],
-  ikki:["一辉","凤凰","#f79768","掌刃／侧肘／火羽扫","凤凰天翔:rush","幻魔拳:mark","回翼穿击:blink","幻影重拳:burst","凤火幻影:field","凤凰天翔:lane"]
+  ikki:["一辉","凤凰","#f79768","掌刃／侧肘／火羽扫","燃羽突袭:rush","幻魔拳:mark","回翼穿击:blink","幻影重拳:burst","凤火幻影:field","凤凰天翔:lane"]
 };
 const zodiacArmorDesigns = {
   marin:{crest:"swan",shoulders:"blade",armor:"#267dab",accent:"#83bdd1",suit:"#a3293f",hair:"#b64e31",bareHead:true,face:"silver-mask",exposedArms:true,shortGreaves:true,legArmor:"#e9e5df",eagleArmor:true},
@@ -1259,10 +1258,10 @@ const zodiacArts = {marin:"eagle",mu:"stars",alde:"shock",saga:"galaxy",deathmas
   hyoga:"ice",shun:"chain",ikki:"flame"};
 const shakaEyesOpen = () => selectedCharacter === "shaka" && player?.shakaTime > 0;
 const shakaOpenForm = {
-  seconds:12,
+  seconds:10,
   first:{name:"六道轮回",art:"wheel",projectile:true,wide:true,mark:1,visual:"l",damage:38,cd:1.22,color:"#ffd18c",
-    tip:"放出穿透轮印，命中叠加一层轮印"},
-  second:{name:"天魔降伏·金莲",art:"wheel",range:158,radial:true,stagger:.32,mark:1,visual:"k",damage:41,cd:1.43,color:"#ffd18c",
+    tip:"放出轮印，命中第一个目标后叠加一层轮印"},
+  second:{name:"天魔降伏·金莲",art:"wheel",range:150,radial:true,stagger:.25,mark:1,visual:"k",damage:41,cd:1.43,color:"#ffd18c",
     tip:"金莲环击周围敌人并叠一层轮印"},
   chords:[
     {name:"六道牵引",art:"wheel",range:161,pull:true,result:"grab",visual:"i",damage:44,
@@ -1273,7 +1272,7 @@ const shakaOpenForm = {
       tip:"在前方布下延时法轮，命中时结算轮印"}
   ],
   awakening:{name:"睁眼 · 小宇宙解放",range:116,radial:true,stagger:.19,art:"wheel",damage:18,color:"#ffe4a1",shakaAwakening:true},
-  ultimate:{name:"天舞宝轮",wheelRealm:true,range:208,radial:true,detonate:true,stagger:.34,art:"wheel",damage:92,color:"#ffe4a1"}
+  ultimate:{name:"天舞宝轮",wheelRealm:true,range:195,radial:true,detonate:true,stagger:.26,art:"wheel",damage:92,color:"#ffe4a1"}
 };
 // Finisher shape, reach and timing distinguish each fighter's three-hit chain.
 const zodiacFinishers = {
@@ -1281,9 +1280,9 @@ const zodiacFinishers = {
   alde:{range:108,windup:.16,push:52,power:1.48,description:"第三段前摇较长，能把敌人重重推远。"},
   saga:{range:109,windup:.10,radial:true,description:"末段星核在身侧爆开，能打到近身两侧。"},
   deathmask:{range:83,windup:.08,mark:1,description:"魂火掌附加魂印，可接点魂爪引爆。"},
-  aiolia:{range:87,windup:.046,step:29,description:"第三段踏步追击，起手很快。"},
+  aiolia:{range:87,windup:.065,step:29,description:"第三段踏步追击，起手很快。"},
   shaka:{range:121,windup:.125,radial:true,stagger:.28,description:"末段原地环震，可覆盖背后。"},
-  dohko:{range:147,windup:.12,depth:18,description:"枪式最后一刺距离长，盾式末段改为近身震击。"},
+  dohko:{range:147,windup:.12,depth:24,description:"枪式最后一刺距离长，盾式末段改为近身震击。"},
   milo:{range:112,windup:.09,needle:1,depth:17,description:"深刺计入猩红毒针命中次数。"},
   aiolos:{range:253,windup:.16,trace:true,depth:15,description:"最后一箭蓄力更久，射程最长。"},
   shura:{range:119,windup:.10,depth:61,description:"前两段窄，末段平斩覆盖两侧路线。"},
@@ -1314,11 +1313,11 @@ for (const [id,[name,,color,normal,...moves]] of Object.entries(zodiacRoster)) {
     Object.assign(ultimate,{range:174,damage:74,expose:2.5,push:48,tip:"展开天鹰双翼横扫身边，击退并使目标短暂露出破绽"});
   }
   if (id === "dohko") {
-    Object.assign(first,{guard:false,zodiacWeapon:true,tip:"在枪式和盾式间切换"});
+    Object.assign(first,{guard:false,zodiacWeapon:true,cd:.80,recovery:.07,tip:"在枪式和盾式间切换"});
     second.tip = "枪式长刺，盾式环击";
     chords[0].zodiacWeapon = true;
   }
-  if (id === "hyoga") { second.zodiacTrail = true; first.windup=.17; }
+  if (id === "hyoga") { second.zodiacTrail = true; second.recovery=.085; first.windup=.17; }
   if (id === "shun") first.cd=1.46;
   if (["camus","hyoga"].includes(id)) {
     Object.assign(first,{freeze:.72,freezeThreshold:2,tip:"命中叠寒意，第三次命中造成冻结"});
@@ -1326,30 +1325,32 @@ for (const [id,[name,,color,normal,...moves]] of Object.entries(zodiacRoster)) {
     Object.assign(ultimate,{freeze:1.06,tip:"释放极寒，命中立即冻结"});
   }
   if (id === "deathmask") {
-    Object.assign(first,{single:true,executeRatio:.24,tip:"命中时斩杀生命值不高于 24% 的目标"});
+    Object.assign(first,{single:true,executeRatio:.24,pvpExecuteRatio:.20,tip:"命中时斩杀生命值不高于 24% 的目标"});
     Object.assign(ultimate,{underworld:true,range:250,damage:0,tip:"选中范围内最近的对手进入黄泉比良坂 7 秒。迪斯马斯克必定暴击，对手无法暴击"});
   }
   if (id === "ikki") {
-    Object.assign(first,{art:"phoenix",step:132,push:38,windup:.19});
-    Object.assign(second,{art:"mind",charm:5,tip:"命中后使圣域或关卡杂兵倒戈 5 秒，首领免疫"});
+    Object.assign(first,{art:"flame",step:104,push:30,windup:.16,tip:"贴地突进，以火羽重击前方目标"});
+    Object.assign(second,{art:"mind",charm:5,bossMindStun:.85,tip:"杂兵倒戈 5 秒，首领眩晕 0.85 秒"});
     Object.assign(chords[0],{art:"phoenix"});
     Object.assign(chords[2],{art:"phoenix"});
-    Object.assign(ultimate,{art:"phoenix",range:285,depth:52,push:54,trace:false,tip:"火凤凰向前贯穿战线，重创并击退敌人"});
+    Object.assign(ultimate,{art:"phoenix",range:285,depth:52,push:54,trace:false,healFull:true,tip:"火凤凰横扫前方并击退敌人，命中后恢复全部生命"});
   }
-  if (id === "pope") Object.assign(second,{art:"mind",charm:5,tip:"命中后使杂兵倒戈 5 秒，首领免疫"});
+  if (id === "pope") Object.assign(second,{art:"mind",charm:5,bossMindStun:1,tip:"杂兵倒戈 5 秒，首领眩晕 1 秒"});
   if (id === "shun") Object.assign(ultimate,{art:"storm",pullRadius:34,tip:"星云风暴席卷周围，并将目标卷向中心"});
   if (id === "shura") {
-    Object.assign(first,{art:"sword",windup:.21,range:330,tip:"蓄势后以圣剑切开前方狭长路线"});
+    Object.assign(first,{art:"sword",windup:.21,range:330,missRecovery:.20,tip:"蓄势后以圣剑切开前方狭长路线"});
     Object.assign(second,{art:"sword-arc",step:58,depth:67,tip:"滑步后横斩宽阔的正面区域"});
     Object.assign(chords[0],{art:"sword-arc",step:105});
     Object.assign(chords[1],{art:"sword-arc",tip:"后撤架势成功后反斩并切裂地面"});
     Object.assign(chords[2],{art:"sword-cross",split:true});
     Object.assign(ultimate,{art:"sword",range:465,depth:32,trace:false,tip:"向前挥出长距离贯穿剑压"});
   }
+  if (id === "camus") { first.damage=35; second.cd=1.65; second.wallSeconds=2.4; }
+  if (id === "saga") { second.cd=1.30; chords[0].recovery=.16; }
   if (id === "camus") Object.assign(ultimate,{art:"aurora",range:420,depth:28,trace:false,freezeThreshold:0,tip:"双手过头顶，引导女神幻影倒水，向前释放寒冰射线并冻结命中目标"});
   if (id === "aiolia") Object.assign(second,{art:"plasma",range:300,tip:"三路等离子拳覆盖前方多条路线"});
   if (id === "milo") {
-    Object.assign(first,{poison:6,tip:"施毒并累积猩红毒针，同一目标累计 15 次直接击杀"});
+    Object.assign(first,{poison:6,tip:"施毒并累积猩红毒针。15 针后击倒杂兵，对首领须压到 20% 生命"});
     chords[0].poison = 7;
     for (const move of [first,...chords,ultimate]) Object.assign(move,{mark:0,needle:1});
     for (const move of [first,...chords]) move.tip += "。计入猩红毒针累计命中";
@@ -1360,23 +1361,26 @@ for (const [id,[name,,color,normal,...moves]] of Object.entries(zodiacRoster)) {
     Object.assign(second,{poison:7,color:"#312441",tip:"黑玫瑰脱手并使目标中毒"});
     chords[1].color = "#312441";
     chords[2].color = "#e14966";
-    Object.assign(ultimate,{whiteRose:6,color:"#fff5ed",tip:"白玫瑰命中后标记目标，6 秒后直接击倒。重复命中不会重置倒计时"});
+    Object.assign(ultimate,{whiteRose:6,color:"#fff5ed",tip:"白玫瑰命中后倒计时 6 秒。击倒杂兵；对首领造成最大生命 18% 的伤害，剩余生命不高于 18% 时击倒。重复命中不会重置倒计时"});
   }
-  if (id === "alde") { Object.assign(first,{windup:.42,body:"super",step:168,tip:"霸体蓄势后向前冲锋并击退"}); Object.assign(chords[1],{requiresGuard:true,tip:"有抱架蓄劲时抓摔，否则推掌"}); };
+  if (id === "alde") { Object.assign(first,{windup:.34,body:"super",step:168,steer:34,depth:39,recovery:.08,tip:"霸体蓄势后向前冲锋并击退"}); Object.assign(chords[1],{requiresGuard:true,tip:"有抱架蓄劲时抓摔，否则推掌"}); };
   if (id === "shiryu") Object.assign(chords[1],{requiresGuard:true,tip:"消耗龙势抓摔，否则打出站立硬直"});
   if (id === "milo") Object.assign(ultimate,{detonate:false,needleBurst:true,radial:false,range:185,depth:28,trace:true,tip:"先加一针，再引爆当前针印，伤害随印记增加。引爆清除印记，保留本局累计命中"});
-  if (id === "pope") ultimate.split = true;
+  if (id === "pope") {
+    ultimate.split = true;
+    Object.assign(chords[0],{range:132,recovery:.13});
+  }
   if (id === "mu") Object.assign(chords[0],{moveWall:true,tip:"把水晶壁向前推出并击退沿途目标"});
-  if (id === "aiolia") Object.assign(chords[0],{step:128,power:1.12,tip:"长距离追步，接近后重击"});
+  if (id === "aiolia") Object.assign(chords[0],{step:112,power:1.04,recovery:.20,tip:"长距离追步，接近后重击"});
   if (id === "shaka") Object.assign(chords[2],{split:true,tip:"在前方两条路线安排延时轮击"});
   if (id === "shura") Object.assign(chords[1],{backstep:27,tip:"后撤架势成功后反斩"});
   if (id === "aphro") Object.assign(second,{bloom:true});
   if (id === "aiolos") {
     for (const move of [first,second,...chords,ultimate]) move.art = "arrow";
-    Object.assign(first,{windup:.17,range:410,single:true,root:1.35,color:"#aa84df",tip:"发出暗影箭，命中后目标 1.35 秒无法移动"});
-    Object.assign(second,{fan:true,backstep:94,tip:"主动拉开距离，再向前打出三路散射"});
-    Object.assign(chords[1],{backstep:128,range:340});
-    Object.assign(chords[2],{split:true,range:105});
+    Object.assign(first,{windup:.17,range:410,single:true,root:1.35,bossRoot:.85,color:"#aa84df",tip:"暗影箭命中后，杂兵定身 1.35 秒，首领定身 0.85 秒"});
+    Object.assign(second,{fan:true,backstep:76,tip:"主动拉开距离，再向前打出三路散射"});
+    Object.assign(chords[1],{backstep:104,range:340});
+    Object.assign(chords[2],{split:true,range:105,edgePower:.65});
     Object.assign(ultimate,{range:540,depth:24,trace:false,tip:"射出穿透整条直线的黄金箭"});
   }
   if (id === "hyoga") Object.assign(chords[1],{tip:"回到冰迹后出招，没有冰迹时只突进"});
@@ -1391,7 +1395,7 @@ for (const [id,[name,,color,normal,...moves]] of Object.entries(zodiacRoster)) {
   if (id === "aphro") Object.assign(chords[2],{poison:8,tip:"引爆附近花印并喷出剧毒花瓣"});
   ultimateSkills[id] = ultimate;
   presets[id] = {name,skills:{j:{name:"三段普攻",description:normal+"。"+zodiacFinishers[id].description,damage:15,color},i:first,l:second,k:staffSkills.k},image:"",energy:{...energyRules}};
-  duelLoadouts[id] = {normal:{range:id==="shiryu"?108:["shun","pope","aiolos"].includes(id)?118:86,
+  duelLoadouts[id] = {normal:{range:id==="shiryu"?108:id==="dohko"?100:["shun","pope","aiolos"].includes(id)?118:86,
     trace:id==="aiolos",visual:"j"},first,second,chords};
   duelTapKinds[id] = {j:zodiacKind[first.type],i:zodiacKind[second.type],o:zodiacKind[ultimate.type]};
 }
@@ -1477,12 +1481,13 @@ function renderDuelRules() {
     add((zodiacRun?"羁绊技":"道具")+"「"+utility.label+"」 "+utility.description);
   }
 }
+const scarletBossExecuteRatio=.20;
 const bronzeSignatures={
   seiya:{from:"j",to:"chord",name:"流星追压",tip:"流星拳命中后接组合技。流星拳打空时后摇更长。",bonus:12},
   shiryu:{from:"guard",to:"i",name:"龙盾升龙",tip:"龙盾成功反击后接升龙击。正面防御挡不住背后的攻势。",bonus:17},
   hyoga:{from:"j",to:"chord",name:"冻痕连锁",tip:"钻石星尘命中后接组合技。钻石星尘起手略慢。",bonus:11},
   shun:{from:"j",to:"chord",name:"引链封路",tip:"星云锁链拉近敌人后接组合技。锁链冷却略长。",bonus:10},
-  ikki:{from:"i",to:"j",name:"幻火天翔",tip:"幻魔拳命中后接凤凰天翔。凤凰天翔蓄势略长。",bonus:16}
+  ikki:{from:"i",to:"j",name:"幻火天翔",tip:"幻魔拳命中后接燃羽突袭，追加伤害。",bonus:16}
 };
 function renderDuelGuide() {
   const guide = byId("skill-guide");
@@ -1543,10 +1548,10 @@ function renderDuelGuide() {
       (move.tip ? "，"+move.tip : "")+"。各键冷却 "+timers.join(" / ")+"。");
   }
   if (selectedCharacter === "shaka") {
-    add("闭眼时首次按空格消耗四格奥义点，进入 12 秒睁眼形态并刷新一、二技能冷却。");
-    add("睁眼时普攻末段叠轮印。I 六道轮回穿透叠印，L 天魔降伏·金莲环击叠印。");
+    add("闭眼时首次按空格消耗四格奥义点，进入 10 秒睁眼形态并刷新一、二技能冷却。");
+    add("睁眼时普攻末段叠轮印。I 六道轮回命中叠印，L 天魔降伏·金莲环击叠印。");
     add("睁眼组合：J＋I 六道牵引抓取，J＋L 莲座回震引爆，I＋L 轮印合相延时引爆。");
-    add("睁眼期间再攒满四格，按空格释放天舞宝轮，引爆轮印，并展开持续 7 秒的天舞宝轮领域。领域中技能冷却减半。");
+    add("睁眼期间再攒满四格，按空格释放天舞宝轮，引爆轮印，并展开持续 5 秒的天舞宝轮领域。领域中技能冷却减半。");
   }
 }
 if (testEdition) try {
@@ -2064,8 +2069,14 @@ const positioningBossPatterns = {
   ],
   shura:[
     ["圣剑裂地","lane",260,24,false,18,false,"sword"],
-    ["弧步横断","fan",245,21,false,42,false,"sword-arc"]
+    ["弧步横断","fan",245,24,false,45,false,"sword-arc"]
   ]
+};
+const zodiacBossPressure = {
+  saga:{damage:[16,19,22],interval:[.60,.43]},
+  deathmask:{damage:[19,20,21],speed:[136,144],interval:[.62,.45]},
+  aiolia:{damage:[19,23,27],range:[240,400,420],speed:[140,160],interval:[.50,.38]},
+  aiolos:{damage:[18,21,24,27,27,31],interval:[.61,.45],standoff:112,retreatSpeed:122,fanReach:345}
 };
 function zodiacBoss(id,phase="initial") {
   zodiacRun.indoor = true;
@@ -2090,9 +2101,9 @@ function zodiacBoss(id,phase="initial") {
     ["双子震爆","ring",142,29,false,28,false,"galaxy"]
   ] : awakened ? [
     ["封印五感","target",96,20,false,undefined,true,"wheel"],
-    ["六道轮回 · 裂线","cross",225,21,false,22,false,"wheel"],
+    ["六道轮回 · 裂线","cross",225,23,false,22,false,"wheel"],
     ["莲华障 · 空轮","annulus",172,24,false,64,false,"wheel"],
-    ["法界天光","lane",390,20,true,35,false,"stars"]
+    ["法界天光","lane",390,22,true,35,false,"stars"]
   ] : positioningBossPatterns[id] || attacks.map((move,index)=>[
     move.name,move.radial || move.guard || move.result==="grab" ? "ring" :
       move.field || move.blink || move.zodiacWall || move.zodiacDecoy ? "target" : move.fan ? "fan" : "lane",
@@ -2100,7 +2111,22 @@ function zodiacBoss(id,phase="initial") {
       move.projectile ? Math.min(570,(move.range || 240)+115) : (move.range || 205),
     (zodiacRun.stage<3?13:15)+index*3,Boolean(move.projectile || move.trace),move.fan ? 64 : move.depth,false,move.art,move
   ]);
-  const maxHp = afterTransformation ? 516 : awakened ? 308 : zodiacBossHealth[id];
+  const pressure=afterTransformation?null:zodiacBossPressure[id];
+  for(const [index,pattern] of patterns.entries()) {
+    if (pressure?.range) pattern[2]=pressure.range[index];
+    if (pressure) pattern[3]=pressure.damage[index];
+    if (id==="milo" && pattern[8]?.poison) pattern[8]={...pattern[8],poison:pattern[8].poison*.42};
+    if (id==="aphro" && pattern[8]?.whiteRose) {
+      pattern[1]="lane";pattern[2]=285;pattern[4]=true;pattern[5]=21;
+      pattern[8]={...pattern[8],bossWindup:1.20};
+    }
+    if (id==="dohko" && index===0) {
+      pattern[0]="天秤盾反";pattern[1]="ring";pattern[2]=128;
+      pattern[8]={...pattern[8],shieldCounter:true,bossWindup:.88,bossHitInterval:[.52,.42]};
+    }
+  }
+  if (id==="aiolia") patterns.push(["狮牙震退","ring",110,17,false,25,false,"lightning",{bossPush:46,bossWindup:.84,bossMinInterval:.50}]);
+  const maxHp = afterTransformation ? 516 : awakened ? zodiacBossHealth.shakaAwakened : zodiacBossHealth[id];
   const mirrors = id === "saga" && zodiacHouse() === "saga" && !afterTransformation;
   const x = clamp(mirrors ? world.width*.5 : phase==="boss" && zodiacRun.bossEntranceX ? zodiacRun.bossEntranceX : id==="mu"?player.x+65:player.x+(player.x>world.width*.75?-225:225),20,world.enemyRight);
   zodiacRun.bossEntranceX=null;
@@ -2175,8 +2201,8 @@ function advanceGeminiDuel(dt) {
   if (zodiacRun.mirrorTime>0 || active.windup || active.reaction) return;
   zodiacRun.mirrorTime=2.2+Math.random()*1.2;
   Object.assign(next,{hp:active.hp,illusion:false,sigil:active.sigil,poison:active.poison,
-    frozen:active.frozen,windup:null,strike:.64});
-  Object.assign(active,{illusion:true,sigil:null,poison:null,frozen:0,strike:.64,swing:0});
+    mindStun:active.mindStun,mindStunGrace:active.mindStunGrace,frozen:active.frozen,freezeGrace:active.freezeGrace,frostSlow:active.frostSlow,whiteRose:active.whiteRose,windup:null,strike:.64});
+  Object.assign(active,{illusion:true,sigil:null,poison:null,mindStun:0,mindStunGrace:0,frozen:0,freezeGrace:0,frostSlow:0,whiteRose:null,strike:.64,swing:0});
 }
 function quietGeminiExit() {
   return zodiacHouse() === "saga" && zodiacRun.indoor && !underworldDuel &&
@@ -2602,7 +2628,7 @@ function startZodiacFight() {
   zodiacRun.choice=id;
   const specialSwap=swapping && (rescueEntry || zodiacRun.phoenixNext || zodiacRun.scorpioRelief===true);
   const charge = swapping ? Math.max(0,player.ultimate-Number(!specialSwap)) : zodiacRun.charge;
-  if (id==="ikki") { zodiacRun.phoenixNext=false; unlockZodiacGuest(id); }
+  if (id==="ikki") zodiacRun.phoenixNext=false;
   if (swapping && zodiacRun.scorpioRelief) zodiacRun.scorpioRelief="deployed";
   const libraReplacement=!swapping && awaitingLibraReplacement();
   if (!swapping && !libraReplacement && !zodiacRun.practice) showZodiacLoading();
@@ -2852,7 +2878,7 @@ function zodiacDialoguePages() {
       if (id==="aiolos" && zodiacRun.aiolosRemembrance) return [lines.slice(0,2),[
         ...chapter.arrival,["闯宫者","艾欧里亚说，他哥哥连弓都没有举起来。只要再往前走，我们也许就能知道那晚发生了什么。"]]];
       if (id==="dohko" && !zodiacRun.frozenFighter) return [[
-        ["旁白","宫门之后，兵器架在火光中映出一圈金影。"],
+        ["旁白","宫门之后，天秤座的圣衣箱在火光中映出一圈金影。"],
         ["闯宫者","先去见守宫人。天秤座的兵器也许能帮我们打通前路。"]]];
       if (id==="camus" && !zodiacRun.libraRescued) return [lines.slice(0,2),[
         chapter.arrival[0],["闯宫者","霜已经结到台阶上了。要走稳，再找卡妙出手的空当。"]]];
@@ -4715,7 +4741,7 @@ const zodiacEpisodes={
   ],
   saga:[
     ["镜门余响","闯宫者",run=>run.peacefulGemini?"它没有追来。刚才一路听见的脚步，原来只是在重复我的脚步。":"实体已经消散，镜子却还在替它回响。","mirror"],
-    ["一真一幻","宫中回声","影子只能跟着光走。看一看，哪座门前的火光没有跟着镜面摇晃。","mirror","走到仍亮着的门前"],
+    ["一真一幻","宫中回声","影子本该跟着光走。两边的火把都亮着……可镜子里，怎么只有一边有火光？","mirror","走向镜中有火光的出口"],
     ["空圣衣","闯宫者","操纵它的人仍在别处。下一次见面，我会记得这股小宇宙。","gate"]
   ],
   deathmask:[
@@ -4735,8 +4761,8 @@ const zodiacEpisodes={
     ["重新睁眼","沙加","你从黑暗里找到了方向。下一次有人倒在你身边，把这个方向也分给他。","wheel"]
   ],
   dohko:[
-    ["兵器归位","童虎的传音",run=>run.libraRescued?"冰棺已经打开，"+presets[run.libraRescued].name+"也回来了。把剑交还给它该在的地方。":"你已经见过天秤的兵器。它们有各自的位置，也有各自该守护的人。","sword"],
-    ["剑还石座","闯宫者",run=>run.libraRescued?"方才要沿着冰缝出手。现在我知道，手里还有力量的时候，也得知道何时把它收回去。":"刚才有机会追击，我收住了手。现在我明白您为什么让我先看清，再出手。","sword","走到兵器架前"],
+    ["兵器归位","童虎的传音",run=>run.libraRescued?"冰棺已经打开，"+presets[run.libraRescued].name+"也回来了。把剑收回天秤圣衣箱吧。":"你已经见过天秤的兵器。它们有各自的位置，也有各自该守护的人。","sword"],
+    ["收起天秤之剑","闯宫者",run=>run.libraRescued?"方才要沿着冰缝出手。现在我知道，手里还有力量的时候，也得知道何时把它收回去。":"刚才有机会追击，我收住了手。现在我明白您为什么让我先看清，再出手。","sword"],
     ["下一座宫","童虎的传音","听见宫外的风了吗？上去吧。愿你记住今天想守护的是谁。","gate"]
   ],
   milo:[
@@ -4746,7 +4772,6 @@ const zodiacEpisodes={
   ],
   shura:[
     ["断崖的回声","修罗","我听见石头落下去的声音。那天也一样。艾俄洛斯护着孩子，空不出一只手来挡我。","sword"],
-    ["横过剑痕","修罗",()=>selectedCharacter==="shiryu"?"紫龙，记得圣剑也能用来开路。先看哪里还能落脚，再把力量送进手臂。":"这道剑痕还在。沿着完好的石板走，我会把手伸到你够得着的地方。","sword","沿完好的石板走向修罗"],
     ["收剑与道歉","修罗","等她醒来，我会把当年的事亲口说清楚。那一剑是我挥的。","gate"]
   ],
   camus:[
@@ -4785,7 +4810,7 @@ const zodiacInterludes={
     ["冰棺合拢","旁白",run=>presets[run.frozenFighter].name+"与卡妙交锋时，脚下的冻气突然合拢。卡妙封住这名战士，队伍需要选出替补。","ice"]
   ],
   "dohko:boss:trial":[
-    ["天秤的兵器架","闯宫者","这些兵器都在发光。是童虎老师留在这里的吗？","libra-rack"],
+    ["天秤圣衣箱","闯宫者","这箱子上的标记……是童虎老师的天秤圣衣。","libra-discovery"],
     ["五老峰的身影","老年童虎","我是天秤圣衣留下的幻影。你们在双子宫没有贸然出拳，所以同伴都走到了这里。现在接下我的枪，看见破绽再出手。","sword"],
     ["黄金圣衣",run=>run.dead.has("shiryu")?"童虎":"紫龙",run=>run.dead.has("shiryu")?"来吧。让我看看，你能不能用手里的力量为同伴开路。":"老师……您在五老峰教过我，出拳之前，先想清楚要保护谁。请您看看我的答案。","sword"]
   ],
@@ -5004,8 +5029,9 @@ function nextZodiacAct() {
 function resetZodiacAct() {
   Object.assign(zodiacRun.episode,{time:0,x:278,y:110,face:1,moving:false,arrival:null});
 }
+const geminiStoryExits = () => [canvas.width*.145,canvas.width*.895];
 function zodiacStoryTargetY() {
-  return zodiacHouse()==="saga"?132:zodiacHouse()==="shura"?129:110;
+  return zodiacHouse()==="saga"?132:110;
 }
 function zodiacActReadingTime([, ,speech,prop]) {
   const line=typeof speech==="function"?speech(zodiacRun):speech;
@@ -5032,15 +5058,18 @@ function advanceZodiacEpisode(dt,elapsed) {
     const dx=clamp(Number(held.has("d"))-Number(held.has("a"))+stick.x,-1,1);
     const dy=clamp(Number(held.has("w"))-Number(held.has("s"))+stick.y,-1,1);
     const oldX=episode.x,oldY=episode.y;
-    const nextX=clamp(episode.x+dx*dt*220,135,716);
-    if (zodiacHouse()!=="shura" || episode.x>=460 || nextX<460 || episode.y>=124) episode.x=nextX;
+    const mirrorPuzzle=zodiacHouse()==="saga" && act[3]==="mirror";
+    const [leftExit,rightExit]=mirrorPuzzle?geminiStoryExits():[135,716];
+    const nextX=clamp(episode.x+dx*dt*220,leftExit,rightExit);
+    episode.x=nextX;
     episode.y=clamp(episode.y+dy*dt*95,86,138);
     const distance=Math.hypot(episode.x-oldX,(episode.y-oldY)*1.55);
     episode.moving=distance>0;
     episode.face=Math.sign(episode.x-oldX) || episode.face || 1;
     playFootstep(distance,episode);
-    const reach=zodiacHouse()==="saga" || zodiacHouse()==="shura" ? 9 : 21;
-    if (episode.x>=555 && Math.abs(episode.y-zodiacStoryTargetY())<reach) {
+    const reach=mirrorPuzzle?29:21;
+    const destination=mirrorPuzzle?rightExit-34:555;
+    if (episode.x>=destination && Math.abs(episode.y-zodiacStoryTargetY())<reach) {
       episode.arrival=episode.time;
       episode.moving=false;
       playZodiacCue("fire");
@@ -5204,13 +5233,19 @@ function enterPlayerDefeat() {
     Object.assign(player,{hp:Infinity,fallen:false,deathCharge:null,stun:0,reaction:null,rooted:0});
     return;
   }
-  if (zodiacHouse()==="saga" && zodiacRun.geminiDuel) { finishGeminiDuel(); return; }
-  if (player.phoenixRevival > 0) {
-    Object.assign(player,{hp:100,phoenixRevival:0,deathCharge:0,flash:.8,stun:0,reaction:null,rooted:0,
-      frostStacks:0,zodiacPoison:null,rosePoison:0,fallen:false});
-    effects.push({type:"zodiac-art",art:"phoenix",x:player.x,y:player.y,face:player.face,range:170,life:.9,max:.9,color:"#ffac57"});
+  if (zodiacRun && selectedCharacter==="ikki" && zodiacRun.phoenixRebirthStage!==zodiacRun.stage &&
+      (player.deathCharge ?? player.ultimate)>=ultimateMax) {
+    const {x,y,face}=player;
+    zodiacRun.phoenixRebirthStage=zodiacRun.stage;
+    Object.assign(player,{hp:0,ultimate:0,deathCharge:0,fallen:true,moving:false,
+      action:null,staffMove:null,staffBuffer:null,dash:null,stance:null,reaction:null});
+    ultimateScene={x,y,face,elapsed:0,duration:1.65,skill:{art:"phoenix",rebirth:true},
+      title:"凤凰涅槃",kicker:"被动奥义",color:"#ffc781"};
+    duckBattleMusic();
+    playGameSound("flame","phoenix-rebirth",.2);
     return;
   }
+  if (zodiacHouse()==="saga" && zodiacRun.geminiDuel) { finishGeminiDuel(); return; }
   if (zodiacHouse()==="aiolia" && zodiacRun.indoor && !zodiacRun.palaceCleared) {
     finishLionEncounter();
     return;
@@ -5218,30 +5253,41 @@ function enterPlayerDefeat() {
   player.fallen = true;
   if (zodiacRun) {
     zodiacRun.dead.add(selectedCharacter);
+    if (!zodiacRun.practice && !zodiacRun.journal) {
+      if (zodiacRun.defeatStage!==zodiacRun.stage) {
+        zodiacRun.defeatStage=zodiacRun.stage;
+        zodiacRun.stageBronzeDeaths=new Set();
+      }
+      if (["seiya","shiryu","hyoga","shun"].includes(selectedCharacter)) zodiacRun.stageBronzeDeaths.add(selectedCharacter);
+      const marinRescue=!ariesLessonActive() && selectedCharacter==="seiya" && !zodiacGuestUnlocks.has("marin");
+      const phoenixRescue=!zodiacRun.phoenixJoined && !zodiacGuestUnlocks.has("ikki") &&
+        (selectedCharacter==="shun" || zodiacRun.stageBronzeDeaths.size>=2);
+      if (marinRescue || phoenixRescue) {
+        const acts=[];
+        const returnees=zodiacRun.nextPalaceReturnees ??= new Set();
+        if (marinRescue) {
+          unlockZodiacGuest("marin");
+          returnees.add("seiya");
+          acts.push(...marinEntryActs());
+        }
+        if (phoenixRescue) {
+          const variant=selectedCharacter==="shun"?"lottery":"mountain";
+          zodiacRun.phoenixJoined=true;
+          zodiacRun.phoenixNext=true;
+          zodiacRun.dead.delete("ikki");
+          unlockZodiacGuest("ikki");
+          zodiacRun.phoenixVariant=variant;
+          for (const id of variant==="lottery"?["shun"]:zodiacRun.stageBronzeDeaths) returnees.add(id);
+          acts.push(...phoenixEntryActs(variant));
+        }
+        startZodiacEpisode(acts,phoenixRescue?"phoenix-entry":"marin-entry");
+        return;
+      }
+    }
     if (!zodiacRun.practice && zodiacHouse()==="milo" && !zodiacRun.scorpioRelief &&
         [zodiacRun.libraRescued,zodiacRun.libraRescuer].some(id=>id && !zodiacRun.dead.has(id))) {
       zodiacRun.scorpioRelief=true;
       startZodiacEpisode(scorpioReliefActs(zodiacRun),"rescue-swap");
-      return;
-    }
-    if (!zodiacRun.practice) {
-      if (zodiacRun.defeatStage!==zodiacRun.stage) { zodiacRun.defeatStage=zodiacRun.stage; zodiacRun.stageDeaths=0; }
-      zodiacRun.stageDeaths++;
-    }
-    if (!zodiacRun.practice && selectedCharacter!=="ikki" &&
-        (selectedCharacter==="shun" || !zodiacRun.phoenixJoined && zodiacRun.stageDeaths>=2 || zodiacRun.dead.has("ikki"))) {
-      const firstPhoenix=!zodiacRun.phoenixJoined;
-      zodiacRun.phoenixJoined=true;
-      zodiacRun.phoenixNext=true;
-      zodiacRun.dead.delete("ikki");
-      const variant=firstPhoenix?(selectedCharacter==="shun"?"lottery":"mountain"):null;
-      zodiacRun.phoenixVariant=variant;
-      startZodiacEpisode(phoenixEntryActs(variant),"phoenix-entry");
-      return;
-    }
-    if (!zodiacRun.practice && !ariesLessonActive() && !zodiacGuestUnlocks.has("marin") && !zodiacRun.dead.has("marin") && zodiacRun.frozenFighter!=="marin") {
-      unlockZodiacGuest("marin");
-      startZodiacEpisode(marinEntryActs(),"marin-entry");
       return;
     }
     if (!zodiacAvailable().length) {
@@ -5302,12 +5348,13 @@ function beginBullCharge(unit,face,distance,duration) {
     face,duration,elapsed:0,dust:0};
 }
 function advanceBullCharge(unit,travel,dt) {
-  const oldX=unit.x;
+  const oldX=unit.x,oldY=unit.y;
   travel.elapsed=Math.min(travel.duration,travel.elapsed+dt);
   const t=travel.elapsed/travel.duration;
   const progress=t*t*(3-2*t);
   unit.x=travel.start+(travel.end-travel.start)*progress;
-  stopAtSwordFissure(unit,oldX,unit.y);
+  if (travel.yEnd!==undefined) unit.y=travel.yStart+(travel.yEnd-travel.yStart)*progress;
+  stopAtSwordFissure(unit,oldX,oldY);
   unit.moving=Math.abs(unit.x-oldX)>.01;
   travel.dust-=dt;
   if (unit.moving && travel.dust<=0) {
@@ -5445,7 +5492,7 @@ function attack(key) {
     return;
   }
   if (key === "l") {
-    shots.push({x:x+face*24,y,face,life:.68,hitFoes:new Set(),skill:a,speed:690,width:25,piercing:true,charge:true,key});
+    shots.push({x:x+face*24,y,face,life:.68,hitFoes:new Set(),skill:a,speed:690,width:25,strongTrail:true,charge:true,key});
     return;
   }
   effects.push({type:key, x, y, face, life:.22, max:.22, color:a.color});
@@ -5512,10 +5559,12 @@ function applyScarletNeedle(target,burst) {
   target.scarletTotal = (target.scarletTotal || 0)+1;
   target.scarletMarks = (target.scarletMarks || 0)+1;
   if (burst) {
-    target.hp = Math.max(0,target.hp-4*target.scarletMarks);
+    const detonationDamage=4*target.scarletMarks;
+    target.hp = Math.max(0,target.hp-detonationDamage);
     target.scarletMarks = 0;
+    effects.push({type:"number",x:target.x,y:target.y,life:.64,max:.64,color:"#fc759b",damage:detonationDamage});
   }
-  if (target.scarletTotal >= 15 && !target.dummy) target.hp = 0;
+  if (target.scarletTotal>=15 && !target.dummy && (!target.boss || target.hp<=target.maxHp*scarletBossExecuteRatio)) target.hp=0;
   effects.push({type:"staff-notice",x:target.x,y:target.y,life:.65,max:.65,color:"#ff8391",
     text:target.scarletTotal >= 15 ? "第十五针" : "猩红毒针 "+target.scarletTotal+"/15"});
 }
@@ -5535,6 +5584,15 @@ function staffHit(foe, move, skill, options) {
     effects.push({type:"staff-notice",x:foe.x,y:foe.y,life:.5,max:.5,color:"#c8f4ff",text:"正面被挡 · 从上下绕行"});
     return false;
   }
+  if (move.bossMindStun && foe.boss && foe.hp>0 && !(foe.mindStunGrace>0)) {
+    foe.mindStun=move.bossMindStun;
+    foe.mindStunGrace=move.bossMindStun+2.4;
+    foe.bullCharge=null;
+    foe.windup=null;
+    foe.moving=false;
+    foe.swing=0;
+    effects.push({type:"staff-notice",x:foe.x,y:foe.y,life:.85,max:.85,color:"#e8bcff",text:"幻拳命中 · 眩晕"});
+  }
   if (foe.positioningDuel && (foe.windup || foe.bullCharge)) {
     hit(foe,skill.damage*(move.power || 1),options.face,skill.color,3,options.charge,options.key);
     return true;
@@ -5543,6 +5601,7 @@ function staffHit(foe, move, skill, options) {
   const interrupts = move.result === "grab" || (options.key !== "l" && body !== "super") || body === "normal";
   const facing = Math.sign(foe.x-options.x) || options.face;
   let damage = skill.damage*(move.power || 1);
+  if (foe.windup?.move?.shieldCounter && move.result!=="grab" && (options.x-foe.x)*foe.face>=0) damage*=.7;
   if (zodiacHouse()==="alde" && foe.character==="alde" && foe.hornWindow>0 && !foe.hornBroken) {
     foe.hornBroken=true;
     zodiacRun.taurusHorn=true;
@@ -5563,10 +5622,11 @@ function staffHit(foe, move, skill, options) {
     foe.sigil = null;
   }
   hit(foe,damage,facing,skill.color,5,options.charge,options.key,Boolean(options.perfect),!interrupts);
-  if (move.executeRatio && !foe.dummy && foe.hp <= (foe.maxHp ?? 44+wave*4)*move.executeRatio) foe.hp = 0;
+  const executeRatio = zodiacRun?.pvp ? move.pvpExecuteRatio ?? move.executeRatio : move.executeRatio;
+  if (executeRatio && !foe.dummy && foe.hp <= (foe.maxHp ?? 44+wave*4)*executeRatio) foe.hp = 0;
   if (move.needle) applyScarletNeedle(foe,move.needleBurst);
   if (move.whiteRose && foe.hp>0 && !foe.dummy && !foe.muTarget) foe.whiteRose ??= move.whiteRose;
-  if (move.root && foe.hp>0) foe.rooted = Math.max(foe.rooted || 0,move.root);
+  if (move.root && foe.hp>0) foe.rooted = Math.max(foe.rooted || 0,foe.boss ? move.bossRoot ?? move.root : move.root);
   if (move.charm && foe.soldier && !foe.boss && foe.hp>0) {
     foe.charmed = move.charm;
     foe.windup = null;
@@ -5577,9 +5637,15 @@ function staffHit(foe, move, skill, options) {
     foe.poison = {left:3,tick:foe.poison?.tick ?? .5,damage:dose,color:skill.color};
   }
   if ((move.freeze || move.zodiacFreeze) && marked >= (move.freezeThreshold ?? (move.zodiacFreeze?2:0)) && foe.hp>0) {
-    foe.frozen = Math.max(foe.frozen || 0,move.freeze || .58);
-    foe.windup = null;
-    effects.push({type:"staff-notice",x:foe.x,y:foe.y,life:.54,max:.54,color:"#bdedff",text:"冻结 · 可抓取"});
+    if (foe.boss && foe.freezeGrace>0) {
+      foe.frostSlow=.75;
+    } else {
+      const duration=move.freeze || .58;
+      foe.frozen = Math.max(foe.frozen || 0,duration);
+      if (foe.boss) foe.freezeGrace=duration+2.2;
+      foe.windup = null;
+      effects.push({type:"staff-notice",x:foe.x,y:foe.y,life:.54,max:.54,color:"#bdedff",text:"冻结 · 可抓取"});
+    }
   }
   if (move.mark) {
     foe.sigil = {stacks:Math.min(3,(foe.sigil?.stacks || 0)+move.mark),left:6};
@@ -5634,7 +5700,7 @@ function playStaffImpact(move,skill,key,charge=true) {
     if (player.zodiacShield) move = {...move,step:0,radial:true,range:108};
   }
   if (selectedCharacter === "dohko" && player.zodiacShield && (key==="i" || move.name==="盘龙截")) {
-    move = {...move,trace:false,radial:true,range:119};
+    move = {...move,trace:false,radial:true,range:move.name==="百龙势"?132:119};
   }
   if (move.requiresGuard) {
     if (player.zodiacGuard) player.zodiacGuard = false;
@@ -5660,7 +5726,7 @@ function playStaffImpact(move,skill,key,charge=true) {
   }
   if (move.eagleCounter && player.eagleRiposte>0) {
     player.eagleRiposte=0;
-    move={...move,range:move.range+40,depth:move.depth+12,power:(move.power || 1)*1.55};
+    move={...move,range:move.range+52,depth:move.depth+23,power:(move.power || 1)*1.55};
     effects.push({type:"staff-notice",x,y,life:.65,max:.65,color:"#c4faff",text:"掠翼反击 · 强化"});
   }
   if (move.zodiacTrail) player.zodiacProp = {kind:"ice",x,y,face,left:4,character:selectedCharacter};
@@ -5674,7 +5740,7 @@ function playStaffImpact(move,skill,key,charge=true) {
   }
   if (move.zodiacWall || move.zodiacDecoy) {
     const kind = move.zodiacWall ? "wall" : selectedCharacter === "saga" ? "portal" : "decoy";
-    player.zodiacProp = {kind,x:clamp(x+face*(kind==="decoy"?0:76),24,world.playerRight),y,face,left:move.power?5:3.5,character:selectedCharacter};
+    player.zodiacProp = {kind,x:clamp(x+face*(kind==="decoy"?0:76),24,world.playerRight),y,face,left:move.wallSeconds ?? (move.power?5:3.5),character:selectedCharacter};
     if (move.zodiacDecoy && move.power) player.y = clamp(y+(y<110?40:-40),world.back,world.front);
     if (art) effects.push({type:"zodiac-art",art,x:player.zodiacProp.x,y,face,range:76,radial:true,life:.40,max:.40,color:skill.color});
     return;
@@ -5697,7 +5763,7 @@ function playStaffImpact(move,skill,key,charge=true) {
     return false;
   }
   if (move.roseBed) {
-    roseFields.push({x:clamp(x+face*125,24,world.playerRight),y,left:6,radius:83,enemy:false});
+    roseFields.push({x:clamp(x+face*125,24,world.playerRight),y,left:6,radius:83,enemy:false,firstContact:new Set()});
     return false;
   }
   if (move.barrel || move.field) {
@@ -5737,7 +5803,7 @@ function playStaffImpact(move,skill,key,charge=true) {
     const origins = move.zodiacTwin ? [{x,y},prop || {x:clamp(x+face*90,24,world.playerRight),y:clamp(y+(y<110?32:-32),world.back,world.front)}] : [{x,y}];
     for (const source of origins) for (const drift of move.fan ? [-135,0,135] : [0]) {
       shots.push({x:source.x+face*24,y:source.y,face,drift,life:move.short?.24:(["arrow","eagle-meteor"].includes(art)?move.range/740:.55),speed:740,width:move.wide?27:19,
-        piercing:!move.single,hitFoes,skill,charge,staff:{move,options},key,healing:move.heal});
+        strongTrail:!move.single,splash:move.splash,hitFoes,skill,charge,staff:{move,options},key,healing:move.heal});
     }
     if (art) effects.push({type:"zodiac-art",art,x,y,face,range:89,life:.29,max:.29,color:skill.color});
     return false;
@@ -5852,8 +5918,10 @@ function startStaffMove(key, chord=null, charged=false) {
     advanceAriesLesson(lessonAction);
     return;
   }
-  const [windup,recovery] = loadout ? [move.windup || (basic ? .061+stage*.01 : charged ? .145 : .09),
-    basic ? .061+stage*.012 : chord ? .16 : .12] : staffMoveTiming[move.name];
+  const [baseWindup,recovery] = loadout ? [move.windup || (basic ? .061+stage*.01 : charged ? .145 : .09),
+    basic ? .061+stage*.012 : move.recovery ?? (chord ? .16 : .12)] : staffMoveTiming[move.name];
+  const windup=Math.max(.03,baseWindup-(player.papalFollowup>0 && selectedCharacter==="pope" && !basic ? .08 : 0));
+  if (!basic && selectedCharacter==="pope") player.papalFollowup=0;
   const lightStep=basic && stage<3 && !testingFighter();
   const extraRecovery=testingFighter()?0:basic && stage===3?.09:charged?.08:0;
   const finalRecovery=recovery+extraRecovery;
@@ -5878,6 +5946,11 @@ function advanceStaffMove(dt) {
     const pending=action.impacts[0].move;
     if (selectedCharacter==="alde" && pending.step>0 && !action.bullCharge) {
       action.bullCharge=beginBullCharge(player,player.face,pending.step,.26);
+      if (pending.steer) {
+        const lane=clamp(Number(held.has("w"))-Number(held.has("s"))+stick.y,-1,1);
+        action.bullCharge.yStart=player.y;
+        action.bullCharge.yEnd=clamp(player.y+lane*pending.steer,world.back,world.front);
+      }
       action.impacts[0].move={...pending,step:0,bullOrigin:player.x};
       player.action={key:"staff-strike",left:.29,duration:.29,art:"shock",poseStyle:"rush",contact:.83};
       return;
@@ -5887,8 +5960,17 @@ function advanceStaffMove(dt) {
       const duration = action.impacts.length ? .13 : action.recovery;
       player.action = {key:"staff-strike",left:duration,duration,motion:move.motion,contact:.28};
     }
+    const shieldFollowup=selectedCharacter==="shiryu" && move.requiresGuard && player.zodiacGuard;
+    const riposte=move.eagleCounter && player.eagleRiposte>0;
+    const confirmedChain=player.zodiacChain?.count===3 && player.zodiacChain.until>player.staffTime;
     const connected=playStaffImpact(move,skill,key,charge);
-    if (zodiacRun && selectedCharacter==="seiya" && key==="j" && connected===false && !ariesLessonActive()) action.recovery+=.12;
+    if (zodiacRun && !ariesLessonActive()) {
+      if (connected && (shieldFollowup || riposte)) action.recovery=Math.max(.05,action.recovery-.07);
+      if (connected===false) action.recovery+=move.missRecovery || (selectedCharacter==="seiya" && key==="j"?.12:0);
+      if (connected && selectedCharacter==="seiya" && key==="chord" && move.consumeChain && confirmedChain) {
+        action.recovery=Math.max(.10,action.recovery-.06);
+      }
+    }
     advanceAriesLesson(lessonAction || key);
     action.left += .13;
   }
@@ -6174,7 +6256,7 @@ function cowboyAttack(key, skill) {
   const hitFoes = new Set();
   for (const drift of key === "i" ? [-145,0,145] : [0]) {
     shots.push({x:x+face*24,y,face,drift,life:key === "j" ? .35 : .42,
-      hitFoes,skill,speed:880,width:14,piercing:false,charge:key !== "j",key});
+      hitFoes,skill,speed:880,width:14,charge:key !== "j",key});
   }
   if (key === "l") {
     beginDash(x-face*94,y,.20);
@@ -6203,7 +6285,7 @@ function themedAttack(key, skill) {
   }
   if ((mobster || doctor) && key === "i") {
     shots.push({x:x+face*24,y,face,life:.40,hitFoes:new Set(),skill,speed:mobster ? 910 : 680,
-      width:16,piercing:false,charge:true,healing:doctor ? 8 : 0,stun:mobster ? .38 : 0,key});
+      width:16,charge:true,healing:doctor ? 8 : 0,stun:mobster ? .38 : 0,key});
     return;
   }
   if (selectedCharacter === "pirate" && key === "k") {
@@ -6220,7 +6302,7 @@ function themedAttack(key, skill) {
     const hitFoes = new Set();
     for (const drift of drifts) {
       shots.push({x:x+face*24,y,face,drift,life:cannon ? .60 : pirate ? .24 : .38,
-        hitFoes,skill,speed:cannon ? 590 : 820,width:cannon ? 24 : 15,piercing:cannon,charge:true,key});
+        hitFoes,skill,speed:cannon ? 590 : 820,width:cannon ? 24 : 15,strongTrail:cannon,splash:cannon?52:0,charge:true,key});
     }
     return;
   }
@@ -6369,11 +6451,6 @@ function resolveUltimate({skill,radial,x,y,face}) {
       player.cooldown.j = player.cooldown.i = 0;
       player.utilityArmor = Math.max(player.utilityArmor,.55);
     }
-    if (skill.revival) {
-      player.phoenixRevival = 10;
-      effects.push({type:"zodiac-art",art:"phoenix",x,y,face,range:145,life:.7,max:.7,color:skill.color});
-      return;
-    }
     if (skill.underworld) {
       const target = foes.filter(foe=>foe.hp>0 && !foe.illusion && !foe.passiveMirror && Math.hypot(foe.x-x,(foe.y-y)*1.45)<=skill.range)
         .sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];
@@ -6381,10 +6458,11 @@ function resolveUltimate({skill,radial,x,y,face}) {
       return;
     }
     if (skill.wheelRealm) {
-      player.wheelRealm = 7;
-      for (const key of ["j","i"]) player.cooldown[key] *= .5;
+      player.wheelRealm = 5;
+      for (const key of ["j","i"]) player.cooldown[key]=Math.max(.62,player.cooldown[key]*.65);
     }
-    playStaffImpact(skill,skill,"ultimate",false);
+    const connected=playStaffImpact(skill,skill,"ultimate",false);
+    if (skill.healFull && connected) player.hp=100;
     return;
   }
   if (selectedCharacter === "staff") {
@@ -6430,6 +6508,17 @@ function resolveUltimate({skill,radial,x,y,face}) {
 }
 function advanceUltimateScene(dt) {
   ultimateScene.elapsed += dt;
+  if (ultimateScene.skill.rebirth) {
+    if (ultimateScene.elapsed>=.94) player.fallen=false;
+    if (ultimateScene.elapsed<ultimateScene.duration) return;
+    const {x,y,face}=ultimateScene;
+    Object.assign(player,{hp:100,fallen:false,deathCharge:null,flash:.8,stun:0,rooted:0,
+      whiteRose:null,frostStacks:0,zodiacPoison:null,rosePoison:0});
+    effects.push({type:"zodiac-art",art:"phoenix",x,y,face,range:145,life:.54,max:.54,color:"#ffac57"});
+    playGameSound("surge","phoenix-rise",.2);
+    ultimateScene=null;
+    return;
+  }
   if (ultimateScene.elapsed < ultimateScene.duration) return;
   const scene = ultimateScene;
   ultimateScene = null;
@@ -6537,7 +6626,7 @@ function endCounterStance() {
 }
 function rewardEagleDodge() {
   player.eagleEvade=0;
-  player.eagleRiposte=2.25;
+  player.eagleRiposte=2.8;
   player.cooldown.i=0;
   effects.push({type:"dodge-success",x:player.x,y:player.y,life:.8,max:.8,color:"#b7edff",text:"鹰翼闪避 · 可反击"});
 }
@@ -6603,7 +6692,7 @@ function resolveEnemyStrike(foe,telegraph) {
     return;
   }
   if (move?.roseBed) {
-    roseFields.push({x:clamp(player.x,24,world.playerRight),y:player.y,left:6,radius:83,enemy:true});
+    roseFields.push({x:clamp(player.x,24,world.playerRight),y:player.y,left:5,radius:72,enemy:true});
     return;
   }
   const target=telegraph.casiosTarget || player;
@@ -6639,6 +6728,7 @@ function resolveEnemyStrike(foe,telegraph) {
       Math.hypot(prop.x-x,(prop.y-y)*1.45) <= range;
     if (touchesProp && (prop.kind === "decoy" || relative <= forward)) {
       player.zodiacProp = null;
+      if (prop.kind==="decoy" && prop.character==="pope" && selectedCharacter==="pope") player.papalFollowup=2;
       effects.push({type:"pulse",x:prop.x,y:prop.y,range:44,life:.28,max:.28,color:"#b7caff"});
       if (isDirectional) return;
     }
@@ -6665,6 +6755,11 @@ function resolveEnemyStrike(foe,telegraph) {
     if (player.hp<hpBefore && player.hp>0) {
       if (move?.executeRatio && player.hp<=100*move.executeRatio) player.hp = 0;
       if (move?.needle) applyScarletNeedle(player,move.needleBurst);
+      if (move?.bossPush) {
+        const from=player.x;
+        player.x=clamp(from+(Math.sign(from-x)||face)*move.bossPush,24,world.playerRight);
+        stopAtSwordFissure(player,from,player.y);
+      }
       if (move?.whiteRose) player.whiteRose ??= move.whiteRose;
       if (move?.root) player.rooted = move.root;
       if (move?.freeze) {
@@ -6675,7 +6770,11 @@ function resolveEnemyStrike(foe,telegraph) {
         }
       }
       if (telegraph.name==="霜线射击") player.stun=Math.max(player.stun,.36);
-      if (move?.poison) player.zodiacPoison = {left:3,damage:move.poison};
+      if (move?.poison) {
+        player.zodiacPoison={left:3,damage:move.poison};
+        if (foe.character==="milo") effects.push({type:"staff-notice",x:player.x,y:player.y,
+          life:1.2,max:1.2,color:"#df9de2",text:"猩红毒针 · 持续毒伤"});
+      }
       if (!player.hp) player.deathCharge = player.ultimate;
       if (critical) {
         shakeOnImpact(8);
@@ -6685,7 +6784,7 @@ function resolveEnemyStrike(foe,telegraph) {
     if (telegraph.wheel && foe.awakened && player.hp<hpBefore && player.hp>0 && !(player.senseSealImmunity>0)) {
       player.senseSeal = 1.25;
       player.senseSealKey = Math.random()<.5?"j":"i";
-      player.senseSealImmunity = 5;
+      player.senseSealImmunity = 5.75;
       effects.push({type:"staff-notice",x:player.x,y:player.y,life:.85,max:.85,color:"#ffe1a5",text:"封印五感 · "+sealedSkillName()});
     }
   }
@@ -6723,7 +6822,7 @@ function taurusPillars() {
   return [[Math.round(world.width*.30),104],[Math.round(world.width*.71),132]];
 }
 function updateBoss(boss, dt) {
-  if (boss.passiveMirror || boss.illusion || boss.mirrorSide && zodiacRun.geminiGateReady) return;
+  if (boss.mindStun>0 || boss.passiveMirror || boss.illusion || boss.mirrorSide && zodiacRun.geminiGateReady) return;
   boss.hornWindow=Math.max(0,(boss.hornWindow || 0)-dt);
   if (boss.recovering>0) {
     boss.recovering=Math.max(0,boss.recovering-dt);
@@ -6781,9 +6880,18 @@ function updateBoss(boss, dt) {
       return;
     }
   }
+  const pressure=boss.zodiacBoss && !boss.corrupted?zodiacBossPressure[boss.character]:null;
+  if (!underworldDuel && pressure?.standoff && boss.strike>0 && (boss.retreatSpent || 0)<.42 && !boss.rooted &&
+      Math.abs(moveX)<pressure.standoff && Math.abs(moveY)<40) {
+    const away=clamp(player.x-boss.face*pressure.standoff,30,world.enemyRight-10);
+    const retreat=away-boss.x;
+    boss.moving=Math.abs(retreat)>1;
+    boss.x+=Math.sign(retreat)*Math.min(Math.abs(retreat),pressure.retreatSpeed*dt*(boss.frostSlow>0?.65:1));
+    if (boss.moving) { boss.retreatSpent=(boss.retreatSpent || 0)+dt; return; }
+  }
   const [name,shape,range,damage,ranged,width,wheel,attackArt,move] = boss.patterns[boss.pattern % boss.patterns.length];
   const closeEnough = boss.seat || (shape === "lane" ? Math.abs(moveX) <= range*.9 && Math.abs(moveY) <= 28 :
-    Math.hypot(moveX,moveY*1.45) <= (shape === "ring" ? range*.76 : 295));
+    Math.hypot(moveX,moveY*1.45) <= (shape === "ring" ? range*.76 : shape==="fan" ? pressure?.fanReach ?? 295 : 295));
   if (boss.strike <= 0 && closeEnough) {
     const lure = player.zodiacProp?.kind === "decoy" ? player.zodiacProp : player;
     const aimed = shape==="target" || shape==="cross";
@@ -6791,8 +6899,8 @@ function updateBoss(boss, dt) {
     const cutY=swordLure?clamp(lure.y,boss.y-44,boss.y+44):boss.y;
     const clearCut=!swordCutsTerrain(attackArt) || planSwordFissure(attackArt,boss.x,cutY,boss.face,range,true);
     const art=boss.positioningDuel && !clearCut ? "blade" : attackArt;
-    const windup = boss.positioningDuel? .92 : move?.underworld?1.12:boss.character==="mu"? .94:
-      art==="aurora"?1:wheel?.9:shape==="annulus"?.85:shape==="cross"?.8:boss.hp < boss.maxHp/2 ? .55 : .74;
+    const windup = move?.bossWindup ?? (boss.positioningDuel? .92 : move?.underworld?1.12:boss.character==="mu"? .94:
+      art==="aurora"?1:wheel?.9:shape==="annulus"?.85:shape==="cross"?.8:boss.hp < boss.maxHp/2 ? .55 : .74);
     boss.windup = {name,shape,range,damage,ranged,width,wheel,art,move,face:boss.face,x:aimed?lure.x:boss.x,
       y:aimed?lure.y:cutY,left:windup,duration:windup};
     if (boss.zodiacBoss && (art==="sword" || move?.underworld || art==="aurora" || wheel || move?.papalDecoy || boss.character==="alde")) playZodiacCue("danger");
@@ -6800,20 +6908,27 @@ function updateBoss(boss, dt) {
   } else if (!closeEnough && !(boss.rooted > 0)) {
     boss.moving = true;
     const terrain = terrainAt(boss.x,boss.y);
-    const speed = (boss.hp < boss.maxHp/2 ? 134 : 112)*(terrain?.foeSpeed ?? 1);
+    const speed = (pressure?.speed?.[Number(boss.hp<boss.maxHp/2)] ?? (boss.hp < boss.maxHp/2 ? 134 : 112))*(terrain?.foeSpeed ?? 1)*(boss.frostSlow>0?.65:1);
     boss.x += Math.sign(moveX)*Math.min(Math.abs(moveX),speed*dt*(terrain?.foeX ?? 1));
-    boss.y += Math.sign(moveY)*Math.min(Math.abs(moveY),86*dt*(terrain?.foeSpeed ?? 1)*(terrain?.foeY ?? 1));
+    boss.y += Math.sign(moveY)*Math.min(Math.abs(moveY),86*dt*(terrain?.foeSpeed ?? 1)*(boss.frostSlow>0?.65:1)*(terrain?.foeY ?? 1));
   }
 }
 function finishBossStrike(boss,telegraph) {
+  if (boss.character==="aiolos") boss.retreatSpent=0;
   boss.swing = boss.seat?0:.25;
   boss.strike = boss.zodiacBoss ? (boss.hp < boss.maxHp/2 ? .48 : .69) : boss.hp < boss.maxHp/2 ? .55 : .85;
+  if (boss.zodiacBoss && !boss.corrupted && zodiacBossPressure[boss.character]) boss.strike=zodiacBossPressure[boss.character].interval[Number(boss.hp<boss.maxHp/2)];
   if (boss.awakened && zodiacRun.wheelRealm > 0) boss.strike *= .5;
+  const hpBefore=player.hp;
   const caughtPlayer=resolveEnemyStrike(boss,telegraph);
+  if (telegraph.move?.bossMinInterval) boss.strike=Math.max(boss.strike,telegraph.move.bossMinInterval);
+  if (telegraph.move?.bossHitInterval && player.hp<hpBefore) {
+    boss.strike=telegraph.move.bossHitInterval[Number(boss.hp<boss.maxHp/2)];
+  }
   if (!boss.positioningDuel) {
     if (boss.zodiacBoss && caughtPlayer===false) {
-      boss.recovering=.68;
-      boss.counterWindow=.68;
+      boss.recovering=boss.corrupted && zodiacHouse()==="pope"?1.02:.68;
+      boss.counterWindow=boss.recovering;
       boss.counterCue={label:"攻击落空 · 现在反击",duration:boss.counterWindow};
       playGameSound("pickup","counter-window",.13,1.3);
     }
@@ -7023,7 +7138,7 @@ function update(dt) {
     if (target.whiteRose>0 && target.hp>0) continue;
     delete target.whiteRose;
     if (target.hp<=0) continue;
-    target.hp=0;
+    target.hp=target.boss ? Math.max(0,target.hp-Math.ceil(target.maxHp*.18)) : 0;
     if (target===player) player.deathCharge=player.ultimate;
     effects.push({type:"staff-notice",x:target.x,y:target.y,life:.9,max:.9,color:"#fff5ed",text:"白玫瑰 · 倒计时结束"});
   }
@@ -7045,7 +7160,7 @@ function update(dt) {
   const foePositions = (swordFissures.length || zodiacHouse()==="shura" || selectedCharacter==="shura") && !underworldDuel ?
     foes.map(foe=>[foe,foe.x,foe.y]) : [];
   const bondWasCooling=player.bondCooldown>0;
-  for (const timer of ["wheelRealm","phoenixRevival","rooted","bondCooldown","rescueGuard","eagleEvade","eagleRiposte"]) player[timer] = Math.max(0,(player[timer] || 0)-dt);
+  for (const timer of ["wheelRealm","rooted","bondCooldown","rescueGuard","eagleEvade","eagleRiposte","papalFollowup"]) player[timer] = Math.max(0,(player[timer] || 0)-dt);
   if (bondWasCooling && !player.bondCooldown) playGameSound("pickup","bond-ready",.18,.77);
   if (player.zodiacPoison?.left > 0) {
     const active=Math.min(dt,player.zodiacPoison.left);
@@ -7059,7 +7174,9 @@ function update(dt) {
       field.left -= dt;
       const targets = field.enemy ? (testingFighter()?[]:[player]) : foes.filter(foe=>!foe.illusion && !foe.passiveMirror);
       for (const target of targets) if (Math.hypot(target.x-field.x,(target.y-field.y)*2.6)<=field.radius) {
-        target.hp = Math.max(0,target.hp-8*dt);
+        const firstDamage=field.firstContact && !field.firstContact.has(target)?8:0;
+        field.firstContact?.add(target);
+        target.hp = Math.max(0,target.hp-8*dt-firstDamage);
         if (target===player && !player.hp) player.deathCharge = player.ultimate;
       }
     }
@@ -7153,11 +7270,16 @@ function update(dt) {
     shot.y += travelTime * (shot.drift || 0);
     shot.life -= travelTime;
     const targets = foes.filter(foe => {
-      if (foe.illusion || foe.hp <= 0 || shot.hitFoes.has(foe) || Math.abs(foe.x-clamp(foe.x,Math.min(oldX,shot.x),Math.max(oldX,shot.x))) > 16) return false;
+      if (foe.illusion || foe.hp <= 0 || Math.abs(foe.x-clamp(foe.x,Math.min(oldX,shot.x),Math.max(oldX,shot.x))) > 16) return false;
       const along = clamp((foe.x-oldX)/(shot.x-oldX || 1),0,1);
       return Math.abs(foe.y-(oldY+(shot.y-oldY)*along)) < shot.width;
     }).sort((first,second) => (first.x-second.x)*shot.face);
     for (const target of targets) {
+      if (shot.hitFoes.has(target)) {
+        shot.life=0;
+        break;
+      }
+      const impactX=target.x, impactY=target.y;
       if (shot.staff) {
         if (!staffHit(target,shot.staff.move,shot.skill,shot.staff.options)) continue;
       } else {
@@ -7165,11 +7287,18 @@ function update(dt) {
       }
       shot.hitFoes.add(target);
       if (shot.healing && player.hp > 0) player.hp = Math.min(100,player.hp+shot.healing);
-      if (shot.stun) target.stun = Math.max(target.stun,shot.stun);
-      if (!shot.piercing) {
-        shot.life = 0;
-        break;
+      if (shot.stun) target.stun = Math.max(target.stun || 0,shot.stun);
+      if (shot.splash) {
+        effects.push({type:"blast",x:impactX,y:impactY,range:shot.splash,life:.32,max:.32,color:shot.skill.color});
+        for (const nearby of foes) {
+          if (nearby.hp<=0 || nearby.illusion || nearby.passiveMirror || shot.hitFoes.has(nearby) ||
+              Math.hypot(nearby.x-impactX,(nearby.y-impactY)*1.45)>shot.splash) continue;
+          shot.hitFoes.add(nearby);
+          hit(nearby,shot.skill.damage*.35,shot.face,shot.skill.color,3,false,"splash",false,true);
+        }
       }
+      shot.life=0;
+      break;
     }
   }
   shots = shots.filter(s => s.life > 0 && s.x > 0 && s.x < world.width);
@@ -7181,8 +7310,14 @@ function update(dt) {
     effects.push({type:barrel.art?"zodiac-art":"blast",art:barrel.art,x,y,face:1,radial:true,range:skill.range,
       life:.55,max:.55,color:skill.color});
     for (const foe of foes) {
-      if (foe.hp > 0 && Math.hypot(foe.x-x,(foe.y-y)*1.45) <= skill.range) {
-        if (barrel.duel) staffHit(foe,barrel.duel.move,skill,{...barrel.duel.options,x,y});
+      const distance=Math.hypot(foe.x-x,(foe.y-y)*1.45);
+      if (foe.hp > 0 && distance<=skill.range) {
+        if (barrel.duel) {
+          const {move,options}=barrel.duel;
+          const impact=move.edgePower && distance>skill.range*.58 ?
+            {...move,power:(move.power || 1)*move.edgePower} : move;
+          staffHit(foe,impact,skill,{...options,x,y});
+        }
         else hit(foe,skill.damage,Math.sign(foe.x-x),skill.color,7,true,"k");
       }
     }
@@ -7215,6 +7350,10 @@ function update(dt) {
     foe.swing = Math.max(0, (foe.swing || 0) - dt);
     foe.rooted = Math.max(0,(foe.rooted || 0)-dt);
     foe.crystalWall = Math.max(0,(foe.crystalWall || 0)-dt);
+    foe.freezeGrace = Math.max(0,(foe.freezeGrace || 0)-dt);
+    foe.mindStun = Math.max(0,(foe.mindStun || 0)-dt);
+    foe.mindStunGrace = Math.max(0,(foe.mindStunGrace || 0)-dt);
+    foe.frostSlow = Math.max(0,(foe.frostSlow || 0)-dt);
     foe.auroraPose = Math.max(0,(foe.auroraPose || 0)-dt);
     foe.charmed = Math.max(0,(foe.charmed || 0)-dt);
     foe.moving = false;
@@ -8262,10 +8401,6 @@ function drawZodiacRelic() {
       line(-29,4,27,-30,"#edc477",2.8);
       zodiacPoly([[27,-36],[31,-32],[23,-21]],"#fae2a0");
       break;
-    case "cut":
-      zodiacPoly([[-38,8],[-24,-23],[-4,-21],[1,-16],[26,-31],[39,-3],[28,5]],"#8c849c","#413c58");
-      line(-17,4,22,-26,"#eccb9d",2);
-      break;
     case "frost":
       for (const side of [-1,1]) for (let i=0;i<4;i++) {
         zodiacIce(side*(6+i*7),-13-i*3,8+i,side*.55);
@@ -8593,17 +8728,6 @@ function drawPalaceSetPiece(id) {
       }
       break;
     }
-    case "dohko":
-      ellipse(5,1,67,8,"#17152278");
-      zodiacPoly([[-55,-9],[-47,-82],[42,-82],[54,-9],[43,0],[-44,0]],"#4e453c","#302733",1.3);
-      zodiacPoly([[-55,-9],[54,-9],[46,-20],[-47,-20]],"#a58962",null);
-      for(const [offset,angle] of [[-26,-.27],[0,.12],[24,.3]]) {
-        ctx.save();ctx.translate(offset,-23);ctx.rotate(angle);
-        line(0,0,0,-69,"#9d7646",4);
-        zodiacPlate([[-4,-65],[0,-85],[5,-65],[0,-61]],"#d6b571");
-        ctx.restore();
-      }
-      break;
     case "milo":
       drawStoneBlock(0,0,64,34,"#c3a389","#7c5960","#49313e");
       zodiacPoly([[-36,-29],[-28,-36],[28,-36],[39,-28],[31,-22],[-28,-22]],"#a07455","#58353d",1);
@@ -8614,14 +8738,6 @@ function drawPalaceSetPiece(id) {
       line(-40,-20,39,-20,"#9b8d9d",1);
       line(-31,-12,-5,-12,"#b69b6760",1);
       line(5,-12,31,-12,"#b69b6760",1);
-      break;
-    case "shura":
-      ctx.save();ctx.beginPath();ctx.rect(-57,-145,112,103);ctx.clip();
-      zodiacPoly([[-57,-142],[54,-142],[50,-51],[-49,-51]],"#696079","#343044",1.6);
-      line(-50,-130,49,-130,"#ada2aa",1);
-      line(-66,-57,66,-129,"#262239",5);
-      line(-66,-54,66,-126,"#c5a5a1",1.15);
-      ctx.restore();
       break;
     case "camus":
       ellipse(9,3,64,9,"#1a314f91");
@@ -8634,7 +8750,7 @@ function drawPalaceSetPiece(id) {
   ctx.restore();
 }
 
-function drawGeminiMirrorWall(live=false) {
+function drawGeminiMirrorWall(live=false,storyReflection=null) {
   const top=65, bottom=269;
   const glass=ctx.createLinearGradient(0,top,0,bottom);
   glass.addColorStop(0,"#252b49");
@@ -8649,17 +8765,24 @@ function drawGeminiMirrorWall(live=false) {
     line(x,top,x,bottom,"#d7e1f166",1.35);
     line(x+2,top,x+2,bottom,"#0e183299",1.2);
   }
-  if (live && player) {
+  if (storyReflection || live && player) {
     ctx.save();
     ctx.translate(0,37);
     ctx.scale(1,.57);
-    ctx.globalAlpha=.48;
-    actor(player,true,animationTime);
-    for(const foe of foes) {
-      if (foe.mirrorSide!==1 || foe.hp<=0) continue;
-      ctx.globalAlpha=foe.illusion?.46:.91;
-      if (foe.windup && !foe.illusion) drawBossArea({...foe.windup,name:""},false);
-      actor(foe,false,animationTime);
+    if (storyReflection) storyReflection();
+    else {
+      ctx.globalAlpha=.48;
+      actor(player,true,animationTime);
+      for(const foe of foes) {
+        if (foe.mirrorSide!==1 || foe.hp<=0) continue;
+        ctx.globalAlpha=foe.illusion?.46:.91;
+        if (foe.windup && !foe.illusion) {
+          drawBossArea({...foe.windup,name:""},false);
+          const charge=1-clamp(foe.windup.left/foe.windup.duration,0,1);
+          cinemaHalo(foe.x+foe.face*11,floor(foe.y)-48,22+charge*12,"#c69df5a6");
+        }
+        actor(foe,false,animationTime);
+      }
     }
     ctx.restore();
   }
@@ -8668,7 +8791,7 @@ function drawGeminiMirrorWall(live=false) {
   line(0,bottom,world.width,bottom,"#9daacaad",1.35);
 }
 
-function drawPalaceInterior(id,dawn,throneX=popeThroneX(),liveMirror=false) {
+function drawPalaceInterior(id,dawn,throneX=popeThroneX(),liveMirror=false,storyReflection=null) {
   const royal=id==="pope", openSky=id==="shaka", sagittarius=id==="aiolos", cancer=id==="deathmask";
   const litSagittarius=sagittarius && Boolean(zodiacRun?.sagittariusTorches) &&
     !["zodiac-memory","zodiac-memory-paused"].includes(state);
@@ -8695,7 +8818,7 @@ function drawPalaceInterior(id,dawn,throneX=popeThroneX(),liveMirror=false) {
     rect(0,52,world.width,4,"#d59d4d");
     rect(0,264,world.width,4,"#a9713f");
   }
-  if(id==="saga") drawGeminiMirrorWall(liveMirror);
+  if(id==="saga") drawGeminiMirrorWall(liveMirror,storyReflection);
   for(let x=43;x<world.width;x+=182) {
     if(id!=="saga") {
       ctx.beginPath();ctx.moveTo(x,239);ctx.lineTo(x,117);
@@ -10426,9 +10549,10 @@ function drawBattleSceneTitle(scene) {
 }
 function drawBossArea({shape,x,y,face,range,width=25,wheel,name,move,art,left=0,duration=.92},active) {
   const swordLane=shape==="lane" && swordCutsTerrain(art);
-  const border = swordLane?"#c9f8e6":active ? "#ffe6aa" : move?.underworld?"#f19cf1":art==="aurora"?"#99e9ff":
+  const whiteRose=Boolean(move?.whiteRose);
+  const border = whiteRose?"#fff9ef":swordLane?"#c9f8e6":active ? "#ffe6aa" : move?.underworld?"#f19cf1":art==="aurora"?"#99e9ff":
     shape==="annulus"?"#d8b5ff":shape==="cross"?"#fff497":"#ffaf85";
-  const fill = swordLane?(active?"#c1ffe333":"#32986e35"):active ? "#ffbd5599" : move?.underworld?"#a648c56b":art==="aurora"?"#48a8d577":
+  const fill = whiteRose?"#ffe6f48a":swordLane?(active?"#c1ffe333":"#32986e35"):active ? "#ffbd5599" : move?.underworld?"#a648c56b":art==="aurora"?"#48a8d577":
     shape==="annulus"?"#9266d065":shape==="cross"?"#ebc86162":"#f274554d";
   if (shape === "cross") {
     const y0=floor(y), horizontal=width*.82, vertical=range*.45*.82;
@@ -10452,6 +10576,11 @@ function drawBossArea({shape,x,y,face,range,width=25,wheel,name,move,art,left=0,
     ctx.beginPath();ctx.moveTo(x,center-startHeight);ctx.lineTo(end,center-endHeight);
     ctx.lineTo(end,center+endHeight);ctx.lineTo(x,center+startHeight);ctx.closePath();
     ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=border;ctx.lineWidth=2;ctx.stroke();
+    if (!active && whiteRose) {
+      ctx.save();ctx.setLineDash([7,6]);
+      line(x,center,end,center,"#ffffff",1.8);
+      ctx.restore();
+    }
     if (!active && name==="巨角冲") {
       for(let at=27;at<Math.abs(end-x);at+=34) {
         const px=x+face*at;
@@ -10787,7 +10916,7 @@ function drawZodiacStatus(foe) {
     ctx.textAlign="center";
     rect(foe.x-48,y-16,96,22,"#251b38ed");
     ctx.fillStyle="#fff5ed";
-    ctx.fillText(uiText("白玫瑰 "+Math.ceil(roseTimer)+" 秒"),foe.x,y);
+    ctx.fillText(uiText("白玫瑰 "+(Math.ceil(roseTimer*10)/10).toFixed(1)+" 秒"),foe.x,y);
     ctx.restore();
   }
   if (foe.crystalWall>0) {
@@ -10941,7 +11070,7 @@ function paintCinemaSaori(x,y,t,reach=0) {
   }
   ctx.restore();
 }
-function cinemaCaption(title,caption) {
+function cinemaCaption(title,caption,instruction="") {
   const {width,height}=canvas;
   ctx.save();
   const mobileStoryControls=document.body?.classList.contains("mobile-landscape") &&
@@ -10961,8 +11090,9 @@ function cinemaCaption(title,caption) {
   }
   if (row) lines.push(row);
   const baseY=height-28-(lines.length-1)*21;
-  const titleY=baseY-24;
-  const shadeTop=Math.min(height-76,baseY-(testEdition?48:24));
+  const instructionY=baseY-24;
+  const titleY=instructionY-(instruction?20:0);
+  const shadeTop=Math.min(height-76,baseY-(testEdition?48:24)-(instruction?20:0));
   const shade=ctx.createLinearGradient(0,shadeTop,0,height);
   shade.addColorStop(0,"#10102000");
   shade.addColorStop(.4,"#101020e8");
@@ -10978,6 +11108,11 @@ function cinemaCaption(title,caption) {
     }
   }
   ctx.fillStyle="#fff2d9";ctx.font="700 19px system-ui";
+  if (instruction) {
+    ctx.fillStyle="#f6d994";ctx.font="700 14px system-ui";
+    ctx.fillText(uiText(instruction),width/2,instructionY,textWidth+12);
+    ctx.fillStyle="#fff2d9";ctx.font="700 19px system-ui";
+  }
   lines.forEach((line,index)=>ctx.fillText(line,width/2,baseY+index*21,textWidth+12));
   ctx.restore();
 }
@@ -11422,6 +11557,37 @@ function drawMoonlitLushan(time=0) {
   drawStoneBlock(308,392,95,22,"#7e959e","#496571","#253c52",-.09);
   drawStoneBlock(663,395,91,26,"#8c9ea2","#58717a","#274253",.17);
 }
+function drawGeminiStoryExit(x,side,reflected) {
+  const base=floor(zodiacStoryTargetY());
+  ctx.save();ctx.translate(x,base);
+  ellipse(0,1,62,10,"#13102178");
+  const trim=ctx.createLinearGradient(-53,-109,48,0);
+  trim.addColorStop(0,"#a89eb1");trim.addColorStop(.49,"#716980");trim.addColorStop(1,"#302c43");
+  ctx.beginPath();ctx.moveTo(-49,0);ctx.lineTo(-49,-77);
+  ctx.quadraticCurveTo(-34,-117,0,-119);
+  ctx.quadraticCurveTo(34,-117,49,-77);
+  ctx.lineTo(49,0);ctx.closePath();ctx.fillStyle=trim;ctx.fill();
+  ctx.beginPath();ctx.moveTo(-38,-4);ctx.lineTo(-38,-75);
+  ctx.quadraticCurveTo(-23,-105,0,-106);
+  ctx.quadraticCurveTo(23,-105,38,-75);
+  ctx.lineTo(38,-4);ctx.closePath();ctx.fillStyle="#18162b";ctx.fill();
+  for (let i=0;i<4;i++) {
+    const y=-7-i*9, half=36-i*3;
+    rect(-half,y,half*2,4,"#6f647c");
+    line(-half,y,half,y,"#afa0b2",.7);
+  }
+  line(-47,0,47,0,"#bbb1c0",1.3);
+  const torchX=-side*66, torchY=-74;
+  rect(torchX-4,torchY+9,8,27,"#3b3047");
+  line(torchX+2,torchY+15,torchX+2,torchY+34,"#8f7585",.9);
+  if (!reflected || side===1) palaceTorch(torchX,torchY,.83);
+  else {
+    ellipse(torchX,torchY+7,6,2,"#726d87");
+    line(torchX,torchY+7,torchX,torchY-1,"#282839",1.5);
+  }
+  ctx.restore();
+}
+
 function drawZodiacEpisode() {
   const id=zodiacHouse(), episode=zodiacRun.episode;
   const [title,speaker,speech,prop,task,guestOverride]=currentZodiacAct();
@@ -11430,7 +11596,7 @@ function drawZodiacEpisode() {
   const focusX=584, ground=floor(110), focusY=ground-40;
   const color=zodiacRoster[id][2];
   const transfer=episode.resumePhase==="gemini-transfer";
-  const discovery=prop==="libra-discovery" || prop==="libra-rack";
+  const discovery=prop==="libra-discovery";
   const freezing=episode.resumePhase==="libra-freeze" || transfer && episode.index===2;
   const revealing=episode.resumePhase==="return";
   const waking=episode.resumePhase==="awakening";
@@ -11612,13 +11778,19 @@ function drawZodiacEpisode() {
   else if (prop==="dialogue" && !zodiacRun.indoor) sanctuaryBackdrop();
   else if (guestOverride==="marin" && prop!=="eagle-rescue" || guestOverride==="shaina") drawSanctuaryMemoryDay();
   else if (freezing || guestOverride==="saori" || revealing && episode.index>1 || id==="pope" && !episode.resumePhase) sanctuaryBackdrop();
-  else drawPalaceInterior(id,0,revealing?canvas.width*.82:undefined);
+  else if (id==="saga") {
+    const exits=task && prop==="mirror"?geminiStoryExits():null;
+    drawPalaceInterior(id,0,undefined,false,()=>{
+      ctx.globalAlpha=.63;
+      if (exits) exits.forEach((exit,index)=>drawGeminiStoryExit(exit,index===0?-1:1,true));
+      ctx.globalAlpha=.47;
+      actor({character:selectedCharacter,x,y,face:episode.face ?? 1,moving:episode.moving},false,time);
+    });
+    if (exits) exits.forEach((exit,index)=>drawGeminiStoryExit(exit,index===0?-1:1,false));
+  } else drawPalaceInterior(id,0,revealing?canvas.width*.82:undefined);
   rect(0,0,canvas.width,canvas.height,"#14102252");
 
-  if (prop==="mirror" && id!=="saga") {
-    drawPerspectiveMirror(focusX+27,ground-11,42,105,.58,{gleam:Math.sin(time)});
-    drawPerspectiveMirror(focusX-23,ground,48,116,-.44,{gleam:Math.cos(time)});
-  } else if (prop==="shield") {
+  if (prop==="shield") {
     ellipse(focusX,focusY,26,31,"#d3a54f");
     ellipse(focusX,focusY,19,24,"#f2d480");
     ellipse(focusX,focusY,8,10,"#a87b4e");
@@ -11629,16 +11801,7 @@ function drawZodiacEpisode() {
   } else if (prop==="cloth" || prop==="horn") {
     zodiacPlate([[focusX-22,ground-16],[focusX-8,ground-46],[focusX+20,ground-54],[focusX+8,ground-21]],"#daa951");
   }
-  if (task) {
 
-    if (id==="shura") {
-      const edge=floor(124);
-      zodiacPoly([[448,edge],[463,edge+9],[455,edge+23],[471,floor(85)],[451,floor(85)]],"#261923","#805266",2);
-    }
-
-
-
-  }
   if (waking && episode.index===1) {
     dharmaWheel(690,floor(116)-81,40+clamp(time/1.5,0,1)*47,time*.3);
   }
@@ -11724,9 +11887,9 @@ function drawZodiacEpisode() {
   const scriptSpeaker=typeof speaker==="function" ? speaker(zodiacRun) : speaker;
   const name=scriptSpeaker==="闯宫者" ? presets[selectedCharacter].name : scriptSpeaker;
   const lineText=typeof speech==="function" ? speech(zodiacRun) : speech;
-  const help=task ? " · "+(episode.arrival!=null?"已到达":task+"（WASD / 摇杆）") : "";
+  const help=task ? (episode.arrival!=null?"已到达":task+"（WASD / 摇杆）") : "";
   if (lineText!=null && !(returning && returnTime>=.33)) {
-    cinemaCaption("第 "+(episode.index+1)+" 幕 · "+title+help,name+"："+lineText);
+    cinemaCaption("第 "+(episode.index+1)+" 幕 · "+title,name+"："+lineText,help);
   }
 }
 const zodiacFireHours = [11,10,9,8,7,6,5,4,3,2,1,12];
@@ -13020,6 +13183,23 @@ function drawScene() {
     }
   }
   const actors=[...foes.filter(foe=>foe.mirrorSide!==1),...allies,...guest,...stageProps,...(waiting?[waiting]:[]),player,...(casios?[casios]:[])].sort((a,b)=>b.y-a.y);
+  if (ultimateScene?.skill.rebirth) {
+    const {x,y,face,elapsed,duration}=ultimateScene;
+    const progress=clamp(elapsed/duration,0,1), base=floor(y);
+    ctx.save();
+    ctx.globalAlpha=Math.sin(progress*Math.PI);
+    cinemaHalo(x,base-32,52+progress*71,"#ff834fac");
+    for(let i=0;i<14;i++) {
+      const rise=(progress*103+i*13)%84, arc=i*2.4+progress*5;
+      ellipse(x+Math.cos(arc)*(17+rise*.4),base-rise,2.5,4.5,i%3?"#ff9a57":"#fff0ae");
+    }
+    if (elapsed>=.54) {
+      ctx.translate(x-face*58,base-12);
+      ctx.scale(face,1);
+      zodiacSkillEffect("phoenix",190,clamp((elapsed-.54)/1.11,0,1),"#ffd07e");
+    }
+    ctx.restore();
+  }
   for(const a of actors) {
     if (a.paint) { a.paint(); continue; }
     if (a.clothBoxSign) {
@@ -13096,9 +13276,9 @@ function drawScene() {
       }
       continue;
     }
-    const length = shot.piercing ? 30 : 18;
+    const length = shot.strongTrail ? 30 : 18;
     const rise = (shot.drift || 0)*length/shot.speed*.82;
-    line(shot.x-length*shot.face,floor(shot.y)-29+rise,shot.x,floor(shot.y)-29,shot.skill.color,shot.piercing ? 6 : 3);
+    line(shot.x-length*shot.face,floor(shot.y)-29+rise,shot.x,floor(shot.y)-29,shot.skill.color,shot.strongTrail ? 6 : 3);
   }
   for(const e of effects) {
     ctx.save();
@@ -13284,7 +13464,7 @@ function drawScene() {
     if (byId("relic-text").textContent!==relic.note) byId("relic-text").textContent=relic.note;
   }
   const wheel = activeVirgoRealm();
-  const revival = player.phoenixRevival || 0;
+  const revival=zodiacRun && selectedCharacter==="ikki" && zodiacRun.phoenixRebirthStage!==zodiacRun.stage && player.ultimate>=ultimateMax;
   const outdoorLesson=!geminiOutdoor() && !zodiacRun?.indoor && !zodiacRun?.outdoorCleared ?
     (zodiacHouse()==="dohko" && !zodiacRun.frozenFighter ? "击败枪兵，再进宫接受童虎的考验。" : zodiacApproach[zodiacHouse()]?.drill) : "";
   const needles=zodiacHouse()==="milo" && zodiacRun?.indoor;
@@ -13300,7 +13480,7 @@ function drawScene() {
   terrainStatus.textContent = needles ? (needleCount>=12?"危险 · ":"")+"猩红毒针 "+needleCount+"/15 · 可引爆印记 "+(player.scarletMarks || 0) :
     underworldDuel ? "黄泉比良坂 · "+Math.ceil(underworldDuel.left*10)/10+" 秒 · 无掩体，留位移躲积尸气" :
     wheel ? "天舞宝轮 · "+(virgoBossRealm()?"沙加二阶段":Math.ceil(wheel)+" 秒")+" · 沙加技能冷却减半" :
-    revival ? "凤凰涅槃 · "+Math.ceil(revival)+" 秒 · 致命伤时满血复活" : rosePoison ? "魔宫玫瑰 · 中毒 "+Math.ceil(player.rosePoison*10)/10+" 秒" :
+    revival ? "凤凰涅槃 · 满能量时可复活一次" : rosePoison ? "魔宫玫瑰 · 中毒 "+Math.ceil(player.rosePoison*10)/10+" 秒" :
     plantedRose ? "红玫瑰花地 · 离开亮边可停止地形伤害" :
     roseSlow ? "魔宫玫瑰 · 减速并持续掉血" : relic ? relic.title+" · "+relic.note :
     outdoorLesson ||
@@ -13777,6 +13957,7 @@ byId("start").onclick=()=>{
     else if (state === "won" && zodiacRun.replay) returnToZodiacStagePicker();
     else if (state === "won" && !zodiacRun.cleared) {
       if (!zodiacRun.frozenFighter) zodiacRun.libraReserve = null;
+      rejoinRescuedZodiacFighters();
       if (!zodiacAvailable().length) {
         zodiacRun.defeat = "狮子宫已通过，但本轮已没有能继续出战的同伴。";
         screen("lost");
@@ -14080,6 +14261,10 @@ function readZodiacProgress() {
   } catch {}
   return zodiacProgress;
 }
+function rejoinRescuedZodiacFighters() {
+  for (const id of zodiacRun.nextPalaceReturnees || []) zodiacRun.dead.delete(id);
+  zodiacRun.nextPalaceReturnees=null;
+}
 function saveZodiacProgress() {
   if (!zodiacRun?.palaceCleared || zodiacRun.practice || zodiacRun.replay) return;
   if (zodiacRun.cleared) {
@@ -14087,8 +14272,8 @@ function saveZodiacProgress() {
     try { localStorage.setItem(zodiacProgressKey,"null"); } catch {}
     return;
   }
-  if (!zodiacAvailable().length) return;
-  zodiacProgress={stage:zodiacRun.stage+1,leader:selectedCharacter,charge:zodiacRun.charge,dead:[...zodiacRun.dead],
+  if (!zodiacAvailable().length && !zodiacRun.nextPalaceReturnees?.size) return;
+  zodiacProgress={stage:zodiacRun.stage+1,leader:selectedCharacter,charge:zodiacRun.charge,dead:[...zodiacRun.dead].filter(id=>!zodiacRun.nextPalaceReturnees?.has(id)),
     deployments:[...(zodiacRun.deployments || [])].map(([id,used])=>[id,{stages:[...used.stages],last:used.last}]),
     deploymentOrder:zodiacRun.deploymentOrder,
     story:Object.fromEntries(zodiacCarryKeys.map(key=>[key,zodiacRun[key]]))};
@@ -14624,7 +14809,6 @@ const uiEnglish={
   "射手座的刻痕": "Sagittarius's Carving",
   "箭头指向内殿。金翼残影散去后，艾俄洛斯的遗言会显现在那里。": "The arrow points to the inner hall. When the golden wings fade, Aiolos's last words will appear there.",
   "圣剑留下的切口": "Excalibur's Cut",
-  "石板、台阶和断柱的切口在同一条线上。": "A single cut runs through the paving stones, the steps, and the broken pillar.",
   "冻在壁上的白鸟": "The Swan in the Ice",
   "冰层间留下一对翼形的霜纹。冻气掠过时，羽尖会浮出细光。": "Frost has left a pair of wings in the ice. The feathers glimmer when the cold air passes over them.",
   "魔宫玫瑰": "Demon Palace Roses",
@@ -14980,7 +15164,7 @@ const uiEnglish={
   "盾防反击，龙拳推敌": "Shield counters and dragon knockback",
   "冰冻控场，远程牵制": "Freeze and ranged control",
   "锁链牵制，风暴控场": "Chains and storm control",
-  "火羽突进，凤凰天翔扫敌": "Fire dashes and Phoenix sweeps",
+  "火羽突进，奥义回血，满能量可复活": "Fire dashes, a healing Ultimate, and full-charge revival",
   "侧闪诱敌，绕到侧翼后反击": "Sidestep, bait and counter",
   "水晶壁防守，星光反打": "Crystal walls and counters",
   "霸体蓄力，重击突进": "Armored windups and charges",
@@ -15021,6 +15205,16 @@ const uiEnglish={
   "天鹰俯掠": "Eagle Dive",
   "天马流星拳": "Pegasus Meteor Fist",
   "凤凰天翔": "Phoenix Flight",
+  "幻拳命中 · 眩晕":"Phantom Fist · Stunned",
+  "天秤圣衣箱":"Libra Cloth Box",
+  "收起天秤之剑":"Returning the Libra Sword",
+  "狮牙震退":"Lion Fang Repulse",
+  "猩红毒针 · 持续毒伤":"Scarlet Needle · Poison damage over time",
+  "天秤盾反":"Libra Shield Counter",
+  "燃羽突袭": "Ember Dive",
+  "凤凰涅槃":"Phoenix Rebirth",
+  "被动奥义":"Passive Ultimate",
+  "凤凰涅槃 · 满能量时可复活一次":"Phoenix Rebirth · One revival at full Ultimate charge",
   "天舞宝轮": "Treasure of Heaven",
   "黄泉比良坂": "Underworld Passage",
   "绝对零度": "Absolute Zero",
@@ -15088,7 +15282,7 @@ Object.assign(uiEnglish,{
   "冰棺": "The Ice Coffin",
   "镜门余响": "Echoes in the Mirrors",
   "一真一幻": "One Real, One False",
-  "走到仍亮着的门前": "Approach the lit doorway",
+  "走向镜中有火光的出口": "Approach the exit with a flame in the mirror",
   "空圣衣": "The Empty Cloth",
   "贴地的锁链": "The Chain Along the Floor",
   "墙上的目光": "Eyes on the Wall",
@@ -15103,6 +15297,8 @@ Object.assign(uiEnglish,{
   "沙加拦路": "Shaka Blocks the Way",
   "千日决斗": "The Thousand-Day Duel",
   "幻胧魔皇拳": "Demon Emperor Fist",
+  "杂兵倒戈 5 秒，首领眩晕 0.85 秒": "Turns guards for 5 s and stuns bosses for 0.85 s.",
+  "杂兵倒戈 5 秒，首领眩晕 1 秒": "Turns guards for 5 s and stuns bosses for 1 s.",
   "拳光熄灭": "The Light Fades",
   "旧甲片": "The Old Armor Fragment",
   "狮子的守候": "The Lion Stays Behind",
@@ -15118,7 +15314,6 @@ Object.assign(uiEnglish,{
   "重新睁眼": "Open Your Eyes Again",
   "寒气从裂隙涌出": "Cold from the Rift",
   "冰棺合拢": "The Coffin Closes",
-  "天秤的兵器架": "Libra's Weapons Rack",
   "五老峰的身影": "The Figure from Five Old Peaks",
   "黄金圣衣": "The Gold Cloth",
   "殿中的冰棺": "The Coffin in the Hall",
@@ -15126,7 +15321,6 @@ Object.assign(uiEnglish,{
   "破开冰棺": "Break the Ice Coffin",
   "兵器归位": "Return the Weapons",
   "剑还石座": "Return the Sword",
-  "走到兵器架前": "Walk to the weapons rack",
   "下一座宫": "The Next House",
   "庐山五老峰": "Five Old Peaks",
   "逆流": "Against the Current",
@@ -15151,7 +15345,6 @@ Object.assign(uiEnglish,{
   "遗言": "Final Message",
   "断崖的回声": "Echoes of the Cliff",
   "横过剑痕": "Across the Sword Scar",
-  "沿完好的石板走向修罗": "Follow the intact stones to Shura",
   "收剑与道歉": "Lowering the Sword",
   "摩羯宫的回忆": "The Capricorn Memory",
   "青龙迎向圣剑": "The Dragon Faces the Sacred Sword",
@@ -15443,7 +15636,7 @@ const englishMoveNames={
   shaka:"Lotus Guard|Six Paths|Lotus Strike|Dharma Wave|Twin Wheels|Treasure of Heaven",
   dohko:"Switch Stance|Dragon Thrust|Dragon Intercept|Libra Counter|Dragon Sweep|Hundred Dragons",
   milo:"Scarlet Needle|Scorpion Lunge|Venom Strike|Scorpion Counter|Needle Barrage|Antares",
-  aiolos:"Golden Arrow|Shadow Arrow|Piercing Shot|Retreating Volley|Falling Stars|Golden Arrow of Justice",
+  aiolos:"Golden Arrow|Shadow Arrow|Follow-up Volley|Retreating Volley|Falling Stars|Golden Arrow of Justice",
   shura:"Sacred Sword|Crescent Slash|Sliding Slash|Sword Counter|Cross Slash|Excalibur",
   camus:"Freezing Line|Ice Screen|Ice Breaker|Iceblade Counter|Ice Refraction|Aurora Execution",
   aphro:"Red Rose|Black Rose|Scattered Seeds|Thorn Retreat|Garden Bloom|White Rose",
@@ -15452,7 +15645,7 @@ const englishMoveNames={
   shiryu:"Rising Dragon|Dragon Shield|Dragon Rush|Dragon Counter|Dragon Whirlwind|Final Dragon",
   hyoga:"Diamond Dust|Ice Trail|Ice Crystal Burst|Ice Trail Return|Frozen Arc|Aurora Thunder Attack",
   shun:"Nebula Chain|Chain Defense|Chain Rush|Chain Trap|Nebula Current|Nebula Storm",
-  ikki:"Phoenix Strike|Phantom Fist|Firewing Sweep|Phoenix Counter|Blazing Wings|Phoenix Flight",
+  ikki:"Ember Dive|Phantom Fist|Firewing Sweep|Phoenix Counter|Blazing Wings|Phoenix Flight",
   marin:"Eagle Sidestep|Wing Counter|Feather Decoy|Wing Ambush|Eagle Meteor Fist|Eagle Dive"
 };
 for (const [id,translations] of Object.entries(englishMoveNames)) {
@@ -15514,6 +15707,10 @@ Object.assign(uiEnglish,{
 
 
 const storyEnglish={
+  "童虎的幻影举起圆盾":"Dohko's apparition raises his shield. His spear scrapes across the tiles.",
+  "宫门之后，天秤座的圣衣箱":"Beyond the entrance, firelight glints off the Libra Cloth Box.",
+  "这箱子上的标记":"That mark on the box… It belongs to Master Dohko's Libra Cloth.",
+
   "前面就是处女宫": uiEnglish["前面就是处女宫。"],
   "走近石阶，风里": uiEnglish["走近石阶，风里飘来一阵花香。"],
   "处女宫外的石阶": uiEnglish["处女宫外的石阶上落着几片花瓣，风从长廊深处吹来。"],
@@ -15684,7 +15881,7 @@ const storyEnglish={
 "刚才的墙和地面":"The walls and floor are gone. Which house is this?",
 "这是你闯进异次元":"That is the price of entering Another Dimension. Stay here until your friends find you.",
 "实体已经消散":"The body is gone, yet the mirrors still echo it.",
-"影子只能跟着光":"A shadow can only follow the light. Find the torch that does not move with its reflection.",
+"影子本该跟着光":"Shadows should follow the light. Both torches are burning… so why does only one flame appear in the mirror?",
 "操纵它的人仍在别处":"Whoever controls it is elsewhere. I'll remember this Cosmo.",
 "先让锁链走一遍":"I'll let the chain feel its way. I'll wait for the moment I really need to strike.",
 "它没有追来":"It didn't follow. The footsteps I heard were only echoes of my own.",
@@ -15759,7 +15956,6 @@ const storyEnglish={
 "你在双子宫忍住":"You held back in Gemini. Take this sword and cut only the fallen beam so the others can pass.",
 "收住剑锋":"Mind the edge. Stay clear of the beam.",
 "方才要沿着冰缝":"I had to cut along the seam. Now I know when to hold back, even with power left to spare.",
-"宫门之后，兵器架":"Beyond the entrance, a weapons rack glints in the firelight.",
 "先去见守宫人":"Let's see the guardian. Libra's weapons might open the road.",
 "冰棺已经打开，伤势":"The coffin is open and our injuries are stable. We'll take over this fight.",
 "你已经为我们争取":"You bought us time. Leave Milo to us.",
