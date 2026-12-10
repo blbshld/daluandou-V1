@@ -519,7 +519,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
   <label><input id="music-sfx-mute" type="checkbox"> 音效静音</label>
   
 </details>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.158</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.159</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="arena" id="game-arena" tabindex="-1">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <path id="zodiac-sign-0" d="M-9-3C-13-14 0-14 0 9C0-14 13-14 9-3"/>
@@ -605,7 +605,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
     <span id="wave">波次 1 / 3 · 剩余 3</span>
     <span id="terrain-status" hidden></span>
     <span id="coords">X 160　Y 110</span>
-    <span class="build-version arena-version" data-build-version>v1.1.158</span>
+    <span class="build-version arena-version" data-build-version>v1.1.159</span>
     <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
   </div>
 </div>
@@ -1363,7 +1363,7 @@ for (const [id,[name,,color,normal,...moves]] of Object.entries(zodiacRoster)) {
     chords[2].color = "#e14966";
     Object.assign(ultimate,{whiteRose:6,color:"#fff5ed",tip:"白玫瑰命中后倒计时 6 秒。击倒杂兵；对首领造成最大生命 18% 的伤害，剩余生命不高于 18% 时击倒。重复命中不会重置倒计时"});
   }
-  if (id === "alde") { Object.assign(first,{windup:.34,body:"super",step:168,steer:34,depth:39,recovery:.08,tip:"霸体蓄势后向前冲锋并击退"}); Object.assign(chords[1],{requiresGuard:true,tip:"有抱架蓄劲时抓摔，否则推掌"}); };
+  if (id === "alde") { Object.assign(first,{damage:37,windup:.28,body:"super",step:168,steer:34,depth:39,recovery:.08,missRecovery:.10,bullPath:true,tip:"霸体蓄势后向前冲锋并击退"}); Object.assign(chords[1],{requiresGuard:true,tip:"有抱架蓄劲时抓摔，否则推掌"}); };
   if (id === "shiryu") Object.assign(chords[1],{requiresGuard:true,tip:"消耗龙势抓摔，否则打出站立硬直"});
   if (id === "milo") Object.assign(ultimate,{detonate:false,needleBurst:true,radial:false,range:185,depth:28,trace:true,tip:"先加一针，再引爆当前针印，伤害随印记增加。引爆清除印记，保留本局累计命中"});
   if (id === "pope") {
@@ -2075,6 +2075,7 @@ const positioningBossPatterns = {
 const zodiacBossPressure = {
   saga:{damage:[16,19,22],interval:[.60,.43]},
   deathmask:{damage:[19,20,21],speed:[136,144],interval:[.62,.45]},
+  aphro:{interval:[.84,.63]},
   aiolia:{damage:[19,23,27],range:[240,400,420],speed:[140,160],interval:[.50,.38]},
   aiolos:{damage:[18,21,24,27,27,31],interval:[.61,.45],standoff:112,retreatSpeed:122,fanReach:345}
 };
@@ -2114,7 +2115,12 @@ function zodiacBoss(id,phase="initial") {
   const pressure=afterTransformation?null:zodiacBossPressure[id];
   for(const [index,pattern] of patterns.entries()) {
     if (pressure?.range) pattern[2]=pressure.range[index];
-    if (pressure) pattern[3]=pressure.damage[index];
+    if (pressure?.damage) pattern[3]=pressure.damage[index];
+    if (id==="aphro" && pattern[8]?.roseBed) {
+      pattern[1]="target";pattern[2]=61;pattern[3]=0;
+      pattern[8]={...pattern[8],bossWindup:1.05};
+    }
+    if (id==="aphro" && pattern[8]?.poison) pattern[8]={...pattern[8],poison:pattern[8].poison*.65};
     if (id==="milo" && pattern[8]?.poison) pattern[8]={...pattern[8],poison:pattern[8].poison*.42};
     if (id==="aphro" && pattern[8]?.whiteRose) {
       pattern[1]="lane";pattern[2]=285;pattern[4]=true;pattern[5]=21;
@@ -5818,10 +5824,11 @@ function playStaffImpact(move,skill,key,charge=true) {
     range:move.range,life:.25,max:.25,color:skill.color});
   const targets = move.result === "grab" ? [...foes].sort((first,second) =>
     Math.hypot(first.x-player.x,(first.y-y)*1.45)-Math.hypot(second.x-player.x,(second.y-y)*1.45)) : foes;
-  let connected = false;
+  let connected = Boolean(move.bullPathConnected);
   for (const foe of targets) {
-    if (foe.hp <= 0) continue;
+    if (foe.hp <= 0 || move.bullPathTargets?.has(foe)) continue;
     const dx = foe.x-player.x, dy = foe.y-y;
+    if (move.bullPath && dx*face < -12) continue;
     if (move.radial ? Math.hypot(dx,dy*1.45) <= move.range :
       (foe.x-attackOrigin)*face >= -10 &&
         dx*face >= -(move.bullOrigin!==undefined?Math.abs(x-attackOrigin):move.step || 0)-12 &&
@@ -5939,19 +5946,36 @@ function advanceStaffMove(dt) {
   const action = player.staffMove;
   if (!action) return;
   if (action.bullCharge) {
-    if (!advanceBullCharge(player,action.bullCharge,dt)) return;
+    const {x:oldX,y:oldY}=player;
+    const travel=action.bullCharge;
+    const finished=advanceBullCharge(player,travel,dt);
+    const {move,skill,key,charge}=action.impacts[0];
+    if (move.bullPath) {
+      for (const foe of foes) {
+        if (foe.hp<=0 || foe.illusion || move.bullPathTargets.has(foe)) continue;
+        const forward=(foe.x-oldX)*travel.face;
+        const length=(player.x-oldX)*travel.face;
+        if (forward<0 || forward>length+16) continue;
+        const along=length>0?clamp(forward/length,0,1):0;
+        const lane=oldY+(player.y-oldY)*along;
+        if (Math.abs(foe.y-lane)>move.depth) continue;
+        move.bullPathTargets.add(foe);
+        if (staffHit(foe,move,skill,{x:oldX,y:lane,face:travel.face,key,charge})) move.bullPathConnected=true;
+      }
+    }
+    if (!finished) return;
     action.left=0;
   } else action.left -= dt;
   while (action.left <= 0 && action.impacts.length) {
     const pending=action.impacts[0].move;
     if (selectedCharacter==="alde" && pending.step>0 && !action.bullCharge) {
-      action.bullCharge=beginBullCharge(player,player.face,pending.step,.26);
+      action.bullCharge=beginBullCharge(player,player.face,pending.step,pending.bullPath?.23:.26);
       if (pending.steer) {
         const lane=clamp(Number(held.has("w"))-Number(held.has("s"))+stick.y,-1,1);
         action.bullCharge.yStart=player.y;
         action.bullCharge.yEnd=clamp(player.y+lane*pending.steer,world.back,world.front);
       }
-      action.impacts[0].move={...pending,step:0,bullOrigin:player.x};
+      action.impacts[0].move={...pending,step:0,bullOrigin:player.x,bullPathTargets:pending.bullPath?new Set():null};
       player.action={key:"staff-strike",left:.29,duration:.29,art:"shock",poseStyle:"rush",contact:.83};
       return;
     }
@@ -6692,8 +6716,9 @@ function resolveEnemyStrike(foe,telegraph) {
     return;
   }
   if (move?.roseBed) {
-    roseFields.push({x:clamp(player.x,24,world.playerRight),y:player.y,left:5,radius:72,enemy:true});
-    return;
+    roseFields=roseFields.filter(field=>!field.bossRose);
+    roseFields.push({x,y,left:3.2,radius:61,damagePerSecond:5.5,enemy:true,bossRose:true});
+    return Math.hypot(player.x-x,(player.y-y)*2.6)<=61;
   }
   const target=telegraph.casiosTarget || player;
   const forward=(target.x-x)*face;
@@ -7176,7 +7201,7 @@ function update(dt) {
       for (const target of targets) if (Math.hypot(target.x-field.x,(target.y-field.y)*2.6)<=field.radius) {
         const firstDamage=field.firstContact && !field.firstContact.has(target)?8:0;
         field.firstContact?.add(target);
-        target.hp = Math.max(0,target.hp-8*dt-firstDamage);
+        target.hp = Math.max(0,target.hp-(field.damagePerSecond??8)*dt-firstDamage);
         if (target===player && !player.hp) player.deathCharge = player.ultimate;
       }
     }
