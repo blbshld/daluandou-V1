@@ -521,7 +521,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
   <label><input id="music-sfx-mute" type="checkbox"> 音效静音</label>
   
 </details>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.212</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.215</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="arena" id="game-arena" tabindex="-1">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <path id="zodiac-sign-0" d="M-9-3C-13-14 0-14 0 9C0-14 13-14 9-3"/>
@@ -607,7 +607,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
     <span id="wave">波次 1 / 3 · 剩余 3</span>
     <span id="terrain-status" hidden></span>
     <span id="coords">X 160　Y 110</span>
-    <span class="build-version arena-version" data-build-version>v1.1.212</span>
+    <span class="build-version arena-version" data-build-version>v1.1.215</span>
     <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
   </div>
 </div>
@@ -1226,7 +1226,7 @@ const zodiacRoster = {
   camus:["卡妙","水瓶宫","#71c9ef","冻气拳／冰刃／碎冰掌","冻气线:mark","冰晶屏:wall","冻线挑刺:fan","折冰刃:burst","冰晶折射:twin","曙光女神之宽恕:lane"],
   aphro:["阿布罗狄","双鱼宫","#ef8cac","反手扫／玫瑰刺／散瓣扫","红玫瑰:field","黑玫瑰:mark","散种击:ring","退步黑刺:back","花田催放:burst","白玫瑰:burst"],
   pope:["教皇","教皇厅","#ac77bc","权杖点击／袍袖横扫／双星推掌","空座幻象:decoy","幻胧魔皇拳:mark","替影掌:swap","破念回斩:burst","双面敕令:twin","教皇厅·镜座审判:field"],
-  seiya:["星矢","天马","#f08076","刺拳／摆拳／踏前重拳","流星拳:sweep","彗星踏步:rush","流星追打:rush","侧步彗星:blink","流星交袭:fan","天马彗星拳:lane"],
+  seiya:["星矢","天马","#f08076","刺拳／摆拳／踏前重拳","天马流星拳:sweep","彗星踏步:rush","流星追打:rush","侧步彗星:blink","流星交袭:fan","天马彗星拳:lane"],
   shiryu:["紫龙","天龙","#6ddaac","推掌／沉肘／正拳","龙盾:ward","升龙击:rush","龙盾回掌:ward","沉步龙拳:toss","龙势合击:ring","庐山亢龙霸:toss"],
   hyoga:["冰河","白鸟","#97dcff","斜削／回扫／冻气推掌","钻石星尘:mark","冰面滑步:back","横掠星尘:fan","冰迹回切:rush","霜线交叉:twin","极光冰环:burst"],
   shun:["瞬","仙女","#f19fba","短链抽／链尖刺／回收扫","星云锁链:pull","环链防御:ward","收链肘:pull","护链退身:back","星云封路:field","星云风暴:ring"],
@@ -1288,7 +1288,7 @@ const zodiacFinishers = {
   shaka:{range:121,windup:.125,radial:true,stagger:.28,description:"末段原地环震，可覆盖背后。"},
   dohko:{range:147,windup:.12,depth:24,description:"枪式最后一刺距离长，盾式末段改为近身震击。"},
   milo:{range:119,windup:.075,needle:1,depth:27,description:"深刺计入猩红毒针命中次数。"},
-  aiolos:{range:253,windup:.16,trace:true,depth:15,description:"最后一箭蓄力更久，射程最长。"},
+  aiolos:{range:253,windup:.16,depth:15,shotWidth:15,description:"三段普攻均射出飞行箭矢，最后一箭射程最长。"},
   shura:{range:119,windup:.10,depth:61,description:"前两段窄，末段平斩覆盖两侧路线。"},
   camus:{range:133,windup:.09,mark:1,zodiacFreeze:true,description:"碎冰掌叠寒意，命中已有两层寒意的目标时可冰封。"},
   aphro:{range:113,windup:.10,depth:54,mark:1,description:"散瓣扫覆盖较宽，并给敌人留下可引爆的花印。"},
@@ -1402,7 +1402,8 @@ for (const [id,[name,,color,normal,...moves]] of Object.entries(zodiacRoster)) {
   ultimateSkills[id] = ultimate;
   presets[id] = {name,skills:{j:{name:"三段普攻",description:normal+"。"+zodiacFinishers[id].description,damage:["pope","hyoga"].includes(id)?17:id==="aiolia"?13:["milo","alde","ikki"].includes(id)?16:15,color},i:first,l:second,k:staffSkills.k},image:"",energy:{...energyRules}};
   duelLoadouts[id] = {normal:{range:id==="shiryu"?108:id==="dohko"?100:id==="alde"?115:id==="ikki"?88:id==="milo"?94:id==="mu"?105:id==="hyoga"?104:id==="camus"?106:["shun","pope","aiolos","saga"].includes(id)?118:86,
-    ...(id==="alde"?{depth:45}:id==="hyoga"?{depth:38}:id==="milo"?{depth:28}:["saga","camus","pope","mu"].includes(id)?{depth:43}:{}),trace:id==="aiolos",visual:"j"},first,second,chords};
+    ...(id==="alde"?{depth:45}:id==="hyoga"?{depth:38}:id==="milo"?{depth:28}:["saga","camus","pope","mu"].includes(id)?{depth:43}:{}),
+    ...(id==="aiolos"?{projectile:true,single:true,art:"arrow",shotWidth:19}:{}),visual:"j"},first,second,chords};
   duelTapKinds[id] = {j:zodiacKind[first.type],i:zodiacKind[second.type],o:zodiacKind[ultimate.type]};
 }
 function tuneZodiacFighter(id,first,second,chords) {
@@ -2557,6 +2558,8 @@ function paintZodiacVista(transition,id) {
   const outline=byId("zodiac-menu-ornament").querySelector('[data-constellation="'+id+'"]');
   const [background,props]=zodiacVistaScene(id);
   const sceneDetails=zodiacVistaCharacterDetails(id);
+  const backProps=id==="aries" ? sceneDetails : "";
+  const frontProps=id==="aries" ? "" : sceneDetails;
   const meteors=id==="leo" ? Array.from({length:11},(_,i)=>
     '<path class="zodiac-vista-meteor" style="--delay:'+(1+i*.095)+'s" d="M'+(230+i*62)+' '+(45+i*39%205)+'l-115 91" stroke="#d5eeff" stroke-width="2.5" opacity="0"/>').join("") : "";
   const hall=id==="gemini" ? zodiacGeminiAudienceHall() : "";
@@ -2565,7 +2568,7 @@ function paintZodiacVista(transition,id) {
   sky.insertAdjacentHTML("beforeend",
     (id==="virgo" ? zodiacVirgoOpening() : "")+
     '<g class="zodiac-vista-sky-camera"><g class="zodiac-vista-chart"><g transform="translate('+(id==="virgo"?"345 79":"340 72")+') scale(2.05)">'+outline.innerHTML+'</g></g></g>'+
-    (background?'<g class="zodiac-vista-surface">'+shadeZodiacVista(background+zodiacVistaSurfaceDetail(id)+'<g class="zodiac-vista-props">'+props+sceneDetails+'</g>')+'</g>':"")+
+    (background?'<g class="zodiac-vista-surface">'+shadeZodiacVista(background+zodiacVistaSurfaceDetail(id)+'<g class="zodiac-vista-props">'+backProps+props+frontProps+'</g>')+'</g>':"")+
     (!background?'<path d="M0 292 Q330 165 610 222T960 136" fill="none" stroke="#718bd7" stroke-opacity=".09" stroke-width="26"/>':"")+
     (!background && sceneDetails?'<g class="zodiac-vista-props">'+sceneDetails+'</g>':"")+
     meteors+hall+flashes+zodiacVistaBadge(zodiacEmblems[zodiacVistaIds.indexOf(id)]));
@@ -5954,7 +5957,7 @@ function playStaffImpact(move,skill,key,charge=true) {
     const origins = move.zodiacTwin ? [{x,y},prop || {x:clamp(x+face*90,24,world.playerRight),y:clamp(y+(y<110?32:-32),world.back,world.front)}] : [{x,y}];
     const spread=move.fanDrift??135;
     for (const source of origins) for (const drift of move.fan ? [-spread,0,spread] : [0]) {
-      shots.push({x:source.x+face*24,y:source.y,face,drift,life:move.short?.24*reachScale:move.shotDistance?(move.shotDistance*reachScale-24)/740:(["arrow","eagle-meteor"].includes(art)?move.range/740:.55*reachScale),speed:740,width:move.shotWidth??(move.wide?27:19),
+      shots.push({x:source.x+face*24,y:source.y,face,drift,life:move.short?.24*reachScale:move.shotDistance?(move.shotDistance*reachScale-24)/740:(["arrow","eagle-meteor"].includes(art)?move.range/740:.55*reachScale),speed:740,width:move.shotWidth??(move.wide?27:19),art,
         strongTrail:!move.single,splash:move.splash,hitFoes,skill,charge,staff:{move,options},key,healing:move.heal});
     }
     if (art) effects.push({type:"zodiac-art",art,x,y,face,range:89,life:.29,max:.29,color:skill.color});
@@ -6033,6 +6036,7 @@ function startStaffMove(key, chord=null, charged=false) {
         if (eyesOpen) Object.assign(move,{name:"法轮震",art:"wheel",radial:true,range:142,mark:1,power:1.26});
       }
     }
+    if (selectedCharacter==="aiolos") move.shotDistance=move.range;
     player.staffCombo = (player.staffCombo+1) % staffNormals.length;
     player.staffComboUntil = player.staffTime+(stage===2?1.15:.78);
   } else if (chord) {
@@ -9639,6 +9643,37 @@ function zodiacPlate(points, armor) {
 function zodiacGem(x,y,size,color) {
   zodiacPoly([[x,y-size],[x+size*.68,y],[x,y+size],[x-size*.68,y]],color,"#5c3c51",.7);
 }
+function drawFeatheredWing(base,light,edge,spread=1) {
+  ctx.save();
+  ctx.scale(1,spread);
+  ctx.lineJoin="round";
+  const feather=(x,y,tx,ty,width,tone)=>{
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(Math.atan2(ty-y,tx-x));
+    const length=Math.hypot(tx-x,ty-y);
+    const surface=ctx.createLinearGradient(0,-width,0,width);
+    surface.addColorStop(0,light);
+    surface.addColorStop(.42,tone);
+    surface.addColorStop(1,edge);
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.bezierCurveTo(length*.34,-width,length*.86,-width,length,-width*.4);
+    ctx.bezierCurveTo(length*1.08,width*.25,length*.91,width,length*.73,width*.85);
+    ctx.quadraticCurveTo(length*.3,width*.8,0,0);
+    ctx.fillStyle=surface;ctx.fill();
+    ctx.strokeStyle=edge;ctx.lineWidth=.8;ctx.stroke();
+    line(length*.2,0,length*.91,width*.12,light,.65);
+    ctx.restore();
+  };
+  for(let i=0;i<9;i++) {
+    feather(8+i*2.5,-6-i*.75,90-i*i*.85,-41+i*6.9,5.2,base);
+  }
+  for(let i=0;i<7;i++) {
+    feather(4+i*3,-4-i*1.2,56-i*i*.45,-29+i*5.35,3.7,base);
+  }
+  ctx.restore();
+}
 function drawZodiacBack(design,swing,lostWing=false) {
   if (design.back === "wings") {
     ctx.save();
@@ -9647,11 +9682,8 @@ function drawZodiacBack(design,swing,lostWing=false) {
     for (const [sx,sy,offset,shade] of [[-.48,.78,-12,"#b18342"],[1,1,0,"#e7bb62"]]) {
       if (lostWing && sx>0) continue;
       ctx.save();ctx.translate(0,offset);ctx.scale(sx,sy);
-      zodiacPlate([[5,1],[-18,-28],[-52,-46],[-48,-38],[-75,-44],[-65,-35],[-91,-37],[-76,-24],
-        [-88,-19],[-68,-12],[-75,-4],[-54,2],[-60,9],[-36,13],[-39,19],[-16,16]],shade);
-      for (const [tipX,tipY] of [[-53,-44],[-75,-41],[-87,-34],[-84,-18],[-73,-3],[-57,8],[-38,18]]) {
-        line(-11,2,tipX,tipY,"#f8dc89",1.2);
-      }
+      ctx.scale(-1,1);
+      drawFeatheredWing(shade,"#fff0b1","#785127");
       ctx.restore();
     }
     ctx.restore();
@@ -10953,14 +10985,14 @@ function zodiacSkillEffect(art,range,progress,color,radial=false) {
     return;
   }
   if (art==="eagle") {
-    const extent=reach*(.24+progress*.62);
+    const extent=reach*(.29+progress*.62)/96;
     for (const side of radial?[-1,1]:[1]) {
-      zodiacPoly([[0,-32],[side*extent*.38,-63],[side*extent,-72],[side*extent*.78,-53],
-        [side*extent*.88,-48],[side*extent*.47,-43],[side*extent*.59,-38]],"#70d7ed87","#d2f7ff",1.5);
-      for (let i=0;i<5;i++) {
-        const x=side*extent*(.37+i*.13);
-        line(x,-50-i*4,x-side*16,-37-i*3,"#e2fbff",1.4);
-      }
+      ctx.save();
+      ctx.translate(0,-38);
+      ctx.scale(side*extent,.62+.28*progress);
+      ctx.rotate(.32-progress*.51);
+      drawFeatheredWing("#75c9e6","#e4fcff","#255b8a",.82+.18*progress);
+      ctx.restore();
     }
     return;
   }
@@ -11060,7 +11092,17 @@ function zodiacSkillEffect(art,range,progress,color,radial=false) {
     ctx.restore();
     return;
   }
-  if (art==="blade" || art==="arrow" || art==="chain") {
+  if (art==="arrow") {
+    ctx.save();
+    ctx.translate(5,-37);
+    ctx.rotate(.46-progress*.46);
+    ctx.scale(.24+progress*.24,.27+progress*.25);
+    drawFeatheredWing("#d9a648","#fff3be","#7c5429");
+    ctx.restore();
+    line(0,-35,reach*(.42+progress*.46),-35,"#fff1b7",1.35);
+    return;
+  }
+  if (art==="blade" || art==="chain") {
     const x=reach*(.44+.48*progress);
     if (art==="chain") for(let l=0;l<x;l+=7) {
       ellipse(l,-36+Math.sin(l*.08)*7,4.4,2.1,l%2?"#eac7e1":"#bbb7da");
@@ -13546,6 +13588,13 @@ function drawScene() {
     }
     const length = shot.strongTrail ? 30 : 18;
     const rise = (shot.drift || 0)*length/shot.speed*.82;
+    if (shot.art==="arrow") {
+      const y=floor(shot.y)-29, tail=shot.x-25*shot.face;
+      line(tail,y+rise,shot.x,y,shot.skill.color,2.6);
+      zodiacPoly([[shot.x+7*shot.face,y],[shot.x-3*shot.face,y-3],[shot.x-3*shot.face,y+3]],"#fff2bc",null);
+      line(tail,y+rise,tail+5*shot.face,y+rise-3,"#ffe2a2",1.2);
+      continue;
+    }
     line(shot.x-length*shot.face,floor(shot.y)-29+rise,shot.x,floor(shot.y)-29,shot.skill.color,shot.strongTrail ? 6 : 3);
   }
   for(const e of effects) {
