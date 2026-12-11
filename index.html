@@ -119,6 +119,8 @@ clip-path:polygon(0 32%,50% 0,100% 32%,94% 36%,94% 89%,100% 89%,100% 100%,0 100%
 .player-hud #hero-name{line-height:1.15;font-size:1.15em}
 .player-hud .resource-row{display:grid;grid-template-columns:2.15em var(--hud-meter-width) auto;
   align-items:center;column-gap:6px;min-height:1.1em}
+.player-hud .resource-row>span:first-child{white-space:nowrap}
+.zodiac-theme .player-hud .resource-row{grid-template-columns:3.2em var(--hud-meter-width) auto}
 .player-hud meter,.player-hud .ultimate-gauge{width:var(--hud-meter-width)}
 .player-hud .ultimate-gauge i{flex:1;min-width:0}
 .match-hud{justify-items:end;text-align:right}
@@ -519,7 +521,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
   <label><input id="music-sfx-mute" type="checkbox"> 音效静音</label>
   
 </details>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.211</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.212</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="arena" id="game-arena" tabindex="-1">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <path id="zodiac-sign-0" d="M-9-3C-13-14 0-14 0 9C0-14 13-14 9-3"/>
@@ -605,7 +607,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
     <span id="wave">波次 1 / 3 · 剩余 3</span>
     <span id="terrain-status" hidden></span>
     <span id="coords">X 160　Y 110</span>
-    <span class="build-version arena-version" data-build-version>v1.1.211</span>
+    <span class="build-version arena-version" data-build-version>v1.1.212</span>
     <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
   </div>
 </div>
@@ -13696,17 +13698,8 @@ function drawScene() {
   const itemStatus = byId("staff-item");
   const bondKind=zodiacRun && !testingFighter()?zodiacRun.bondSkill || "dash":null;
   const heldItem=secondCharacter()?staffUtilities[bondKind || player.utilityItem]:null;
-  const bondBoss=foes.find(foe=>foe.boss && foe.hp>0);
-  const bondHint=player.bondCooldown>0 || !bondKind ? "" :
-    isTrainingBattle() && trainingPartner==="white-rose" && bondKind==="dash"?" · 预警出现后横移":
-    isTrainingBattle() && trainingPartner==="excalibur" && bondKind==="armor"?" · 蓄势时释放霸体":
-    bondKind==="dash" && bondBoss?.windup?.move?.whiteRose?" · 离开白玫瑰射线":
-    bondKind==="refresh" && player.senseSeal>0?" · 刷新仍可用的技能":
-    bondKind==="armor" && bondBoss?.character==="shura" && bondBoss.windup?" · 霸体抢回安全位置":
-    bondKind==="execute" && bondBoss && bondBoss.hp<bondBoss.maxHp*bondTuning.executeRatio?" · 进入斩杀范围":
-    bondKind==="heal" && player.hp<60?" · 可回复生命":"";
-  itemStatus.hidden = !secondCharacter();
-  itemStatus.textContent = bondKind ? "K 羁绊技 · "+heldItem.name+(player.bondCooldown>0?" · "+Math.ceil(player.bondCooldown)+"秒":" · 可用"+bondHint) : heldItem ? "K 道具 · "+heldItem.name : "K 道具 · 空";
+  itemStatus.hidden = Boolean(zodiacRun) || !secondCharacter();
+  itemStatus.textContent = itemStatus.hidden ? "" : heldItem ? "K 道具 · "+heldItem.name : "K 道具 · 空";
   [...(byId("ultimate-gauge").children || [])].forEach((cell,i) => cell.classList.toggle("charged",i < player.ultimate));
   byId("health").value=testingFighter() ? 100 : player.hp;
   byId("hp").textContent=testingFighter() ? "∞" : Math.ceil(player.hp);
