@@ -519,7 +519,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
   <label><input id="music-sfx-mute" type="checkbox"> 音效静音</label>
   
 </details>
-<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.210</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
+<header><div><small>游玩版 <span class="build-version" data-build-version>v1.1.211</span></small><h1>大乱斗</h1></div><div class="header-actions"><button id="language-toggle" type="button" aria-label="切换为英文">切换为英文</button><button class="landscape-toggle" id="enter-landscape">手机横屏模式</button><button id="pause">暂停 [Esc]</button></div></header>
 <div class="arena" id="game-arena" tabindex="-1">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <path id="zodiac-sign-0" d="M-9-3C-13-14 0-14 0 9C0-14 13-14 9-3"/>
@@ -597,7 +597,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
     <div><strong id="hero-name">雅典卫兵</strong></div>
     <div class="resource-row"><span>生命</span><meter id="health" min="0" max="100" value="100" aria-label="生命"></meter><span><b id="hp">100</b> <strong id="hurt-status" hidden>· 受击僵直</strong></span></div>
     <div class="resource-row" id="regular-energy"><span>能量</span><meter id="energy" min="0" max="100" value="100" aria-label="能量"></meter><span><b id="energy-value">100 / 100</b> <strong id="energy-status" hidden>· 能量不足</strong></span></div>
-    <div class="resource-row"><span>奥义</span><span id="ultimate-gauge" class="ultimate-gauge" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong id="ultimate-status">0 / 4</strong></div>
+    <div class="resource-row"><span id="ultimate-resource-label">奥义</span><span id="ultimate-gauge" class="ultimate-gauge" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong id="ultimate-status">0 / 4</strong></div>
     <div id="staff-combat-hint" hidden></div>
     <div id="staff-item" hidden></div>
   </div>
@@ -605,7 +605,7 @@ html[lang="en"] .group button[data-energy-cost]::after{content:" · " attr(data-
     <span id="wave">波次 1 / 3 · 剩余 3</span>
     <span id="terrain-status" hidden></span>
     <span id="coords">X 160　Y 110</span>
-    <span class="build-version arena-version" data-build-version>v1.1.210</span>
+    <span class="build-version arena-version" data-build-version>v1.1.211</span>
     <div class="hud" id="boss-hud" hidden><strong id="boss-status"></strong><meter id="boss-health" min="0" aria-label="首领生命"></meter></div>
   </div>
 </div>
@@ -1060,7 +1060,7 @@ const zodiacGold = ["mu","alde","saga","deathmask","aiolia","shaka","dohko","mil
 const zodiacBronze = ["seiya","shiryu","hyoga","shun","ikki"];
 const fighterDescriptions = {
   seiya:"拳速快，擅长追击",shiryu:"盾防反击，龙拳推敌",hyoga:"冰冻控场，远程牵制",
-  shun:"锁链牵制，风暴控场",ikki:"火羽突进，奥义回血，满能量可复活",marin:"侧闪诱敌，绕到侧翼后反击",
+  shun:"锁链牵制，风暴控场",ikki:"火羽突进，奥义回血，小宇宙充满时可复活",marin:"侧闪诱敌，绕到侧翼后反击",
   mu:"水晶壁防守，星光反打",alde:"霸体蓄力，重击突进",saga:"幻影换位，碎星远攻",
   deathmask:"低血斩杀，黄泉决斗",aiolia:"快速贴身，多路雷拳",shaka:"护身蓄势，睁眼强化",
   dohko:"枪盾切换，攻守兼备",milo:"毒针叠层，引爆收尾",aiolos:"远程射箭，暗影定身",
@@ -1556,7 +1556,7 @@ function renderDuelRules() {
   };
   add(zodiacRun?"K 羁绊技。释放后进入冷却，恢复后可再用。":"K 道具。击败敌人后可能掉落道具。靠近拾取，一次持有一个，使用后清空。");
   if (zodiacRun?.practice) add("十二宫训练场开放全部圣斗士，陪练生命无限。暂停后可返回选人。");
-  else if (zodiacRun) add("十二宫倒下后消耗一格奥义点换人，阵亡角色本轮不可再选。");
+  else if (zodiacRun) add("十二宫倒下后消耗一格小宇宙换人，阵亡角色本轮不可再选。");
   else add("每次击败敌人回复 "+combatRecovery.killHp+" 点生命。倒地后可在 "+combatRecovery.reviveSeconds+
     " 秒内按空格，消耗一格奥义点复活，并回复至 "+combatRecovery.reviveHp+" 点生命。");
   for (const utility of Object.values(staffUtilities)) {
@@ -1589,7 +1589,7 @@ function renderDuelGuide() {
       add(keyLabel(key)+" · "+title(skill.name,"Skill "+(i+1))+" · "+category+". Tap: "+zodiacCooldown(skill.cd)+" s cooldown. Hold: "+zodiacCooldown(chargedCooldown(skill.cd))+" s cooldown.");
     }
     const ultimate=selectedCharacter==="shaka"?shakaOpenForm.awakening:ultimateSkills[selectedCharacter];
-    add("Space · "+title(ultimate.name,"Ultimate")+". Costs four Ultimate charges.");
+    add("Space · "+title(ultimate.name,"Ultimate")+(zodiacRun?". Costs four Cosmo charges.":". Costs four Ultimate charges."));
     for (const [keys,move] of Object.entries(currentDuelChords(false))) {
       const cooldowns=Object.entries(move.cooldown).map(([key,seconds])=>keyLabel(key)+" "+zodiacCooldown(seconds)+" s");
       add(keys.toUpperCase().split("").join(" + ")+" · "+title(move.name,"Combo")+" · "+cooldowns.join(" / "));
@@ -1621,7 +1621,7 @@ function renderDuelGuide() {
     add(label(key)+" "+skill.name+"。短按 "+short+"，冷却 "+zodiacCooldown(skill.cd)+" 秒。长按 "+long+"，冷却 "+zodiacCooldown(chargedCooldown(skill.cd))+" 秒。");
   }
   const ultimate = selectedCharacter==="shaka" ? shakaOpenForm.awakening : ultimateSkills[selectedCharacter];
-  add(label("o")+" "+ultimate.name+"。"+(ultimate.tip ? ultimate.tip+"，" : "")+"消耗四格奥义点。");
+  add(label("o")+" "+ultimate.name+"。"+(ultimate.tip ? ultimate.tip+"，" : "")+(zodiacRun?"消耗四格小宇宙。":"消耗四格奥义点。"));
   for (const [keys,move] of Object.entries(currentDuelChords(false))) {
     const actions = ["j","i","l"].filter(key=>keys.includes(key)).map(key=>secondKeyboard[key]);
     const labels = actions.map(action=>duelButtonLabels[action]);
@@ -1631,7 +1631,7 @@ function renderDuelGuide() {
       (move.tip ? "，"+move.tip : "")+"。各键冷却 "+timers.join(" / ")+"。");
   }
   if (selectedCharacter === "shaka") {
-    add("闭眼时首次按空格消耗四格奥义点，进入 10 秒睁眼形态并刷新一、二技能冷却。");
+    add("闭眼时首次按空格消耗四格小宇宙，进入 10 秒睁眼形态并刷新一、二技能冷却。");
     add("睁眼时普攻末段叠轮印。I 六道轮回命中叠印，L 天魔降伏·金莲环击叠印。");
     add("睁眼组合：J＋I 六道牵引抓取，J＋L 莲座回震引爆，I＋L 轮印合相延时引爆。");
     add("睁眼期间再攒满四格，按空格释放天舞宝轮，引爆轮印，并展开持续 5 秒的天舞宝轮领域。领域中技能冷却减半。");
@@ -3271,7 +3271,7 @@ function screen(mode) {
       ({entry:"入宫",boss:"守宫者现身",awakening:"沙加睁眼 · 天舞宝轮",return:"面具落地",victory:"获准通行","libra-freeze":"卡妙 · 冰棺","lion-revival":"教皇的幻术"})[zodiacRun?.dialogue],
       mode==="zodiac-dialogue" && zodiacRun?.dialogue && zodiacRun.dialoguePage+1<(zodiacDialoguePages()?.length ?? 0) ? "继续" :
         zodiacRun?.dialogue==="victory"?"继续前进":zodiacRun?.dialogue==="entry"?"开始游戏":"迎战"],
-    "zodiac-swap": ["选择接替角色","确认后消耗 1 格奥义点，继续当前战斗。已阵亡角色本轮无法再选。","换人继续"],
+    "zodiac-swap": ["选择接替角色","确认后消耗 1 格小宇宙，继续当前战斗。已阵亡角色本轮无法再选。","换人继续"],
     home: ["大乱斗","","进入游戏"],
     modes: ["选择模式","",""],
     ready: battleMode === "training"
@@ -5415,7 +5415,7 @@ function enterPlayerDefeat() {
       screen("lost");
     } else if (player.ultimate >= 1) zodiacSelection("zodiac-swap");
     else {
-      zodiacRun.defeat = "奥义点不足，无法换人接战。";
+      zodiacRun.defeat = "小宇宙不足，无法换人接战。";
       screen("lost");
     }
     return;
@@ -6551,14 +6551,14 @@ function ariesLessonHint() {
     "穆：先让小宇宙沿着拳锋流动。\n从一技能划到普攻，再松手。",
     "穆：稳住气息，让两股力量汇在一起。\n从一技能划到二技能，再松手。",
     "穆：换一股力量试试，出拳时别让它散掉。\n从二技能划到普攻，再松手。",
-    "穆：技能命中会获得奥义点。用技能命中我，攒满四格。"+player.ultimate+"/4",
+    "穆：技能命中会积攒小宇宙。用技能命中我，攒满四格。"+player.ultimate+"/4",
     "穆：四格已经攒满。点奥义，突破极限！",
     "穆：记住同伴交给你的力量。点羁绊键，试一次你选好的羁绊技。释放之后，等它恢复便能再用。"
   ] : [
     "穆：先让小宇宙沿着拳锋流动。\n同时按 J＋I。",
     "穆：稳住气息，让两股力量汇在一起。\n同时按 I＋L。",
     "穆：换一股力量试试，出拳时别让它散掉。\n同时按 J＋L。",
-    "穆：技能命中会获得奥义点。用技能命中我，攒满四格。"+player.ultimate+"/4",
+    "穆：技能命中会积攒小宇宙。用技能命中我，攒满四格。"+player.ultimate+"/4",
     "穆：四格已经攒满。按空格，突破极限！",
     "穆：记住同伴交给你的力量。按 K，试一次你选好的羁绊技。释放之后，等它恢复便能再用。"
   ])[zodiacRun.ariesLesson];
@@ -13676,6 +13676,7 @@ function drawScene() {
   byId("energy-status").hidden = player.energyWarning <= 0;
   const unlimited = trainingUnlimited();
   const ready = unlimited || player.ultimate === ultimateMax;
+  byId("ultimate-resource-label").textContent=uiText(zodiacRun ? "小宇宙" : "奥义");
   const ultimateStatus = byId("ultimate-status");
   ultimateStatus.textContent = ultimateScene ? "奥义发动中" : unlimited ? "不限" :
     player.ultimate + " / " + ultimateMax + (ready ? " 可释放" : "");
@@ -13746,7 +13747,7 @@ function drawScene() {
   terrainStatus.textContent = needles ? (needleCount>=12?"危险 · ":"")+"猩红毒针 "+needleCount+"/15 · 可引爆印记 "+(player.scarletMarks || 0) :
     underworldDuel ? "黄泉比良坂 · "+Math.ceil(underworldDuel.left*10)/10+" 秒 · 无掩体，留位移躲积尸气" :
     wheel ? "天舞宝轮 · "+(virgoBossRealm()?"沙加二阶段":Math.ceil(wheel)+" 秒")+" · 沙加技能冷却减半" :
-    revival ? "凤凰涅槃 · 满能量时可复活一次" : rosePoison ? "魔宫玫瑰 · 中毒 "+Math.ceil(player.rosePoison*10)/10+" 秒" :
+    revival ? "凤凰涅槃 · 小宇宙充满时可复活一次" : rosePoison ? "魔宫玫瑰 · 中毒 "+Math.ceil(player.rosePoison*10)/10+" 秒" :
     plantedRose ? "红玫瑰花地 · 离开亮边可停止地形伤害" :
     roseSlow ? "魔宫玫瑰 · 减速并持续掉血" : relic ? relic.title+" · "+relic.note :
     outdoorLesson ||
@@ -15218,7 +15219,7 @@ const uiEnglish={
   "选择角色": "Select Fighter",
   "选择技能": "Select Bond Skill",
   "选择接替角色": "Select a Replacement",
-  "确认后消耗 1 格奥义点，继续当前战斗。已阵亡角色本轮无法再选。": "Spend one Ultimate charge to resume. Fallen fighters are unavailable for this run.",
+  "确认后消耗 1 格小宇宙，继续当前战斗。已阵亡角色本轮无法再选。": "Spend one Cosmo charge to resume. Fallen fighters are unavailable for this run.",
   "换人继续": "Switch and Continue",
   "确认角色": "Confirm Fighter",
   "确认技能，接战": "Confirm Skill and Rejoin",
@@ -15431,7 +15432,7 @@ const uiEnglish={
   "盾防反击，龙拳推敌": "Shield counters and dragon knockback",
   "冰冻控场，远程牵制": "Freeze and ranged control",
   "锁链牵制，风暴控场": "Chains and storm control",
-  "火羽突进，奥义回血，满能量可复活": "Fire dashes, a healing Ultimate, and full-charge revival",
+  "火羽突进，奥义回血，小宇宙充满时可复活": "Fire dashes, a healing Ultimate, and revival at full Cosmo",
   "侧闪诱敌，绕到侧翼后反击": "Sidestep, bait and counter",
   "水晶壁防守，星光反打": "Crystal walls and counters",
   "霸体蓄力，重击突进": "Armored windups and charges",
@@ -15481,7 +15482,7 @@ const uiEnglish={
   "燃羽突袭": "Ember Dive",
   "凤凰涅槃":"Phoenix Rebirth",
   "被动奥义":"Passive Ultimate",
-  "凤凰涅槃 · 满能量时可复活一次":"Phoenix Rebirth · One revival at full Ultimate charge",
+  "凤凰涅槃 · 小宇宙充满时可复活一次":"Phoenix Rebirth · One revival at full Cosmo",
   "天舞宝轮": "Treasure of Heaven",
   "黄泉比良坂": "Underworld Passage",
   "绝对零度": "Absolute Zero",
@@ -15708,7 +15709,7 @@ Object.assign(uiEnglish,{
   "已解锁":"Unlocked","战斗":"Battle","白鸟":"Cygnus","快速切换":"Quick Switch",
   "测试 · 生命无限，免疫受击僵直与抓取。J 三段普攻无冷却，可按住连续攻击。":"Test Fighter: unlimited HP, immune to hit stun and grabs. Hold J for a three-hit normal chain without cooldown.",
   "十二宫训练场开放全部圣斗士，陪练生命无限。暂停后可返回选人。":"All Saints are available in training. The dummy has unlimited HP. Pause to change fighters or reset the drill.",
-  "十二宫倒下后消耗一格奥义点换人，阵亡角色本轮不可再选。":"Spend one Ultimate charge to continue with another fighter. A fallen fighter is unavailable for the rest of the run.",
+  "十二宫倒下后消耗一格小宇宙换人，阵亡角色本轮不可再选。":"Spend one Cosmo charge to continue with another fighter. A fallen fighter is unavailable for the rest of the run.",
   "K 羁绊技。释放后进入冷却，恢复后可再用。":"Press K to use your Bond Skill. It can be used again after its cooldown.",
   "K 道具。击败敌人后可能掉落道具。靠近拾取，一次持有一个，使用后清空。":"Press K to use your item. Defeated enemies may drop items. Walk up to collect one, then use it to free the slot.",
   "已到达": "Reached",
@@ -15924,7 +15925,7 @@ for (const [id,translations] of Object.entries(englishMoveNames)) {
 Object.assign(uiEnglish,{
   "已解锁十二位黄金圣斗士和自由选关。":"All twelve Gold Saints and Stage Select are unlocked.",
   "所有可出战角色均已阵亡。":"All available fighters have fallen.",
-  "奥义点不足，无法换人接战。":"Not enough Ultimate charge to send in a replacement.",
+  "小宇宙不足，无法换人接战。":"Not enough Cosmo to send in a replacement.",
   "白羊宫 · 移动教学":"Aries Palace · Movement Tutorial",
   "无限制训练 · 木桩生命 ∞":"Unlimited Training · Dummy HP ∞",
   "训练场 · 木桩生命 ∞":"Training · Dummy HP ∞",
@@ -15937,7 +15938,7 @@ Object.assign(uiEnglish,{
   "斩杀周围生命低于 35% 的敌人，其余范围内目标受到 40 点基础伤害。":"Execute nearby enemies below 35% HP. Deal 40 base damage to other targets in range.",
   "立即回复 38 点生命。":"Restore 38 HP immediately.",
   "清除普攻、一技能和二技能的剩余冷却。":"Clear the cooldowns for Normal Attack, Skill 1, and Skill 2.",
-  [bondDescriptions.dash]: "Dash in your movement direction, dealing 14 base damage once to each enemy crossed. Grants no Ultimate charge.",
+  [bondDescriptions.dash]: "Dash in your movement direction, dealing 14 base damage once to each enemy crossed. Grants no Cosmo.",
   [bondDescriptions.armor]: "Gain 2.4 seconds of super armor. Hits still deal damage, and grabs can interrupt it.",
   [bondDescriptions.execute]: "Execute nearby enemies below 25% HP. Deal 32 base damage to other targets in range.",
   [bondDescriptions.heal]: "Restore 30 HP immediately.",
@@ -15948,6 +15949,7 @@ Object.assign(uiEnglish,{
   "用摇杆向四个方向移动":"Move the Joystick in All Four Directions",
   "按 J · 释放普攻":"J · Normal Attack","按 I 或 L · 释放技能":"I or L · Use a Skill",
   "点按普攻":"Tap Normal Attack","点按任一技能":"Tap Either Skill",
+  "小宇宙":"Cosmo",
   "命中穆 · 攒满四格":"Hit Mu · Fill Four Charges","空格 · 突破极限":"Space · Ultimate",
   "点击奥义 · 突破极限":"Tap Ultimate","点按羁绊键":"Tap Bond",
   "K · 释放羁绊技":"K · Use Bond Skill","重新选人和关卡":"Change Fighter and Stage",
@@ -16439,8 +16441,8 @@ function uiText(text) {
   if (cooldown && uiEnglish[cooldown[1]]) return uiEnglish[cooldown[1]]+" Cooldown: "+cooldown[2]+" s.";
   const caption=value.match(/^第 ([0-9]+) 幕 · (.+)$/);
   if (caption) return "Scene "+caption[1]+" · "+uiText(caption[2]);
-  const guide=value.match(/^穆：技能命中会获得奥义点。用技能命中我，攒满四格。(.+)$/);
-  if (guide) return "Mu: Skill hits build Ultimate charge. Hit me to fill all four charges. "+guide[1];
+  const guide=value.match(/^穆：技能命中会积攒小宇宙。用技能命中我，攒满四格。(.+)$/);
+  if (guide) return "Mu: Skill hits build Cosmo. Hit me to fill all four charges. "+guide[1];
   if (value.startsWith("· ")) return "· "+uiText(value.slice(2));
   const parts=value.split(/( · | ｜ )/);
   if (parts.length>1) return parts.map(part=>part===" · " || part===" ｜ "?part:uiText(part)).join("");
